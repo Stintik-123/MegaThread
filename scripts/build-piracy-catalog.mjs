@@ -3,6 +3,7 @@
 
    Запуск: node scripts/build-piracy-catalog.mjs */
 import fs from 'node:fs';
+import { STATUS_OVERRIDES, RESOURCE_FIXES } from './curated.mjs';
 
 /* ============================ разделы каталога ============================ */
 
@@ -219,7 +220,24 @@ for (const item of items) {
   });
 }
 
+/* Нормализованный вид URL для сопоставления: без www, без хвостовых слешей. */
+function normUrl(url) {
+  return String(url).replace(/^www\./, '').replace(/\/+$/, '').toLowerCase();
+}
+
+const STATUS_BY_URL = new Map(
+  Object.entries(STATUS_OVERRIDES).map(([url, status]) => [normUrl(url), status])
+);
+
+/* Исправления названий и категорий: ключ — нормализованный URL. */
+const FIX_BY_URL = new Map(
+  Object.entries(RESOURCE_FIXES).map(([url, fix]) => [normUrl(url), fix])
+);
+
 function statusOf(host, url) {
+  // Ручные правки доступности из scripts/curated.mjs — приоритетнее автоматики.
+  const override = STATUS_BY_URL.get(normUrl(url));
+  if (override) return override;
   const hay = (host + ' ' + url).toLowerCase();
   if (BLOCKED_DOMAINS.some((d) => hay.includes(d))) return 'blocked';
   if (MIRROR_DOMAINS.some((d) => hay.includes(d))) return 'mirror';
@@ -261,16 +279,20 @@ function osFor(url) {
 
 const resources = [];
 for (const [host, item] of byHost) {
-  const cat = CATEGORIES.find((c) => c.id === item.cat);
+  const fix = FIX_BY_URL.get(normUrl(item.url)) || {};
+  const cat = CATEGORIES.find((c) => c.id === (fix.cat || item.cat));
   if (!cat) continue;
-  const desc = (item.desc || '').replace(/\s+/g, ' ').trim() || GENERIC_DESC[item.cat] || 'Ссылка из пиратских мегатредов';
+  const desc =
+    (fix.desc || item.desc || '').replace(/\s+/g, ' ').trim() ||
+    GENERIC_DESC[cat.id] ||
+    'Ссылка из пиратских мегатредов';
   const note = item.notes.filter((n) => n && n !== desc).slice(0, 2).join(' · ');
   resources.push({
-    cat: item.cat,
-    name: item.name.replace(/\s+/g, ' ').trim(),
+    cat: cat.id,
+    name: (fix.name || item.name).replace(/\s+/g, ' ').trim(),
     desc: desc,
     url: item.url,
-    tags: TAGS_BY_CAT[item.cat].slice(0, 3),
+    tags: TAGS_BY_CAT[cat.id].slice(0, 3),
     os: osFor(item.url),
     ru: statusOf(host, item.url),
     ...(note ? { note } : {}),
@@ -338,12 +360,14 @@ const CORE = [
   { cat: 'games', name: 'LewdPatcher', url: 'https://lewdpatcher.com/', desc: 'Патчи, снимающие цензуру в играх.', tags: ['патчи', '18+'], os: ['w'], ru: 'ok' },
 ];
 
-const known = new Set(resources.map((r) => r.url.replace(/^www\./, '').replace(/\/+$/, '')));
+const known = new Set(resources.map((r) => normUrl(r.url)));
 for (const c of CORE) {
-  const key = c.url.replace(/^www\./, '').replace(/\/+$/, '');
+  const key = normUrl(c.url);
   if (known.has(key)) continue;
   known.add(key);
-  resources.push({ os: osFor(c.url), ...c });
+  // Статус CORE-записи тоже уступает ручной правке из curated.mjs.
+  const ru = STATUS_BY_URL.get(key) || c.ru;
+  resources.push({ os: osFor(c.url), ...c, ru });
 }
 
 resources.sort((a, b) => a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name, 'ru'));

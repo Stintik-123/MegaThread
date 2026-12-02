@@ -50,7 +50,7 @@ const html = `<!DOCTYPE html>
     <div class="row">
       <div class="stat"><b>1386</b><span>ресурсов</span></div>
       <div class="stat"><b>9</b><span>разделов</span></div>
-      <div class="stat"><b>1376</b><span>открываются сразу</span></div>
+      <div class="stat"><b>1198</b><span>открываются сразу</span></div>
       <div class="stat"><b>43</b><span>меток</span></div>
     </div>
   </div>

@@ -1,0 +1,1185 @@
+{
+  "at": "2026-12-02T09:15:03.137Z",
+  "results": [
+    {
+      "host": "1shows.org",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "34reqsy6tqou6avwrkm23s4mpkrwz3drtq2e5yr7sywi76h7plnaahad.onion",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "3dl.tv",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "3dscia.com",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ESERVFAIL"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "5essxguxi5enurgtuquvrjuvikss4gc5lbhmtz57cq4cedqx5tqvaxqd.onion",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "67movies.st",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "abook.ws",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "albumdabster.com",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "allostream.biz",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "angaseeonline.net",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "anicine.sbs",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "animefever.tv",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "annas-archive.org",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "annuaire-telechargement.fr",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "anonym.to",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "atwitst.moe",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "audiobookbay.lu",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "audiobookbay.pl",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "audiobooks.cloud",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "avxhome.se",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "b-ok.xyz",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "beyondhd.xyz",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ESERVFAIL"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "bmovies.is",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "bonsaihd.site",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "bookyards.com",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ESERVFAIL"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "bthub.me",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "coolmoviejagg.pro",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "cracked.to",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ESERVFAIL"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "crackwatch.com",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "darkumbra.net",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ESERVFAIL"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "ddl-music.to",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "ddlhub.xyz",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "digdig2nugjpszzmqe5ep2bk7lqfpdlyrkojsx2j6kzalnrqtwedr3id.onion",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "divxtop.com",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "dmca.gripe",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "dr.warezforums.com",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "dubbedanime.biz",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "ebook-reader-review.toptenreviews.com",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "ebooks.i2p",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "etopop.fr",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "exiliow4ctlzrvaglkgwqnpxdlvrxmdgvuy2hkbzqoziebfim6q5hwid.onion",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "exousia.app",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "fbdown.net",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ESERVFAIL"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "filepursuit.com",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "filmstreaming1.rip",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "flibusta.i2p",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "forum.cracked-scriptz.ru",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "free-mp3-download.net",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "frstream.org",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "gamestorrents.nu",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "gamulator.com",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "gigapack.live",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "gomovieshub.se",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "higan.byuu.org",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "ilovetowatch.online",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "indoxxi.cx",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "iscracked.info",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "iwannawatch.is",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "kickasswarez.info",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "kingotv.net",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "leech.softaz.net",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ESERVFAIL"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "leecher.needrp.net",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "manga4life.com",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "megashowsapk.com",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "miomio.tv",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "movie2k.st",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "movies4you.ovh",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "moviesleak.net",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "moviesrus.tk",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "mp3ogg.ru",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "n1streamings.com",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "nineanime.com",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "nostalgic.is",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "nulled.to",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ESERVFAIL"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "nzb.cat",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ESERVFAIL"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "od-db.the-eye.eu",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "onemov.net",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "per-fect.nl",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "polishsource.cz",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ESERVFAIL"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "readcomiconline.to",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ESERVFAIL"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "rivestream.app",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "rulu.co",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "rutracker.cr",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "94.140.14.33",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "ryujinx.org",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ESERVFAIL"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "scenelinklist.com",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "solamovies.cc",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "spacemov.io",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "store.ioob.pw",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "streethiphop.org",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "takiartmovies.ga",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "tdtf5fdpfjgpxci4pqrtr5cvmsytqu25c2kdbflllz37k5glz6bexcyd.onion",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "titaniumtv.xyz",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "tokybook.com",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "toorgle.me",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "torrentgalaxy.to",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "torrentz2.nz",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "tr4ker.net",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "tracker.darli.net",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "tvmovies.to",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "twist.moe",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "unblockninja.com",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "unblocksource.nl",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "videospider.in",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "w1.alluc.uno",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "w13.monkrus.ws",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "w22.seriecomplete.com",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "watchcartoonsonline.la",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "worldfree4u.expert",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "worldofp2p.net",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "ww5.dubbedanime.net",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "www1.watchfree.movie",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "www2.cmovieshd.bz",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "www2.emule-island.ru",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "www2.series9.io",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "www3.fmovies.to",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "xbit.pw",
+      "resolvers": {
+        "google": "no-A",
+        "cloudflare": "no-A",
+        "adguard": "no-A",
+        "local": "fail:ENODATA"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "host": "yts.mx",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    },
+    {
+      "host": "zxcfiles.net",
+      "resolvers": {
+        "google": "NXDOMAIN",
+        "cloudflare": "NXDOMAIN",
+        "adguard": "NXDOMAIN",
+        "local": "fail:ENOTFOUND"
+      },
+      "verdict": "dead"
+    }
+  ]
+}

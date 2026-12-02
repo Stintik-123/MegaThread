@@ -96,9 +96,22 @@ export function collectionItems(col) {
     if (x.tags.includes('бесплатно')) w += 1;
     return w;
   };
-  return [...list]
-    .sort((a, b) => weight(b) - weight(a) || a.name.localeCompare(b.name, 'ru'))
-    .slice(0, col.limit || 12);
+  const sorted = [...list].sort(
+    (a, b) => weight(b) - weight(a) || a.name.localeCompare(b.name, 'ru')
+  );
+
+  // Один ресурс — одна карточка: зеркала одного проекта (Anna's Archive,
+  // RuTracker и т.п.) не должны повторяться в подборке.
+  const seen = new Set();
+  const unique = [];
+  for (const item of sorted) {
+    const key = item.name.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(item);
+  }
+
+  return unique.slice(0, col.limit || 12);
 }
 
 /** Сколько всего ресурсов попадает в подборку (без ограничения limit). */

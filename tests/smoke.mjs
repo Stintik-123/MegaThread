@@ -396,4 +396,20 @@ console.log('\n' + '='.repeat(52));
 console.log(`Пройдено: ${passed} из ${results.length}. Провалено: ${failures}`);
 console.log('='.repeat(52));
 
+/* Счётчик проверок публикуем наружу: README и sync-numbers.mjs берут
+   число отсюда, чтобы оно не расходилось с реальностью. */
+try {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  fs.writeFileSync(
+    path.join(ROOT, 'scripts', 'test-count.json'),
+    JSON.stringify({ count: results.length }, null, 2) + '\n',
+    'utf8'
+  );
+} catch (err) {
+  console.log('не удалось сохранить счётчик тестов: ' + err.message);
+}
+
 process.exit(failures > 0 ? 1 : 0);

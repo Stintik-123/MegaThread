@@ -78,7 +78,7 @@ export const RESOURCES = [
     "url": "http://1shows.org",
     "tags": ["аниме", "стриминг"],
     "os": ["any"],
-    "ru": "ok"
+    "ru": "mirror"
   },
   {
     "cat": "anime",
@@ -87,7 +87,7 @@ export const RESOURCES = [
     "url": "https://67movies.st/",
     "tags": ["аниме", "стриминг"],
     "os": ["any"],
-    "ru": "ok"
+    "ru": "mirror"
   },
   {
     "cat": "anime",
@@ -265,7 +265,7 @@ export const RESOURCES = [
     "url": "https://twist.moe/",
     "tags": ["аниме", "стриминг"],
     "os": ["any"],
-    "ru": "blocked",
+    "ru": "mirror",
     "note": "Пиратский стриминг и раздачи аниме. Аниме с озвучкой, субтитрами и манга в открытом доступе."
   },
   {
@@ -815,7 +815,7 @@ export const RESOURCES = [
     "url": "https://dubbedanime.biz/",
     "tags": ["аниме", "стриминг"],
     "os": ["any"],
-    "ru": "blocked",
+    "ru": "mirror",
     "note": "Пиратский стриминг и раздачи аниме. Аниме с озвучкой, субтитрами и манга в открытом доступе."
   },
   {
@@ -1154,7 +1154,7 @@ export const RESOURCES = [
     "url": "https://manga4life.com/",
     "tags": ["аниме", "стриминг"],
     "os": ["any"],
-    "ru": "blocked",
+    "ru": "mirror",
     "note": "Читалка пиратной манги. Аниме с озвучкой, субтитрами и манга в открытом доступе."
   },
   {
@@ -1763,7 +1763,7 @@ export const RESOURCES = [
     "url": "http://abook.ws/",
     "tags": ["книги", "бесплатно"],
     "os": ["any"],
-    "ru": "blocked",
+    "ru": "mirror",
     "note": "Библиотека пиратных книг и аудиокниг. Книги и аудиокниги доступны для скачивания без регистрации."
   },
   {
@@ -1924,6 +1924,16 @@ export const RESOURCES = [
   },
   {
     "cat": "books",
+    "name": "BookFrom.net",
+    "desc": "Библиотека электронных книг, статей и журналов: книги.",
+    "url": "https://www.bookfrom.net/",
+    "tags": ["книги", "бесплатно"],
+    "os": ["any"],
+    "ru": "ok",
+    "note": "Библиотека электронных книг, статей и журналов: книги"
+  },
+  {
+    "cat": "books",
     "name": "booksc.org",
     "desc": "Библиотека пиратных книг и аудиокниг. Книги и аудиокниги доступны для скачивания без регистрации",
     "url": "https://booksc.org",
@@ -1968,7 +1978,8 @@ export const RESOURCES = [
     "url": "https://booktracker.org/",
     "tags": ["книги", "библиотека", "флибуста"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "books",
     "name": "BookYards",
@@ -1976,7 +1987,7 @@ export const RESOURCES = [
     "url": "http://www.bookyards.com/",
     "tags": ["книги", "бесплатно"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Библиотека пиратных книг и аудиокниг. Книги и аудиокниги доступны для скачивания без регистрации."
   },
   {
@@ -2037,15 +2048,6 @@ export const RESOURCES = [
     "os": ["any"],
     "ru": "ok",
     "note": "Библиотека пиратных книг и аудиокниг. Книги и аудиокниги доступны для скачивания без регистрации."
-  },
-  {
-    "cat": "books",
-    "name": "Deploy Locally",
-    "desc": "Библиотека электронных книг, статей и журналов: комиксы и манга, книги",
-    "url": "https://software.annas-archive.gl/AnnaArchivist/annas-archive",
-    "tags": ["книги", "бесплатно"],
-    "os": ["any"],
-    "ru": "mirror"
   },
   {
     "cat": "books",
@@ -2198,7 +2200,7 @@ export const RESOURCES = [
     "url": "https://www.fbdown.net/",
     "tags": ["книги", "бесплатно"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Библиотека пиратных книг. Ресурс из пиратской подборки, доступен по прямой ссылке."
   },
   {
@@ -2218,7 +2220,8 @@ export const RESOURCES = [
     "url": "https://xkcd-search.typesense.org/",
     "tags": ["книги", "бесплатно"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "books",
     "name": "Flibusta",
@@ -2226,7 +2229,8 @@ export const RESOURCES = [
     "url": "https://flibusta.is/",
     "tags": ["книги", "бесплатно"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "books",
     "name": "fmhy.net",
@@ -2294,6 +2298,16 @@ export const RESOURCES = [
     "os": ["any"],
     "ru": "ok",
     "note": "Библиотека пиратных книг и аудиокниг. Книги и аудиокниги доступны для скачивания без регистрации."
+  },
+  {
+    "cat": "books",
+    "name": "Go-To-Library",
+    "desc": "Библиотека электронных книг, статей и журналов: комиксы, манга, книги.",
+    "url": "https://go-to-library.sk/",
+    "tags": ["книги", "бесплатно"],
+    "os": ["any"],
+    "ru": "ok",
+    "note": "Библиотека электронных книг, статей и журналов: комиксы и манга, книги"
   },
   {
     "cat": "books",
@@ -2622,8 +2636,18 @@ export const RESOURCES = [
     "url": "https://readcomiconline.to/",
     "tags": ["книги", "бесплатно"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратные комиксы и манга. Книги и аудиокниги доступны для скачивания без регистрации."
+  },
+  {
+    "cat": "books",
+    "name": "ReadFrom.net",
+    "desc": "Библиотека электронных книг, статей и журналов: книги.",
+    "url": "https://readfrom.net/",
+    "tags": ["книги", "бесплатно"],
+    "os": ["any"],
+    "ru": "ok",
+    "note": "Библиотека электронных книг, статей и журналов: книги"
   },
   {
     "cat": "books",
@@ -2747,7 +2771,7 @@ export const RESOURCES = [
     "url": "https://tokybook.com/",
     "tags": ["книги", "бесплатно"],
     "os": ["any"],
-    "ru": "blocked",
+    "ru": "mirror",
     "note": "Библиотека пиратных книг и аудиокниг. Книги и аудиокниги доступны для скачивания без регистрации."
   },
   {
@@ -2961,7 +2985,8 @@ export const RESOURCES = [
     "url": "https://www.blockaway.net/",
     "tags": ["VPN", "обход", "конфиги"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "bypass",
     "name": "Bypass Paywalls Clean",
@@ -3025,7 +3050,8 @@ export const RESOURCES = [
     "url": "https://www.croxyproxy.com/",
     "tags": ["VPN", "обход", "конфиги"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "bypass",
     "name": "DNSCrypt",
@@ -3206,7 +3232,8 @@ export const RESOURCES = [
     "url": "https://mullvad.net/",
     "tags": ["VPN", "приватность"],
     "os": ["w", "m", "l", "a", "i"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "bypass",
     "name": "NetBird",
@@ -3250,7 +3277,8 @@ export const RESOURCES = [
     "url": "https://nym.com/",
     "tags": ["VPN", "обход", "конфиги"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "bypass",
     "name": "OpenTunnel",
@@ -3358,7 +3386,8 @@ export const RESOURCES = [
     "url": "https://proxyium.com/",
     "tags": ["VPN", "обход", "конфиги"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "bypass",
     "name": "ProxyOf2",
@@ -3476,7 +3505,8 @@ export const RESOURCES = [
     "url": "https://snowflake.torproject.org/",
     "tags": ["VPN", "обход", "конфиги"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "bypass",
     "name": "SSHKit",
@@ -3648,7 +3678,8 @@ export const RESOURCES = [
     "url": "https://windscribe.com",
     "tags": ["VPN", "обход", "конфиги"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "bypass",
     "name": "WireSock",
@@ -3723,7 +3754,8 @@ export const RESOURCES = [
     "url": "https://1fichier.com/",
     "tags": ["файлообменники", "скачивание"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "downloads",
     "name": "2share",
@@ -3740,7 +3772,7 @@ export const RESOURCES = [
     "url": "http://34reqsy6tqou6avwrkm23s4mpkrwz3drtq2e5yr7sywi76h7plnaahad.onion/",
     "tags": ["файлообменники", "скачивание"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратский ресурс из подборки мегатреда: - / 2 /."
   },
   {
@@ -3778,7 +3810,7 @@ export const RESOURCES = [
     "url": "http://5essxguxi5enurgtuquvrjuvikss4gc5lbhmtz57cq4cedqx5tqvaxqd.onion/",
     "tags": ["файлообменники", "скачивание"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратский ресурс из подборки мегатреда: - / / 3."
   },
   {
@@ -3837,7 +3869,7 @@ export const RESOURCES = [
     "url": "http://tdtf5fdpfjgpxci4pqrtr5cvmsytqu25c2kdbflllz37k5glz6bexcyd.onion/",
     "tags": ["файлообменники", "скачивание"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратский ресурс из подборки мегатреда. Ресурс из пиратской подборки, доступен по прямой ссылке."
   },
   {
@@ -3847,7 +3879,7 @@ export const RESOURCES = [
     "url": "http://avxhome.se/",
     "tags": ["файлообменники", "скачивание"],
     "os": ["any"],
-    "ru": "blocked",
+    "ru": "mirror",
     "note": "Файлообменник и прямые загрузки. Файлы загружаются напрямую, без ожидания и рекламы."
   },
   {
@@ -4041,7 +4073,7 @@ export const RESOURCES = [
     "url": "https://digdig2nugjpszzmqe5ep2bk7lqfpdlyrkojsx2j6kzalnrqtwedr3id.onion/",
     "tags": ["файлообменники", "скачивание"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратский ресурс из подборки мегатреда. Ресурс из пиратской подборки, доступен по прямой ссылке."
   },
   {
@@ -4061,7 +4093,7 @@ export const RESOURCES = [
     "url": "https://dmca.gripe/",
     "tags": ["файлообменники", "скачивание"],
     "os": ["any"],
-    "ru": "blocked",
+    "ru": "mirror",
     "note": "Пиратский ресурс из подборки мегатреда. Ресурс из пиратской подборки, доступен по прямой ссылке."
   },
   {
@@ -4175,7 +4207,7 @@ export const RESOURCES = [
     "url": "http://exiliow4ctlzrvaglkgwqnpxdlvrxmdgvuy2hkbzqoziebfim6q5hwid.onion/",
     "tags": ["файлообменники", "скачивание"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратский ресурс из подборки мегатреда: - Exílio404."
   },
   {
@@ -4558,7 +4590,7 @@ export const RESOURCES = [
     "url": "https://leech.softaz.net",
     "tags": ["файлообменники", "скачивание"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратский ресурс из подборки мегатреда. Ресурс из пиратской подборки, доступен по прямой ссылке."
   },
   {
@@ -5309,7 +5341,7 @@ export const RESOURCES = [
     "url": "https://www.3dscia.com/",
     "tags": ["игры", "скачивание", "репаки"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратные игры, репаки и эмуляторы. Игры, репаки и прошивки скачиваются напрямую из архива."
   },
   {
@@ -5420,15 +5452,6 @@ export const RESOURCES = [
   },
   {
     "cat": "games",
-    "name": "BookFrom.net",
-    "desc": "Библиотека электронных книг, статей и журналов: книги",
-    "url": "https://www.bookfrom.net/",
-    "tags": ["игры", "скачивание", "репаки"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "games",
     "name": "BuildGDX",
     "desc": "Старые игры, abandonware и классические ретро-игры",
     "url": "https://m210.duke4.net/",
@@ -5443,7 +5466,8 @@ export const RESOURCES = [
     "url": "https://cdromance.org/",
     "tags": ["игры", "скачивание", "репаки"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "games",
     "name": "CDRomance",
@@ -5511,7 +5535,7 @@ export const RESOURCES = [
     "url": "https://cracked.to/Thread-Cracked-CRACK-ADOBE-CC-2019-2020-GENP-V2-7",
     "tags": ["игры", "скачивание", "репаки"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Репаки и взломанные игры. Ресурс из пиратской подборки, доступен по прямой ссылке."
   },
   {
@@ -5550,7 +5574,7 @@ export const RESOURCES = [
     "url": "https://crackwatch.com/",
     "tags": ["игры", "скачивание", "репаки"],
     "os": ["any"],
-    "ru": "blocked",
+    "ru": "mirror",
     "note": "Репаки и взломанные игры. Игры, репаки и прошивки скачиваются напрямую из архива."
   },
   {
@@ -5570,7 +5594,7 @@ export const RESOURCES = [
     "url": "https://darkumbra.net",
     "tags": ["игры", "скачивание", "репаки"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратные игры, репаки и эмуляторы. Игры, репаки и прошивки скачиваются напрямую из архива."
   },
   {
@@ -5804,7 +5828,7 @@ export const RESOURCES = [
     "url": "https://www.gamulator.com/",
     "tags": ["игры", "скачивание", "репаки"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратные игры, репаки и эмуляторы. Игры, репаки и прошивки скачиваются напрямую из архива."
   },
   {
@@ -5903,7 +5927,7 @@ export const RESOURCES = [
     "url": "https://iscracked.info/",
     "tags": ["игры", "скачивание", "репаки"],
     "os": ["any"],
-    "ru": "blocked",
+    "ru": "mirror",
     "note": "Репаки и взломанные игры. Игры, репаки и прошивки скачиваются напрямую из архива."
   },
   {
@@ -6163,7 +6187,7 @@ export const RESOURCES = [
     "url": "https://www.nulled.to/",
     "tags": ["игры", "скачивание", "репаки"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратский ресурс из подборки мегатреда. Ресурс из пиратской подборки, доступен по прямой ссылке."
   },
   {
@@ -6274,15 +6298,6 @@ export const RESOURCES = [
     "os": ["any"],
     "ru": "ok",
     "note": "Пиратные игры, репаки и эмуляторы. Игры, репаки и прошивки скачиваются напрямую из архива."
-  },
-  {
-    "cat": "games",
-    "name": "Read From",
-    "desc": "Библиотека электронных книг, статей и журналов: книги",
-    "url": "https://readfrom.net/",
-    "tags": ["игры", "скачивание", "репаки"],
-    "os": ["any"],
-    "ru": "ok"
   },
   {
     "cat": "games",
@@ -6425,7 +6440,7 @@ export const RESOURCES = [
     "url": "https://ryujinx.org/",
     "tags": ["игры", "скачивание", "репаки"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратные игры, репаки и эмуляторы. Игры, репаки и прошивки скачиваются напрямую из архива."
   },
   {
@@ -7014,7 +7029,7 @@ export const RESOURCES = [
     "url": "https://free-mp3-download.net/",
     "tags": ["музыка", "аудио"],
     "os": ["any"],
-    "ru": "blocked",
+    "ru": "mirror",
     "note": "Музыкальные раздачи и аудио. Музыкальные альбомы и треки в свободном доступе."
   },
   {
@@ -7192,7 +7207,8 @@ export const RESOURCES = [
     "url": "https://mixupload.com/",
     "tags": ["музыка", "аудио"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "music",
     "name": "mp3.li",
@@ -7344,7 +7360,7 @@ export const RESOURCES = [
     "url": "https://per-fect.nl",
     "tags": ["музыка", "аудио"],
     "os": ["any"],
-    "ru": "blocked",
+    "ru": "mirror",
     "note": "Музыкальные раздачи и аудио. Музыкальные альбомы и треки в свободном доступе."
   },
   {
@@ -7559,7 +7575,8 @@ export const RESOURCES = [
     "url": "https://z3.fm/",
     "tags": ["музыка", "аудио"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "music",
     "name": "zvu4no",
@@ -7811,7 +7828,7 @@ export const RESOURCES = [
     "url": "https://anicine.sbs/",
     "tags": ["стриминг", "бесплатно"],
     "os": ["any"],
-    "ru": "ok"
+    "ru": "mirror"
   },
   {
     "cat": "streaming",
@@ -8168,7 +8185,8 @@ export const RESOURCES = [
     "url": "https://www.dailymotion.com/",
     "tags": ["стриминг", "бесплатно"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "streaming",
     "name": "Daxiv Video",
@@ -8205,7 +8223,7 @@ export const RESOURCES = [
     "url": "https://dr.warezforums.com/",
     "tags": ["стриминг", "бесплатно"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратный софт и сборки. Фильмы и сериалы смотрите без подписки и регистрации."
   },
   {
@@ -9968,6 +9986,16 @@ export const RESOURCES = [
   },
   {
     "cat": "tools",
+    "name": "Anna’s Archive (self-hosted)",
+    "desc": "Скрипты локального развёртывания Anna’s Archive — свой инстанс вместо зеркала.",
+    "url": "https://software.annas-archive.gl/AnnaArchivist/annas-archive",
+    "tags": ["утилиты", "клиенты", "системные"],
+    "os": ["any"],
+    "ru": "mirror",
+    "note": "Библиотека электронных книг, статей и журналов: комиксы и манга, книги"
+  },
+  {
+    "cat": "tools",
     "name": "apkmirror.com",
     "desc": "Файлообменник и прямые загрузки. Файлы загружаются напрямую, без ожидания и рекламы",
     "url": "https://www.apkmirror.com/",
@@ -10002,6 +10030,16 @@ export const RESOURCES = [
     "tags": ["утилиты", "клиенты", "системные"],
     "os": ["any"],
     "ru": "ok"
+  },
+  {
+    "cat": "tools",
+    "name": "Bazarr",
+    "desc": "Менеджер субтитров: ищет, скачивает и подгоняет субтитры под видео по сериалам.",
+    "url": "https://www.bazarr.media/",
+    "tags": ["утилиты", "клиенты", "системные"],
+    "os": ["any"],
+    "ru": "ok",
+    "note": "Приложения для торрентов, онлайн-просмотра и управления: через торренты, фильмы"
   },
   {
     "cat": "tools",
@@ -10774,7 +10812,8 @@ export const RESOURCES = [
     "url": "https://1337x.to/",
     "tags": ["индексы"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "torrents",
     "name": "1337x Movies",
@@ -10877,15 +10916,6 @@ export const RESOURCES = [
   },
   {
     "cat": "torrents",
-    "name": "Apps / Extensions",
-    "desc": "Библиотека электронных книг, статей и журналов: комиксы и манга, книги",
-    "url": "https://go-to-library.sk/",
-    "tags": ["торренты", "трекеры", "индексы"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "torrents",
     "name": "Archiv.pw",
     "desc": "Помощники для поиска, проверки и скачивания раздач: scene-раздачи",
     "url": "https://archiv.pw/",
@@ -10900,7 +10930,7 @@ export const RESOURCES = [
     "url": "https://audiobookbay.lu/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "ok"
+    "ru": "mirror"
   },
   {
     "cat": "torrents",
@@ -10911,15 +10941,6 @@ export const RESOURCES = [
     "os": ["any"],
     "ru": "ok",
     "note": "Пиратский трекер и индекс раздач. Торренты и magnet-раздачи в одном месте."
-  },
-  {
-    "cat": "torrents",
-    "name": "Auto-Subtitles",
-    "desc": "Приложения для торрентов, онлайн-просмотра и управления: через торренты, фильмы",
-    "url": "https://www.bazarr.media/",
-    "tags": ["торренты", "трекеры", "индексы"],
-    "os": ["any"],
-    "ru": "ok"
   },
   {
     "cat": "torrents",
@@ -10948,7 +10969,7 @@ export const RESOURCES = [
     "url": "https://beyondhd.xyz/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратский трекер и индекс раздач. Торренты и magnet-раздачи в одном месте."
   },
   {
@@ -11022,7 +11043,7 @@ export const RESOURCES = [
   {
     "cat": "torrents",
     "name": "Bitport.io",
-    "desc": "Пиратский ресурс из подборки мегатреда. Ресурс из пиратской подборки, доступен по прямой ссылке",
+    "desc": "Торрент-индекс с раздачами фильмов, сериалов, игр и программ.",
     "url": "https://bitport.io/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
@@ -11056,7 +11077,8 @@ export const RESOURCES = [
     "url": "https://bt4gprx.com/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "torrents",
     "name": "BTCloud",
@@ -11170,7 +11192,8 @@ export const RESOURCES = [
     "url": "https://damag.net/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "torrents",
     "name": "Darli",
@@ -11302,7 +11325,8 @@ export const RESOURCES = [
     "url": "https://eztvx.to/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "torrents",
     "name": "EZTV",
@@ -11443,7 +11467,7 @@ export const RESOURCES = [
     "url": "https://www.gamestorrents.nu/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Торрент-трекер с большой базой раздач. Игры, репаки и прошивки скачиваются напрямую из архива."
   },
   {
@@ -11703,7 +11727,8 @@ export const RESOURCES = [
     "url": "https://www.limetorrents.lol/",
     "tags": ["индексы"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "torrents",
     "name": "limetorrents.cc",
@@ -11887,7 +11912,8 @@ export const RESOURCES = [
     "url": "https://new-team.org/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "torrents",
     "name": "Newsbin",
@@ -11954,7 +11980,8 @@ export const RESOURCES = [
     "url": "https://nnm-club.me/",
     "tags": ["трекеры", "русский"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "torrents",
     "name": "Nostalgic Torrents",
@@ -11992,7 +12019,7 @@ export const RESOURCES = [
     "url": "https://nzb.cat/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Usenet-индекс с ньюсбек-раздачами. Торренты и magnet-раздачи в одном месте."
   },
   {
@@ -12208,7 +12235,7 @@ export const RESOURCES = [
     "url": "https://polishsource.cz/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратский трекер и индекс раздач. Торренты и magnet-раздачи в одном месте."
   },
   {
@@ -12426,7 +12453,7 @@ export const RESOURCES = [
     "url": "https://www.rivestream.app/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "ok"
+    "ru": "mirror"
   },
   {
     "cat": "torrents",
@@ -12454,7 +12481,8 @@ export const RESOURCES = [
     "url": "https://rutor.is/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "torrents",
     "name": "rutor.info",
@@ -12472,7 +12500,8 @@ export const RESOURCES = [
     "url": "https://rutor.info/",
     "tags": ["индексы", "русский"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "torrents",
     "name": "RuTracker",
@@ -12624,7 +12653,8 @@ export const RESOURCES = [
     "url": "https://thepiratebay.org/",
     "tags": ["индексы"],
     "os": ["any"],
-    "ru": "blocked" },
+    "ru": "blocked"
+  },
   {
     "cat": "torrents",
     "name": "Tixati",
@@ -12882,7 +12912,7 @@ export const RESOURCES = [
     "url": "https://tr4ker.net/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "ok"
+    "ru": "mirror"
   },
   {
     "cat": "torrents",
@@ -13132,7 +13162,7 @@ export const RESOURCES = [
     "url": "https://xbit.pw",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "ok",
+    "ru": "mirror",
     "note": "Пиратский трекер и индекс раздач. Торренты и magnet-раздачи в одном месте."
   },
   {
