@@ -74,6 +74,21 @@ export function clearFavorites() {
   emit();
 }
 
+export function addFavorites(names) {
+  const known = new Set(RESOURCES.map((r) => r.name));
+  let added = 0;
+  for (const name of names) {
+    if (typeof name !== 'string' || !known.has(name) || state.favorites.includes(name)) continue;
+    state.favorites.push(name);
+    added++;
+  }
+  if (added) {
+    persist();
+    emit();
+  }
+  return added;
+}
+
 export function favoriteResources() {
   return state.favorites
     .map((name) => RESOURCES.find((r) => r.name === name))

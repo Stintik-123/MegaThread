@@ -52,6 +52,7 @@ const el = {
   favCount: $('#fav-count'),
   favBadge: $('#fav-badge'),
   favActions: $('#fav-actions'),
+  favImportFile: $('#fav-import-file'),
   recentBlock: $('#recent-block'),
   startGrid: $('#start-grid'),
   novpnGrid: $('#novpn-grid'),
@@ -607,8 +608,8 @@ function toMarkdown(list) {
   return out;
 }
 
-function download(filename, text) {
-  const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+function download(filename, text, mime = 'text/markdown;charset=utf-8') {
+  const blob = new Blob([text], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -805,6 +806,20 @@ function initEvents() {
       toast('Избранное сохранено в файл');
       return;
     }
+    if (e.target.closest('[data-export-fav-json]')) {
+      const payload = {
+        source: 'megathread',
+        exported: new Date().toISOString(),
+        favorites: store.getState().favorites.slice(),
+      };
+      download('megathread-избранное.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+      toast('Избранное сохранено в JSON');
+      return;
+    }
+    if (e.target.closest('[data-import-fav]')) {
+      el.favImportFile.click();
+      return;
+    }
     if (e.target.closest('[data-copy-fav]')) {
       const list = store.favoriteResources();
       const text = list.map((r) => `${r.name} — ${r.url}`).join('\n');
@@ -849,6 +864,22 @@ function initEvents() {
   el.moreBtn.addEventListener('click', () => {
     state.allShown += PAGE_SIZE;
     renderAll();
+  });
+
+  // --- импорт избранного ---
+  el.favImportFile.addEventListener('change', async () => {
+    const file = el.favImportFile.files && el.favImportFile.files[0];
+    el.favImportFile.value = '';
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      const names = Array.isArray(data) ? data : Array.isArray(data.favorites) ? data.favorites : [];
+      const added = store.addFavorites(names);
+      toast(added ? `Добавлено: ${added}` : 'Новых ресурсов в файле нет');
+      refreshLists();
+    } catch {
+      toast('Не удалось импортировать: нужен JSON со списком избранного');
+    }
   });
 
   // --- мобильное меню ---
