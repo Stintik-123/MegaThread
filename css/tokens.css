@@ -1,4 +1,4 @@
-/* MegaThread — полночная тема с индиго-акцентом.
+/* MegaThread — монохромная тема: чернила на светлом, белый на тёмном.
    Правило: цвет, шрифт, отступ и радиус живут только здесь. Вне токенов — ни одного литерала. */
 
 :root {
@@ -48,7 +48,7 @@
   --dur-slow: 320ms;
   --ease: cubic-bezier(.22, 1, .36, 1);
 
-  /* --- палитра: тёплый нейтральный цинк + индиго --- */
+  /* --- палитра: тёплый нейтральный цинк, акцент — чернила --- */
   --bg: #fafafa;
   --surface: #ffffff;
   --surface-2: #f2f2f4;
@@ -59,12 +59,12 @@
   --line: #e6e6ea;
   --line-strong: #cfcfd6;
 
-  --accent: #5b5bd6;
-  --accent-strong: #4a4ac4;
+  --accent: #131316;
+  --accent-strong: #000000;
   --accent-fg: #ffffff;
-  --accent-wash: #ededfb;
+  --accent-wash: #ececef;
 
-  --focus: #5b5bd6;
+  --focus: #131316;
   --danger: #b3261e;
   --danger-wash: #fbeaec;
 
@@ -90,7 +90,7 @@
   --overlay: rgba(19, 19, 22, .45);
 }
 
-/* Тёмная тема: глубокий графит, индиго слегка поднят по светлоте.
+/* Тёмная тема: глубокий графит, акцент поднят по светлоте до белого.
    Глубина — шаги поверхностей и волосские линии, без цветных теней. */
 [data-theme='dark'],
 :root:not([data-theme='light']) {
@@ -104,12 +104,12 @@
   --line: #232329;
   --line-strong: #38383f;
 
-  --accent: #8a8aff;
-  --accent-strong: #a1a1ff;
+  --accent: #ededf0;
+  --accent-strong: #ffffff;
   --accent-fg: #0e0e11;
-  --accent-wash: rgba(138, 138, 255, .12);
+  --accent-wash: rgba(255, 255, 255, .09);
 
-  --focus: #8a8aff;
+  --focus: #ededf0;
   --danger: #f87171;
   --danger-wash: rgba(248, 113, 113, .1);
 
@@ -140,12 +140,12 @@
     --line: #e6e6ea;
     --line-strong: #cfcfd6;
 
-    --accent: #5b5bd6;
-    --accent-strong: #4a4ac4;
+    --accent: #131316;
+    --accent-strong: #000000;
     --accent-fg: #ffffff;
-    --accent-wash: #ededfb;
+    --accent-wash: #ececef;
 
-    --focus: #5b5bd6;
+    --focus: #131316;
     --danger: #b3261e;
     --danger-wash: #fbeaec;
 
