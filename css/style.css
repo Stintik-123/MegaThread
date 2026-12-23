@@ -556,13 +556,6 @@ body.nav-open .nav-scrim { opacity: 1; pointer-events: auto; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.docitem__note {
-  display: block;
-  margin-top: 2px;
-  font-style: normal;
-  font-size: var(--fs-micro);
-  color: var(--fg-faint);
-}
 .docitem__meta,
 .row__meta {
   display: flex;
@@ -1469,6 +1462,21 @@ mark {
   border: var(--border) solid var(--line);
   object-fit: cover;
   background: var(--surface-2);
+}
+
+/* Стикер сообщества остаётся фиолетовым по умолчанию — переводим в монохром:
+   в светлой теме обесцвечиваем, в тёмной обесцвечиваем и инвертируем,
+   чтобы белая подложка не светилась пятном на графите. */
+.brand__mark img,
+.hero__avatar {
+  filter: grayscale(1);
+  transition: filter var(--dur) var(--ease);
+}
+[data-theme='dark'] .brand__mark img,
+[data-theme='dark'] .hero__avatar { filter: grayscale(1) invert(1); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .brand__mark img,
+  :root:not([data-theme='light']) .hero__avatar { filter: grayscale(1) invert(1); }
 }
 
 .hero__club { min-width: 0; }
