@@ -18,6 +18,114 @@ export function ruLabel(ru) {
   return RU_LABELS[ru] || RU_LABELS.ok;
 }
 
+/**
+ * Возвращает note, только если оно реально добавляет что-то к описанию.
+ * Данные чистятся скриптом scripts/clean-catalog-text.mjs, это страховка рендера:
+ * не показываем примечание, повторяющее desc дословно или почти дословно.
+ */
+function usefulNote(r) {
+  if (!r.note) return '';
+  const words = (s) =>
+    new Set(
+      String(s)
+        .toLowerCase()
+        .replace(/ё/g, 'е')
+        .match(/[a-zа-я0-9]+/g)
+        ?.filter((w) => w.length > 2) || []
+    );
+  const d = words(r.desc);
+  const n = words(r.note);
+  let inter = 0;
+  for (const w of n) if (d.has(w)) inter++;
+  const similar = d.size > 0 && n.size > 0 && inter / Math.min(d.size, n.size) >= 0.75;
+  const dn = String(r.desc).toLowerCase();
+  const nn = String(r.note).toLowerCase().trim();
+  if (similar || nn === dn || nn.startsWith(dn) || dn.startsWith(nn)) return '';
+  return r.note;
+}
+
+/**
+ * Чистит отображение описания: срезает приклеенные хвосты-квалификаторы
+ * («…: с автопереходом, фильмы») и шаблонный филлер второго предложения.
+ * Полная чистка данных — scripts/clean-catalog-text.mjs; это страховка рендера.
+ */
+const DESC_CAT_WORDS = {
+  torrents: ['торрент', 'трекер', 'раздач', 'магнет', 'magnet', 'индекс'],
+  streaming: ['фильм', 'сериал', 'кино', 'онлайн', 'смотреть', 'стриминг', 'подписк'],
+  anime: ['аниме', 'манга', 'комикс', 'озвучк', 'субтитр', 'додзинси'],
+  games: ['игр', 'репак', 'ром', 'rom', 'эмулятор', 'взлом', 'кряк', 'прошив'],
+  books: ['книг', 'аудиокниг', 'стать', 'журнал', 'библиотек', 'литератур', 'комикс'],
+  music: ['музык', 'альбом', 'трек', 'аудио', 'рип', 'лосслесс', 'lossless'],
+  bypass: ['vpn', 'впн', 'обход', 'блокиров', 'прокси', 'proxy', 'аноним', 'dpi', 'приват'],
+  tools: ['утилит', 'клиент', 'загрузчик', 'инструмент', 'плеер', 'архиватор', 'программ', 'приложен'],
+  downloads: ['файлообменник', 'файлообмен', 'прямые ссылки', 'загрузк', 'обмен файл'],
+};
+const DESC_BARE = new Set(['фильмы', 'сериалы', 'игры', 'книги', 'музыка', 'аниме', 'манга', 'комиксы', 'торренты', 'ромы', 'статьи', 'журналы', 'альбомы', 'приложение', 'приложения']);
+const DESC_QUAL = ['автопереход', 'hd-качеств', 'вшитыми субтитр', 'видеотека', 'прямые ссылки', 'расширение браузера', 'новеллы', 'usenet', 'scene-раздач'];
+
+/** Та же нормализация, что в scripts/clean-catalog-text.mjs: дефис — это пробел. */
+function descNorm(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/[-–—]/g, ' ')
+    .replace(/[^a-zа-я0-9\s]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+const DESC_FILLER = [
+  'торренты и magnet раздачи в одном месте',
+  'фильмы и сериалы смотрите без подписки и регистрации',
+  'аниме с озвучкой субтитрами и манга в открытом доступе',
+  'игры репаки и прошивки скачиваются напрямую из архива',
+  'книги и аудиокниги доступны для скачивания без регистрации',
+  'музыкальные альбомы и треки в свободном доступе',
+  'помогает обходить блокировки и оставаться анонимным',
+  'файлы загружаются напрямую без ожидания и рекламы',
+  'ресурс из пиратской подборки доступен по прямой ссылке',
+].map(descNorm);
+
+function descTokenRedundant(token, cat, tags) {
+  let t = token.toLowerCase().trim().replace(/^с\s+/u, '').replace(/[.\s]+$/, '');
+  if (!t || DESC_BARE.has(t)) return true;
+  for (const tag of tags) {
+    const tg = String(tag).toLowerCase();
+    if (t === tg || t.startsWith(tg) || tg.startsWith(t)) return true;
+  }
+  for (const w of DESC_QUAL) if (t.includes(w) || w.includes(t)) return true;
+  return (DESC_CAT_WORDS[cat] || []).some((w) => t.includes(w) || w.includes(t));
+}
+
+function cleanDesc(desc, cat, tags) {
+  let d = String(desc || '');
+  const k = descNorm(d);
+  const filler = DESC_FILLER.find((f) => k.includes(f));
+  if (filler) {
+    const pattern = filler
+      .split(' ')
+      .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('[^a-zA-ZА-Яа-яЁё0-9]+');
+    const next = d.replace(new RegExp('\\s*' + pattern + '[.\\s]*$', 'i'), '').replace(/[\s,;—–:-]+$/, '');
+    if (next.length >= 12 && next !== d) {
+      d = next.endsWith('.') ? next : next + '.';
+    }
+  }
+  const i = d.lastIndexOf(': ');
+  if (i > 14) {
+    const suffix = d.slice(i + 2).replace(/[.\s]+$/, '');
+    if (suffix && !/[.!?]/.test(suffix)) {
+      const tokens = suffix.split(',');
+      const kept = tokens.filter((t) => !descTokenRedundant(t, cat, tags));
+      if (kept.length < tokens.length) {
+        d = kept.length
+          ? d.slice(0, i).trim() + ': ' + kept.map((s) => s.trim()).join(', ')
+          : d.slice(0, i).replace(/[\s,;—–:-]+$/, '');
+      }
+    }
+  }
+  return d;
+}
+
 export function ruBadge(ru) {
   const id = ru || 'ok';
   return `<span class="ru ru--${id}" title="Доступность">${escapeHtml(ruLabel(id))}</span>`;
@@ -27,7 +135,8 @@ export function ruBadge(ru) {
 export function renderResource(r, { fav = false, terms = null } = {}) {
   const cat = CAT_BY_ID[r.cat];
   const name = terms ? highlight(r.name, terms) : escapeHtml(r.name);
-  const desc = terms ? highlight(r.desc, terms) : escapeHtml(r.desc);
+  const descText = cleanDesc(r.desc, r.cat, r.tags);
+  const desc = terms ? highlight(descText, terms) : escapeHtml(descText);
   const osText = r.os.map(osLabel).join(', ');
 
   return `
@@ -61,23 +170,10 @@ export function renderHit(hit, terms) {
 <div class="hit" data-name="${escapeHtml(r.name)}" role="option" aria-selected="false">
   <div class="hit__text">
     <b>${highlight(r.name, terms)}</b>
-    <small>${highlight(r.desc, terms)}</small>
+    <small>${highlight(cleanDesc(r.desc, r.cat, r.tags), terms)}</small>
     <small class="hit__cat">${escapeHtml(cat ? cat.title : '')}</small>
   </div>
 </div>`;
-}
-
-/** Строка категории. */
-export function renderCategory(cat, count) {
-  return `
-<button class="catline" type="button" data-cat="${escapeHtml(cat.id)}">
-  <span class="catline__icon">${icon(cat.icon, 18)}</span>
-  <span class="catline__text">
-    <b>${escapeHtml(cat.title)}</b>
-    <span>${escapeHtml(cat.desc)}</span>
-  </span>
-  <span class="catline__count">${count}</span>
-</button>`;
 }
 
 /** Пустое состояние. */
@@ -108,6 +204,8 @@ export function renderResourceDialog(r, fav) {
   const osText = r.os.map(osLabel).join(', ');
   const ru = r.ru || 'ok';
   const shot = 'previews/' + previewFile(r.url);
+  const note = usefulNote(r);
+
   return `
 <div class="modal__shot">
   <img src="${shot}" alt="Скриншот сайта ${escapeHtml(r.name)}" loading="lazy" data-shot>
@@ -122,13 +220,13 @@ export function renderResourceDialog(r, fav) {
     ${icon('x', 15)}
   </button>
 </div>
-<p class="modal__desc">${escapeHtml(r.desc)}</p>
+<p class="modal__desc">${escapeHtml(cleanDesc(r.desc, r.cat, r.tags))}</p>
 <div class="modal__meta">
   ${ruBadge(ru)}
   ${r.tags.map((t) => `<span class="tag">${escapeHtml(tagLabel(t))}</span>`).join('')}
   <span class="tag tag--os">${escapeHtml(osText)}</span>
 </div>
-${r.note ? `<div class="modal__note modal__note--ru"><b>${escapeHtml(ruLabel(ru))}</b><span>${escapeHtml(r.note)}</span></div>` : ''}
+${note ? `<div class="modal__note modal__note--ru"><b>${escapeHtml(ruLabel(ru))}</b><span>${escapeHtml(note)}</span></div>` : ''}
 <p class="modal__url">${escapeHtml(r.url)}</p>
 <div class="modal__actions">
   <a class="btn btn--primary" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
@@ -210,27 +308,7 @@ export function renderFacts(facts) {
    НОВЫЙ СЛОЙ: сайдбар, плитка разделов, «докс»-списки и палитра поиска
    ===================================================================== */
 
-/** Цвета категорий: 13 различимых оттенков, пригодных под белую иконку. */
-export const CAT_COLORS = {
-  media: '#1f8fb3',
-  games: '#7c5cff',
-  software: '#e0653b',
-  privacy: '#2f9e44',
-  bypass: '#c2255c',
-  ai: '#0c8599',
-  music: '#8a6d3b',
-  books: '#5f3dc4',
-  torrents: '#d9480f',
-  mobile: '#1971c2',
-  learning: '#0b7285',
-  tools: '#2b8a3e',
-  downloads: '#b35309',
-};
-
-/** Цвет категории по id. */
-export function catColor(catId) {
-  return CAT_COLORS[catId] || '#5f3dc4';
-}
+/** Цвета категорий удалены: монохромная палитра задаётся токенами в css/tokens.css. */
 
 /** Число ресурсов из карты или объекта счётчиков. */
 function countOf(counts, id) {
@@ -259,9 +337,8 @@ export function renderSidebarCats(cats, counts, activeCat = null) {
 
 /** Карточка раздела в плитке на главной. */
 export function renderCatCard(cat, count) {
-  const color = catColor(cat.id);
   return `
-<a class="catcard" href="#/cat/${escapeHtml(cat.id)}" style="--cat-color:${color}">
+<a class="catcard" href="#/cat/${escapeHtml(cat.id)}">
   <span class="catcard__icon">${icon(cat.icon, 20)}</span>
   <span class="catcard__body"><b class="catcard__title">${escapeHtml(cat.title)}</b><span class="catcard__desc">${escapeHtml(cat.desc)}</span></span>
   <span class="catcard__count">${count}</span>
@@ -297,13 +374,13 @@ function renderDocItem(r) {
   // Метки берём только те, для которых есть человекочитаемая подпись.
   const tags = (r.tags || []).filter((t) => TAG_LABELS[t]).slice(0, 3);
   const tagHtml = tags.map((t) => `<span class="tag">${escapeHtml(tagLabel(t))}</span>`).join('');
-  const note = r.note ? ` <em class="docitem__note">${escapeHtml(r.note)}</em>` : '';
+  const note = usefulNote(r);
 
   return `
     <li class="docitem" data-name="${name}">
       <div class="docitem__main">
         <button class="docitem__name" type="button" data-open="${name}">${name}</button>
-        <span class="docitem__desc">${escapeHtml(r.desc)}${note}</span>
+        <span class="docitem__desc">${escapeHtml(cleanDesc(r.desc, r.cat, r.tags || []))}</span>
       </div>
       <div class="docitem__meta">${ruBadge(r.ru)}${tagHtml}</div>
       <div class="docitem__actions">
@@ -330,7 +407,7 @@ export function renderPaletteItems(items) {
       return `
 <div class="palette__item" role="option" aria-selected="false" data-name="${escapeHtml(r.name)}" data-index="${i}">
   <span class="palette__item-icon">${icon(cat ? cat.icon : 'app', 18)}</span>
-  <span class="palette__item-text"><b>${escapeHtml(r.name)}</b><small>${escapeHtml(r.desc)}</small></span>
+  <span class="palette__item-text"><b>${escapeHtml(r.name)}</b><small>${escapeHtml(cleanDesc(r.desc, r.cat, r.tags))}</small></span>
   <span class="palette__item-cat">${escapeHtml(cat ? cat.title : '')}</span>
 </div>`;
     })
