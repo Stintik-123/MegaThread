@@ -401,6 +401,7 @@ function buildModal() {
       </div>
       <p class="lang-modal__note">Выберите язык — он сохранится в браузере и применится сразу. Статьи и комментарии остаются на языке автора.</p>
       <div class="lang-grid" id="lang-grid" data-no-i18n>${opts}</div>
+      <p class="lang-modal__foot" data-no-i18n>Interface language</p>
     </div>`;
   document.body.appendChild(modal);
 

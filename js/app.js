@@ -74,7 +74,6 @@ const el = {
   burger: $('#burger'),
   sidebar: $('#sidebar'),
   nav: $('.nav'),
-  installBtn: $('#install-btn'),
   offlineNotice: $('#offline-notice'),
   palette: $('#palette'),
   paletteInput: $('#palette-input'),
@@ -170,7 +169,7 @@ function showView(name) {
   });
   state.view = name;
   document.title = titleFor(name);
-  closeSidebar();
+  closeSidebar(false);
 }
 
 function titleFor(name) {
@@ -634,11 +633,14 @@ async function copyText(text) {
 
 function openSidebar() {
   document.body.classList.add('nav-open');
+  document.documentElement.classList.add('nav-open');
   el.burger.setAttribute('aria-expanded', 'true');
 }
 
 function closeSidebar() {
+  if (!document.body.classList.contains('nav-open')) return;
   document.body.classList.remove('nav-open');
+  document.documentElement.classList.remove('nav-open');
   if (el.burger) el.burger.setAttribute('aria-expanded', 'false');
 }
 
@@ -678,6 +680,10 @@ function initEvents() {
     if (e.key === 'Escape') {
       if (el.palette.open) {
         closePalette();
+        return;
+      }
+      if (document.body.classList.contains('nav-open')) {
+        closeSidebar();
         return;
       }
       if (el.resDialog.open) el.resDialog.close();
@@ -729,7 +735,7 @@ function initEvents() {
       e.preventDefault();
       navigate(spaLink.getAttribute('href'));
       window.scrollTo({ top: 0 });
-      closeSidebar();
+      closeSidebar(false);
       return;
     }
     const closeRes = e.target.closest('[data-close-res]');
@@ -834,9 +840,29 @@ function initEvents() {
       return;
     }
     if (e.target.closest('.sidenav__link')) {
+      closeSidebar(false);
+      return;
+    }
+    // клик по затемнению (оно нарисовано на body) закрывает выдвижное меню
+    if (!e.target.closest('#sidebar, .header, dialog')) {
       closeSidebar();
     }
   });
+
+  // при переходе на широкий экран выдвижное меню больше не нужно
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1100 && document.body.classList.contains('nav-open')) closeSidebar();
+  });
+
+  // пока открыто меню, колесо и палец за его пределами не листают страницу под ним
+  const lockOutsideDrawer = (e) => {
+    if (!document.body.classList.contains('nav-open')) return;
+    const t = e.target;
+    if (t && t.closest && t.closest('#sidebar')) return;
+    if (e.cancelable) e.preventDefault();
+  };
+  document.addEventListener('wheel', lockOutsideDrawer, { passive: false });
+  document.addEventListener('touchmove', lockOutsideDrawer, { passive: false });
 
   // --- сортировка ---
   el.sortSelect.innerHTML = SORT_OPTIONS.map(
@@ -926,19 +952,6 @@ function initPwa() {
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
-
-  let deferred = null;
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferred = e;
-    el.installBtn.hidden = false;
-  });
-  el.installBtn.addEventListener('click', async () => {
-    if (!deferred) return;
-    deferred.prompt();
-    deferred = null;
-    el.installBtn.hidden = true;
-  });
 
   window.addEventListener('offline', () => {
     if (el.offlineNotice) el.offlineNotice.hidden = false;

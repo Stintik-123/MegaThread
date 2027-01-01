@@ -114,10 +114,14 @@
 @media (max-width: 1100px) {
   /* справка по клавишам нужна только там, где есть клавиатура */
   #help-btn { display: none; }
+  /* меню прокручивается само по себе и не тянет за собой страницу */
+  .sidebar { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 }
 
 @media (max-width: 900px) {
   .tabbar { display: flex; }
+  /* под открытым меню нижние вкладки не мешают: меню занимает всю высоту */
+  body.nav-open .tabbar { display: none; }
   body { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
   .nav,
   .header__suggest { display: none; }
@@ -140,7 +144,17 @@
   .header__actions { margin-left: auto; gap: 4px; }
   .header .searchbtn__label,
   .header .searchbtn__kbd { display: none; }
-  .header .searchbtn { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  /* на телефоне поиск — такая же иконка, как язык и тема, без плашки */
+  .header .searchbtn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    background: none;
+    border-color: transparent;
+    border-radius: var(--radius-ctl);
+  }
+  .header .searchbtn:hover { background: var(--surface-2); color: var(--fg); border-color: transparent; }
   .searchbtn--wide { width: 100%; justify-content: flex-start; padding: 0 14px; height: 48px; }
   .icon-btn { min-width: 40px; min-height: 40px; }
   [data-to-top],
@@ -225,4 +239,4 @@
   .tabbar { padding-left: 4px; padding-right: 4px; }
 }
 
-html, body { overflow-x: hidden; }
+html, body { overflow-x: clip; }
