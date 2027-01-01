@@ -11,12 +11,13 @@ const RTL = new Set(RTL_LANGS);
 const CYR = /[А-Яа-яЁё]/;
 const ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
-const SKIP_SELECTOR = [
-  'script', 'style', 'noscript', 'textarea', 'code', 'pre',
+const SKIP_ATTR_SELECTOR = [
+  'script', 'style', 'noscript', 'code', 'pre',
   '.brand__name', '.prose', '.article__title', '.article__lead', '.article__author',
   '.post-card__title', '.post-card__desc', '.comment__author', '.comment__body',
   '.editor__preview', '[data-no-i18n]',
 ].join(',');
+const SKIP_SELECTOR = ['textarea', SKIP_ATTR_SELECTOR].join(',');
 
 let activeLang = 'ru';
 let dict = null;
@@ -141,6 +142,10 @@ function isSkipped(el) {
   return !!(el && el.closest && el.closest(SKIP_SELECTOR));
 }
 
+function isSkippedAttr(el) {
+  return !!(el && el.closest && el.closest(SKIP_ATTR_SELECTOR));
+}
+
 function processTextNode(node) {
   if (!node || node.nodeType !== 3) return;
   const parent = node.parentElement;
@@ -180,7 +185,7 @@ function processTextNode(node) {
 
 function processAttr(el, attr) {
   if (!el || el.nodeType !== 1 || !el.hasAttribute(attr)) return;
-  if (isSkipped(el)) return;
+  if (isSkippedAttr(el)) return;
   const raw = el.getAttribute(attr);
   if (!raw || !raw.trim()) return;
 
@@ -221,10 +226,12 @@ function walkTree(root, texts, attrs) {
     return;
   }
   if (root.nodeType !== 1) return;
-  if (isSkipped(root)) return;
-  for (const a of ATTRS) {
-    if (root.hasAttribute(a)) attrs.push([root, a]);
+  if (!isSkippedAttr(root)) {
+    for (const a of ATTRS) {
+      if (root.hasAttribute(a)) attrs.push([root, a]);
+    }
   }
+  if (isSkipped(root)) return;
   for (const child of root.childNodes) walkTree(child, texts, attrs);
 }
 
