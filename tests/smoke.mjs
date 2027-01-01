@@ -42,10 +42,9 @@ try {
   check('заголовок содержит Atlas', (await page.title()).includes('Atlas'));
 
   /* ---------- 2. счётчики ---------- */
-  const facts = await page.$$eval('.fact b', (nodes) => nodes.map((n) => n.textContent.trim()));
-  check(`полоса фактов: ${TOTAL} ресурсов`, facts[0] === String(TOTAL), facts.join('/'));
-  check(`полоса фактов: ${CAT_COUNT} разделов`, facts[1] === String(CAT_COUNT), facts.join('/'));
-  check('полоса фактов: 4 показателя', facts.length === 4, String(facts.length));
+  const heroMeta = (await page.textContent('#hero-meta')).trim();
+  check(`в шапке главной ${TOTAL} ссылок`, heroMeta.includes(`${TOTAL} ссылок`), heroMeta);
+  check(`в шапке главной ${CAT_COUNT} разделов`, heroMeta.includes(`${CAT_COUNT} разделов`), heroMeta);
 
   /* ---------- 3. плитка разделов ---------- */
   const cards = await page.$$('.catgrid .catcard');
@@ -124,7 +123,7 @@ try {
   check('в избранном одна запись', favRows === 1, String(favRows));
 
   /* ---------- 11. раздел: докс-список с группами ---------- */
-  await page.click('.nav .nav__link[href="/"]');
+  await page.click('.brand');
   await page.waitForSelector('#view-home.is-active', { timeout: 3000 });
   await page.click(`.catgrid .catcard[href="/catalog/${FIRST_CAT.id}/"]`);
   await page.waitForSelector('#view-category.is-active', { timeout: 3000 });
@@ -253,8 +252,12 @@ try {
     ruStates.every((s) => ['ru--ok', 'ru--limited', 'ru--blocked', 'ru--mirror'].includes(s)),
     ruStates.join(',')
   );
-  const novpnCards = await page.$$eval('#novpn-grid .novpn', (n) => n.length);
-  check('блок «открывается напрямую» наполнен', novpnCards >= 9, String(novpnCards));
+  await page.click('.brand');
+  await page.waitForSelector('#view-home.is-active', { timeout: 3000 });
+  const startPicks = await page.$$eval('#start-grid .pick', (n) => n.length);
+  check('в «С чего начать» десять ссылок', startPicks === 10, String(startPicks));
+  const homeSections = await page.$$eval('#view-home .section__head h2', (n) => n.map((x) => x.textContent.trim()));
+  check('на главной нет дублирующих блоков', !homeSections.some((t) => /Открывается напрямую|Подборки/i.test(t)), homeSections.join(' | '));
 
   /* ---------- 22. подборки ---------- */
   await page.click('.nav .nav__link[href="/collections/"]');
@@ -265,7 +268,7 @@ try {
   check('в подборках есть ресурсы', colItems > 0, String(colItems));
 
   /* ---------- 23. облако меток ---------- */
-  await page.click('.nav .nav__link[href="/tags/"]');
+  await page.goto(BASE + '/index.html#/tags', { waitUntil: 'networkidle' });
   await page.waitForSelector('#view-tags.is-active', { timeout: 3000 });
   const cloudItems = await page.$$eval('.tagcloud__item', (n) => n.length);
   check('облако меток отрисовано', cloudItems >= TAGS.size, `${cloudItems} vs ${TAGS.size}`);
@@ -367,6 +370,18 @@ try {
   /* ---------- 29. консоль чистая ---------- */
   const realErrors = consoleErrors.filter((e) => !/favicon|manifest|sw\.js/i.test(e));
   check('консоль без ошибок', realErrors.length === 0, realErrors.join(' | '));
+
+  /* ---------- 29b. страница поиска ---------- */
+  await page.goto(BASE + '/index.html#/search', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#view-search.is-active', { timeout: 3000 });
+  const emptySearch = await page.$$eval('#search-list .row', (n) => n.length);
+  check('поиск без запроса не вываливает весь каталог', emptySearch === 0, String(emptySearch));
+  await page.fill('#search-q', 'vpn');
+  await page.press('#search-q', 'Enter');
+  await page.waitForTimeout(300);
+  const searchRows = await page.$$eval('#search-list .row', (n) => n.length);
+  check('форма поиска на /search/ ищет по каталогу', searchRows > 0, String(searchRows));
+  check('запрос попал в адрес', page.url().includes('q=vpn'), page.url());
 
   /* ---------- 30. мобильная вёрстка ---------- */
   const mobile = await context.newPage();

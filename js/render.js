@@ -297,13 +297,6 @@ export function renderShortcuts(list) {
 </dl>`;
 }
 
-/** Полоса фактов: только измеренные числа. */
-export function renderFacts(facts) {
-  return facts
-    .map((f) => `<div class="fact"><b>${escapeHtml(f.value)}</b><span>${escapeHtml(f.label)}</span></div>`)
-    .join('');
-}
-
 /* =====================================================================
    НОВЫЙ СЛОЙ: сайдбар, плитка разделов, «докс»-списки и палитра поиска
    ===================================================================== */

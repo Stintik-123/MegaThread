@@ -5,7 +5,7 @@ import { RESOURCES, CATEGORIES } from '../js/data.js';
 const names = RESOURCES.map((r) => r.name);
 const pick = (want) => names.find((n) => n.toLowerCase() === want.toLowerCase()) || names.find((n) => n.toLowerCase().includes(want.toLowerCase()));
 
-const WANTS = ['RuTracker', 'rutor.info', 'LibGen', 'Nyaa', 'FitGirl Repacks', 'AmneziaVPN', "Anna's Archive", 'qBittorrent', 'uBlock Origin', 'TorrentGalaxy', 'Wotaku', 'Z-Library'];
+const WANTS = ['RuTracker', 'rutor.info', 'LibGen', 'Nyaa', 'FitGirl Repacks', 'AmneziaVPN', "Anna's Archive", 'qBittorrent', 'uBlock Origin', 'Wotaku', 'Z-Library'];
 const picks = WANTS.map(pick).filter(Boolean);
 
 const tagCount = new Set(RESOURCES.flatMap((r) => r.tags)).size;

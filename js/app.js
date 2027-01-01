@@ -30,10 +30,8 @@ const el = {
     about: $('#view-about'),
     rules: $('#view-rules'),
   },
-  facts: $('#facts'),
   catGrid: $('#cat-grid'),
   sidebarCats: $('#sidebar-cats'),
-  heroBadge: $('#hero-badge'),
   heroMeta: $('#hero-meta'),
   allList: $('#all-list'),
   allTags: $('#all-tags'),
@@ -52,17 +50,16 @@ const el = {
   favCount: $('#fav-count'),
   favBadge: $('#fav-badge'),
   favActions: $('#fav-actions'),
-  favImportFile: $('#fav-import-file'),
   recentBlock: $('#recent-block'),
   startGrid: $('#start-grid'),
-  novpnGrid: $('#novpn-grid'),
-  collections: $('#collections'),
   collectionsPage: $('#collections-page'),
   colCount: $('#col-count'),
   tagcloud: $('#tagcloud'),
   tagsCount: $('#tags-count'),
   searchTitle: $('#search-title'),
   searchCount: $('#search-count'),
+  searchForm: $('#search-form'),
+  searchInput: $('#search-q'),
   searchList: $('#search-list'),
   ruLegend: $('#ru-legend'),
   toast: $('#toast'),
@@ -192,25 +189,15 @@ function titleFor(name) {
 
 /* ============================ главный вид ============================ */
 
-function renderFacts() {
+function renderHeroMeta() {
   const tagCount = catalog.allTags().length;
-  const working = RESOURCES.filter((r) => (r.ru || 'ok') === 'ok').length;
-  el.facts.innerHTML = render.renderFacts([
-    { value: String(RESOURCES.length), label: 'ресурсов в каталоге' },
-    { value: String(CATEGORIES.length), label: 'разделов' },
-    { value: String(working), label: 'открываются напрямую' },
-    { value: String(tagCount), label: 'меток' },
-  ]);
-  if (el.heroBadge) {
-    el.heroBadge.textContent = `${RESOURCES.length} ресурсов · ${CATEGORIES.length} разделов`;
-  }
   if (el.heroMeta) {
     el.heroMeta.textContent = `${RESOURCES.length} ссылок · ${CATEGORIES.length} разделов · ${tagCount} меток`;
   }
 }
 
 const START_PICKS = [
-  'RuTracker', 'rutor.info', 'LibGen', 'Nyaa', 'FitGirl Repacks', 'Anna\'s Archive', 'qBittorrent', 'uBlock Origin', 'TorrentGalaxy', 'Wotaku', 'Z-Library',
+  'RuTracker', 'rutor.info', 'LibGen', 'Nyaa', 'FitGirl Repacks', 'Anna\'s Archive', 'qBittorrent', 'uBlock Origin', 'Wotaku', 'Z-Library',
 ];
 
 function renderStartPicks() {
@@ -238,23 +225,6 @@ function renderCategories() {
 function renderSidebar() {
   const counts = catalog.categoryCounts();
   el.sidebarCats.innerHTML = render.renderSidebarCats(CATEGORIES, counts);
-}
-
-/** Ресурсы, которые открываются напрямую, без обходных инструментов. */
-function renderNoVpn() {
-  const list = RESOURCES.filter((r) => (r.ru || 'ok') === 'ok').slice(0, 9);
-  el.novpnGrid.innerHTML = list
-    .map(
-      (r) => `
-<button class="novpn" type="button" data-open="${r.name.replace(/"/g, '&quot;')}">
-  <span class="novpn__icon">${icon(CAT_BY_ID[r.cat] ? CAT_BY_ID[r.cat].icon : 'app', 16)}</span>
-  <span class="novpn__body">
-    <span class="novpn__name">${r.name}</span>
-    <span class="novpn__desc">${r.desc}</span>
-  </span>
-</button>`
-    )
-    .join('');
 }
 
 function renderRecent() {
@@ -474,7 +444,6 @@ function renderCollections() {
     const total = collectionTotal(col);
     return render.renderCollection({ ...col, total }, items);
   }).join('');
-  if (el.collections) el.collections.innerHTML = html;
   if (el.collectionsPage) el.collectionsPage.innerHTML = html;
 }
 
@@ -514,9 +483,20 @@ function searchPageItems(params) {
 }
 
 function renderSearchPage(params) {
-  const q = params.get('q');
+  const q = (params.get('q') || '').trim();
   const tag = params.get('tag');
   const cat = params.get('cat');
+  const ru = params.get('ru');
+  const os = params.get('os');
+
+  if (el.searchInput) el.searchInput.value = q;
+
+  if (!q && !tag && !cat && !ru && !os) {
+    el.searchTitle.textContent = 'Поиск';
+    el.searchCount.textContent = '';
+    el.searchList.innerHTML = render.renderEmpty('Введите запрос', 'Например: VPN, аниме, торренты, книги.');
+    return;
+  }
 
   const list = catalog.sortResources(searchPageItems(params), store.getState().sort);
 
@@ -524,6 +504,8 @@ function renderSearchPage(params) {
   if (q) title = 'Результаты: ' + q;
   else if (tag) title = 'Метка: ' + (TAG_LABELS[tag] || tag);
   else if (cat) title = 'Раздел: ' + (CAT_BY_ID[cat] ? CAT_BY_ID[cat].title : cat);
+  else if (ru) title = 'Статус: ' + (RU_LABELS[ru] || ru);
+  else title = 'Поиск';
 
   el.searchTitle.textContent = title;
   el.searchCount.textContent = list.length + ' ' + plural(list.length, 'ресурс', 'ресурса', 'ресурсов');
@@ -680,6 +662,16 @@ function initEvents() {
     if (e.target === el.palette) closePalette();
   });
 
+  // --- поиск на странице /search/ ---
+  if (el.searchForm) {
+    el.searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = el.searchInput ? el.searchInput.value.trim() : '';
+      navigate(buildHash('search', { params: q ? { q } : {} }));
+      window.scrollTo({ top: 0 });
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
     const inField = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
 
@@ -765,11 +757,6 @@ function initEvents() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    const qchip = e.target.closest('[data-q]');
-    if (qchip) {
-      openPalette(qchip.dataset.q);
-      return;
-    }
     const openBtn = e.target.closest('[data-open]');
     if (openBtn) {
       openResource(openBtn.dataset.open);
@@ -821,10 +808,6 @@ function initEvents() {
       toast('Избранное сохранено в JSON');
       return;
     }
-    if (e.target.closest('[data-import-fav]')) {
-      el.favImportFile.click();
-      return;
-    }
     if (e.target.closest('[data-copy-fav]')) {
       const list = store.favoriteResources();
       const text = list.map((r) => `${r.name} — ${r.url}`).join('\n');
@@ -869,22 +852,6 @@ function initEvents() {
   el.moreBtn.addEventListener('click', () => {
     state.allShown += PAGE_SIZE;
     renderAll();
-  });
-
-  // --- импорт избранного ---
-  el.favImportFile.addEventListener('change', async () => {
-    const file = el.favImportFile.files && el.favImportFile.files[0];
-    el.favImportFile.value = '';
-    if (!file) return;
-    try {
-      const data = JSON.parse(await file.text());
-      const names = Array.isArray(data) ? data : Array.isArray(data.favorites) ? data.favorites : [];
-      const added = store.addFavorites(names);
-      toast(added ? `Добавлено: ${added}` : 'Новых ресурсов в файле нет');
-      refreshLists();
-    } catch {
-      toast('Не удалось импортировать: нужен JSON со списком избранного');
-    }
   });
 
   // --- мобильное меню ---
@@ -988,11 +955,10 @@ function init() {
   initEvents();
   initPwa();
 
-  renderFacts();
+  renderHeroMeta();
   renderCategories();
   renderSidebar();
   renderStartPicks();
-  renderNoVpn();
   renderCollections();
   renderTags();
   renderRuLegend();

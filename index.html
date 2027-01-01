@@ -24,8 +24,8 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=2">
 <link rel="icon" href="/icons/site-avatar.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/site-avatar-180.png?v=2">
-<link rel="stylesheet" href="/css/style.css?v=23">
-<link rel="stylesheet" href="/css/atlas.css?v=1">
+<link rel="stylesheet" href="/css/style.css?v=24">
+<link rel="stylesheet" href="/css/atlas.css?v=2">
 <script>
 /* Тема применяется до первой отрисовки, чтобы не было вспышки светлого фона. */
 (function () {
@@ -90,18 +90,14 @@
     </a>
 
     <nav class="nav" aria-label="Основная навигация">
-      <a href="/" data-link class="nav__link is-active">Каталог</a>
+      <a href="/catalog/" data-link class="nav__link">Каталог</a>
       <a href="/collections/" data-link class="nav__link">Подборки</a>
-      <a href="/tags/" data-link class="nav__link">Метки</a>
       <a href="/blog/" class="nav__link">Статьи</a>
       <a href="/guides/" class="nav__link">Гайды</a>
-      <a href="/guestbook/" class="nav__link">Гостевая</a>
       <a href="/favorites/" data-link class="nav__link">
         Избранное
         <span class="nav__count" id="fav-badge" hidden>0</span>
       </a>
-      <a href="/about/" data-link class="nav__link">О проекте</a>
-      <a href="https://github.com/Stintik-123/MegaThread" target="_blank" rel="noopener noreferrer" class="nav__link">GitHub</a>
     </nav>
 
     <div class="header__actions">
@@ -139,45 +135,19 @@
       <div class="sidenav">
         <div class="sidenav__title">Разделы</div>
         <nav class="sidenav__nav" id="sidebar-cats" aria-label="Разделы каталога"></nav>
-      </div>
-
-      <div class="sidenav">
-        <div class="sidenav__title">Инструменты</div>
-        <nav class="sidenav__nav" aria-label="Инструменты">
+        <nav class="sidenav__nav" aria-label="Весь каталог">
           <a class="sidenav__link" href="/catalog/" data-link>Весь каталог</a>
+        </nav>
+      </div>
+
+      <div class="sidenav">
+        <div class="sidenav__title">Ещё</div>
+        <nav class="sidenav__nav" aria-label="Другие разделы">
           <a class="sidenav__link" href="/collections/" data-link>Подборки</a>
-          <a class="sidenav__link" href="/tags/" data-link>Метки</a>
-          <a class="sidenav__link" href="/favorites/" data-link>Избранное</a>
-          <a class="sidenav__link" href="/search/" data-link>Поиск</a>
-        </nav>
-      </div>
-
-      <div class="sidenav">
-        <div class="sidenav__title">Часто ищут</div>
-        <nav class="sidenav__nav sidenav__nav--chips" aria-label="Частые запросы">
-          <button type="button" class="qchip" data-q="vpn">VPN</button>
-          <button type="button" class="qchip" data-q="аниме">Аниме</button>
-          <button type="button" class="qchip" data-q="торренты">Торренты</button>
-          <button type="button" class="qchip" data-q="игры">Игры</button>
-          <button type="button" class="qchip" data-q="книги">Книги</button>
-          <button type="button" class="qchip" data-q="ии">ИИ</button>
-          <button type="button" class="qchip" data-q="разработка">Разработка</button>
-        </nav>
-      </div>
-
-      <div class="sidenav">
-        <div class="sidenav__title">Читать</div>
-        <nav class="sidenav__nav" aria-label="Статьи и гайды">
           <a class="sidenav__link" href="/blog/">Статьи</a>
           <a class="sidenav__link" href="/guides/">Гайды</a>
           <a class="sidenav__link" href="/guestbook/">Гостевая книга</a>
-          <a class="sidenav__link" href="/write/">Написать статью</a>
-        </nav>
-      </div>
-
-      <div class="sidenav">
-        <div class="sidenav__title">О проекте</div>
-        <nav class="sidenav__nav" aria-label="О проекте">
+          <a class="sidenav__link" href="/about/" data-link>О проекте</a>
           <a class="sidenav__link" href="/rules/" data-link>Правила и дисклеймер</a>
           <a class="sidenav__link" href="https://github.com/Stintik-123/MegaThread" target="_blank" rel="noopener noreferrer">Исходный код</a>
         </nav>
@@ -195,7 +165,6 @@
         <p class="hero__meta" id="hero-meta">Собирается вручную</p>
         <h1 class="hero__title">Сборник <em>пиратских ресурсов и трекеров</em></h1>
         <p class="hero__sentence">Торрент-трекеры, онлайн-кино и сериалы, аниме, репаки игр, библиотеки книг и инструменты обхода блокировок. У каждой ссылки метка доступности: открывается, нужен обход или зеркало.</p>
-
         <div class="hero__search">
           <button class="searchbtn searchbtn--wide" id="search-open-hero" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -203,30 +172,12 @@
             <kbd>Ctrl K</kbd>
           </button>
         </div>
-
         <div class="hero__tools">
           <a class="link-btn" href="/catalog/" data-link>Весь каталог</a>
         </div>
       </div>
-
-      <figure class="hero__visual hero__visual--club">
-        <span class="hero__avatar-wrap">
-          <img class="photo-avatar photo-avatar--hero" src="/icons/RuPiracy.png" alt="Аватар сообщества r/Ru_Piracy" width="512" height="512" decoding="async">
-        </span>
-        <div class="hero__club">
-          <b>r/Ru_Piracy</b>
-          <span>Пиратское русскоязычное сообщество</span>
-          <span class="hero__club-meta">Каталог собран из FMHY, мегатреда Reddit и открытых списков</span>
-        </div>
-      </figure>
     </div>
-
-    <div class="facts" id="facts"></div>
-
-    <section class="quick" aria-label="Быстрый доступ"><a class="quick__tile" href="/catalog/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><b>Каталог</b><small>Все ресурсы</small></a><a class="quick__tile" href="/search/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><b>Поиск</b><small>По всему сайту</small></a><a class="quick__tile" href="/collections/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><b>Подборки</b><small>Готовые наборы</small></a><a class="quick__tile" href="/favorites/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/></svg></span><b>Избранное</b><small>Сохранённое</small></a><a class="quick__tile" href="/blog/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></span><b>Статьи</b><small>Разборы тем</small></a><a class="quick__tile" href="/guides/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><b>Гайды</b><small>Пошагово</small></a><a class="quick__tile" href="/guestbook/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>Гостевая</b><small>Вопросы и отзывы</small></a><a class="quick__tile" href="/write/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><b>Написать</b><small>Статья или ресурс</small></a></section>
-
     <section class="section" id="recent-block" hidden></section>
-
     <section class="section">
       <div class="section__head">
         <h2>Разделы каталога</h2>
@@ -241,22 +192,6 @@
         <p>Десять ссылок, которые закрывают большинство задач</p>
       </div>
       <div class="picks" id="start-grid"></div>
-    </section>
-
-    <section class="section">
-      <div class="section__head">
-        <h2>Открывается напрямую</h2>
-        <p>Ресурсы, которые не требуют обходных инструментов</p>
-      </div>
-      <div class="no-vpn" id="novpn-grid"></div>
-    </section>
-
-    <section class="section">
-      <div class="section__head">
-        <h2>Подборки</h2>
-        <p>Готовые наборы под конкретные задачи: без обхода блокировок, на русском, для новичка</p>
-      </div>
-      <div class="collections" id="collections"></div>
     </section>
   </section>
 
@@ -308,11 +243,7 @@
       <div class="page-head__count"><b id="fav-count">0</b><span>сохранено</span></div>
     </div>
     <div class="fav-actions" id="fav-actions" hidden>
-      <button class="btn btn--quiet" id="fav-export" type="button" data-export-fav>Скачать списком</button>
-      <button class="btn btn--quiet" id="fav-export-json" type="button" data-export-fav-json>Скачать JSON</button>
       <button class="btn btn--quiet" id="fav-copy" type="button" data-copy-fav>Скопировать список</button>
-      <button class="btn btn--quiet" id="fav-import" type="button" data-import-fav>Импорт</button>
-      <input id="fav-import-file" type="file" accept="application/json,.json" hidden>
       <button class="btn btn--quiet is-danger" id="fav-clear" type="button" data-clear-fav>Очистить всё</button>
     </div>
     <div class="res-list" id="fav-list"></div>
@@ -350,6 +281,11 @@
         <p id="search-count"></p>
       </div>
     </div>
+    <form class="search-form" id="search-form" action="/search/" method="get" role="search">
+      <label class="visually-hidden" for="search-q">Поиск по каталогу</label>
+      <input class="input" id="search-q" name="q" type="search" placeholder="Поиск по каталогу…" autocomplete="off" spellcheck="false">
+      <button class="btn btn--primary" type="submit">Найти</button>
+    </form>
     <div class="res-list" id="search-list"></div>
   </section>
 
@@ -372,7 +308,7 @@
         <li><b>Поиск</b> понимает синонимы: «впн» находит VPN, «торренты» — трекеры, «репаки» — игры.</li>
         <li><b>Фильтры</b> по меткам и платформам записываются в адрес страницы — ссылкой можно поделиться.</li>
         <li><b>Клик по названию</b> открывает карточку ресурса со скриншотом и подробностями, <b>звёздочка</b> добавляет его в избранное.</li>
-        <li><b>Клавиши:</b> <code>R</code> — случайный ресурс, <code>?</code> — все горячие клавиши.</li>
+        <li><b>Клавиша</b> <code>?</code> открывает список горячих клавиш.</li>
       </ul>
 
       <h2>Что здесь не так</h2>
@@ -425,7 +361,6 @@
     </div>
     <nav class="footer__links" aria-label="Ссылки">
       <a href="/collections/" data-link>Подборки</a>
-      <a href="/tags/" data-link>Метки</a>
       <a href="/blog/">Статьи</a>
       <a href="/guides/">Гайды</a>
       <a href="/about/" data-link>О проекте</a>
