@@ -158,8 +158,10 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="manifest" href="/manifest.json">
-<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
-<link rel="apple-touch-icon" href="/icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+<link rel="icon" href="/icons/site-avatar.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/site-avatar-180.png">
 <link rel="stylesheet" href="/css/style.css?v=23">
 <link rel="stylesheet" href="/css/pages.css?v=23">
 ${extraHead}

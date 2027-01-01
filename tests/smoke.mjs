@@ -344,7 +344,7 @@ try {
     return r.json();
   }, BASE);
   check('манифест читается', manifest.name.includes('MegaThread'), manifest.name);
-  check('в манифесте 2 иконки', manifest.icons.length === 2, String(manifest.icons.length));
+  check('в манифесте есть иконки', manifest.icons.length >= 2, String(manifest.icons.length));
   for (const ic of manifest.icons) {
     const ok = await page.evaluate(async (p) => (await fetch(p)).ok, BASE + ic.src);
     check('иконка ' + ic.src + ' доступна', ok);

@@ -1,4 +1,4 @@
-const CACHE = 'megathread-v23';
+const CACHE = 'megathread-v24';
 const PREVIEW_CACHE = 'megathread-previews-v2';
 
 // Все модули и стили, от которых зависит интерактивный каталог.
@@ -26,8 +26,13 @@ const ASSETS = [
   '/js/i18n.js',
   '/js/langs.js',
   '/manifest.json',
-  '/icons/icon.svg',
-  '/icons/icon-maskable.svg',
+  '/icons/site-avatar.ico',
+  '/icons/favicon-32x32.png',
+  '/icons/favicon-16x16.png',
+  '/icons/site-avatar-180.png',
+  '/icons/site-avatar-192.png',
+  '/icons/site-avatar-512.png',
+  '/icons/site-avatar-maskable-512.png',
 ];
 
 self.addEventListener('install', (event) => {
