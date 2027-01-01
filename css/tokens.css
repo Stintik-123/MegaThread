@@ -49,6 +49,7 @@
   --ease: cubic-bezier(.22, 1, .36, 1);
 
   /* --- палитра: тёплый нейтральный цинк, акцент — чернила --- */
+  color-scheme: light;
   --bg: #fafafa;
   --surface: #ffffff;
   --surface-2: #f2f2f4;
@@ -90,10 +91,15 @@
   --overlay: rgba(19, 19, 22, .45);
 }
 
-/* Тёмная тема: глубокий графит, акцент поднят по светлоте до белого.
-   Глубина — шаги поверхностей и волосские линии, без цветных теней. */
-[data-theme='dark'],
-:root:not([data-theme='light']) {
+/* Тема.
+   База (:root) — светлая палитра выше.
+   Тёмная включается двумя способами: явным выбором [data-theme='dark']
+   или системной настройкой, если пользователь не выбрал светлую явно.
+   Явный выбор всегда сильнее системного — раньше светлая тема не
+   применялась на устройствах с тёмной системой. */
+
+[data-theme='dark'] {
+  color-scheme: dark;
   --bg: #0e0e11;
   --surface: #141418;
   --surface-2: #1d1d22;
@@ -128,39 +134,40 @@
   --overlay: rgba(0, 0, 0, .6);
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) {
-    --bg: #fafafa;
-    --surface: #ffffff;
-    --surface-2: #f2f2f4;
-    --surface-3: #e8e8ec;
-    --fg: #131316;
-    --fg-muted: #55555e;
-    --fg-faint: #7c7c86;
-    --line: #e6e6ea;
-    --line-strong: #cfcfd6;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #0e0e11;
+    --surface: #141418;
+    --surface-2: #1d1d22;
+    --surface-3: #26262c;
+    --fg: #ededf0;
+    --fg-muted: #a3a3ad;
+    --fg-faint: #7f7f8a;
+    --line: #232329;
+    --line-strong: #38383f;
 
-    --accent: #131316;
-    --accent-strong: #000000;
-    --accent-fg: #ffffff;
-    --accent-wash: #ececef;
+    --accent: #ededf0;
+    --accent-strong: #ffffff;
+    --accent-fg: #0e0e11;
+    --accent-wash: rgba(255, 255, 255, .09);
 
-    --focus: #131316;
-    --danger: #b3261e;
-    --danger-wash: #fbeaec;
+    --focus: #ededf0;
+    --danger: #f87171;
+    --danger-wash: rgba(248, 113, 113, .1);
 
-    --st-ok-fg: #40795c;
+    --st-ok-fg: #6fae8c;
     --st-ok-bg: transparent;
-    --st-limited-fg: #8d6a2f;
+    --st-limited-fg: #c2a061;
     --st-limited-bg: transparent;
-    --st-blocked-fg: #8a4a44;
+    --st-blocked-fg: #d98a84;
     --st-blocked-bg: transparent;
-    --st-mirror-fg: #4a5a8a;
+    --st-mirror-fg: #8fa3d9;
     --st-mirror-bg: transparent;
 
-    --shadow-1: 0 1px 2px rgba(19, 19, 22, .06);
-    --shadow-2: 0 8px 24px rgba(19, 19, 22, .10);
-    --shadow-3: 0 24px 48px -16px rgba(19, 19, 22, .28);
-    --overlay: rgba(19, 19, 22, .45);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, .5);
+    --shadow-2: 0 8px 24px rgba(0, 0, 0, .55);
+    --shadow-3: 0 24px 48px -16px rgba(0, 0, 0, .8);
+    --overlay: rgba(0, 0, 0, .6);
   }
 }

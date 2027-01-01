@@ -1,0 +1,40 @@
+-- MegaThread: схема базы D1 (SQLite).
+-- Применение: wrangler d1 execute megathread-db --remote --file=schema.sql
+
+CREATE TABLE IF NOT EXISTS articles (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT NOT NULL UNIQUE,
+  type TEXT NOT NULL DEFAULT 'article' CHECK (type IN ('article', 'guide')),
+  title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  body_md TEXT NOT NULL,
+  author TEXT NOT NULL DEFAULT 'Аноним',
+  tags TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'published' CHECK (status IN ('published', 'hidden')),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  ip_hash TEXT NOT NULL DEFAULT '',
+  search_text TEXT NOT NULL DEFAULT ''
+);
+
+CREATE INDEX IF NOT EXISTS idx_articles_type_status_created
+  ON articles (type, status, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_articles_ip_created
+  ON articles (ip_hash, created_at);
+
+CREATE TABLE IF NOT EXISTS comments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  page TEXT NOT NULL,
+  author TEXT NOT NULL DEFAULT 'Аноним',
+  body TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'published' CHECK (status IN ('published', 'hidden')),
+  ip_hash TEXT NOT NULL DEFAULT ''
+);
+
+CREATE INDEX IF NOT EXISTS idx_comments_page_status_created
+  ON comments (page, status, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_comments_ip_created
+  ON comments (ip_hash, created_at);

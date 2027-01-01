@@ -1,18 +1,22 @@
 {
   "name": "megathread",
   "private": true,
-  "description": "MegaThread — пиратский сборник трекеров, раздач, зеркал и инструментов. Одностраничник на чистом HTML/CSS/JS.",
+  "description": "MegaThread — пиратский сборник трекеров, раздач, зеркал и инструментов. SPA-каталог + блог, гайды и гостевая книга на Cloudflare Pages (Functions + D1).",
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "build": "node scripts/generate-fallback.mjs",
+    "build": "node scripts/generate-fallback.mjs && node scripts/build-site.mjs",
     "clean:catalog": "node scripts/clean-catalog-text.mjs && node scripts/generate-fallback.mjs",
     "build:og": "node scripts/make-og.mjs",
     "build:catalog": "node scripts/build-piracy-catalog.mjs && node scripts/build-groups.mjs && node scripts/sync-numbers.mjs && node scripts/clean-catalog-text.mjs && node scripts/generate-fallback.mjs && node scripts/make-og.mjs",
     "fetch:links": "node scripts/fmhy-fetch.mjs && node scripts/reddit-fetch.mjs",
     "fetch:previews": "node scripts/fetch-previews-piracy.mjs",
     "shots": "node scripts/shots.mjs",
-    "test": "node tests/smoke.mjs"
+    "test": "node tests/smoke.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "seed:sql": "node scripts/seed-sql.mjs",
+    "dev:pages": "npm run build && wrangler pages dev dist --port 8788 --ip 127.0.0.1",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=megathread-ru --branch=main"
   },
   "devDependencies": {
     "playwright": "^1.57.0"

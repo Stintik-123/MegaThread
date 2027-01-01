@@ -118,15 +118,15 @@ try {
   check('избранное пережило перезагрузку', badgeAfter.trim() === '1', badgeAfter);
 
   /* ---------- 10. страница избранного ---------- */
-  await page.click('.nav__link[href="#/favorites"]');
+  await page.click('.nav .nav__link[href="/favorites/"]');
   await page.waitForSelector('#view-favorites.is-active', { timeout: 3000 });
   const favRows = await page.$$eval('#fav-list .row', (n) => n.length);
   check('в избранном одна запись', favRows === 1, String(favRows));
 
   /* ---------- 11. раздел: докс-список с группами ---------- */
-  await page.click('.nav__link[href="#/"]');
+  await page.click('.nav .nav__link[href="/"]');
   await page.waitForSelector('#view-home.is-active', { timeout: 3000 });
-  await page.click(`.catgrid .catcard[href="#/cat/${FIRST_CAT.id}"]`);
+  await page.click(`.catgrid .catcard[href="/catalog/${FIRST_CAT.id}/"]`);
   await page.waitForSelector('#view-category.is-active', { timeout: 3000 });
   const catTitle = await page.textContent('#cat-title');
   check(`открылся раздел «${FIRST_CAT.title}»`, catTitle.trim() === FIRST_CAT.title, catTitle);
@@ -257,7 +257,7 @@ try {
   check('блок «открывается напрямую» наполнен', novpnCards >= 9, String(novpnCards));
 
   /* ---------- 22. подборки ---------- */
-  await page.click('.nav__link[href="#/collections"]');
+  await page.click('.nav .nav__link[href="/collections/"]');
   await page.waitForSelector('#view-collections.is-active', { timeout: 3000 });
   const colCards = await page.$$eval('#view-collections .colcard', (n) => n.length);
   check('подборок не меньше восьми', colCards >= 8, String(colCards));
@@ -265,7 +265,7 @@ try {
   check('в подборках есть ресурсы', colItems > 0, String(colItems));
 
   /* ---------- 23. облако меток ---------- */
-  await page.click('.nav__link[href="#/tags"]');
+  await page.click('.nav .nav__link[href="/tags/"]');
   await page.waitForSelector('#view-tags.is-active', { timeout: 3000 });
   const cloudItems = await page.$$eval('.tagcloud__item', (n) => n.length);
   check('облако меток отрисовано', cloudItems >= TAGS.size, `${cloudItems} vs ${TAGS.size}`);
@@ -354,7 +354,7 @@ try {
   const broken = await page.evaluate(async () => {
     const urls = [...document.querySelectorAll('a[href]')]
       .map((a) => a.getAttribute('href'))
-      .filter((h) => h && !h.startsWith('http') && !h.startsWith('#'));
+      .filter((h) => h && !h.startsWith('http') && !h.startsWith('#') && /\.[a-z0-9]+(?:[?#]|$)/i.test(h));
     const out = [];
     for (const u of urls) {
       const r = await fetch(u);

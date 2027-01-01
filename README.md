@@ -12,7 +12,7 @@
 
 У каждого ресурса есть честная метка доступности: открывается, работает с оговорками, заблокирован или требует зеркала. Каталог не делает вид, что заблокированный сервис откроется.
 
-Одностраничник на чистом HTML/CSS/JS: без сборки, без фреймворков, без внешних зависимостей в рантайме. Работает офлайн, ставится как PWA, читается без JavaScript.
+Сайт живёт на **Cloudflare Pages** (Functions + D1): [megathread-ru.pages.dev](https://megathread-ru.pages.dev/). Каталог — SPA на чистом HTML/CSS/JS без фреймворков и внешних зависимостей в рантайме: работает офлайн, ставится как PWA, читается без JavaScript. Плюс серверные разделы: **блог**, **гайды**, **гостевая книга** и **редактор** с открытой публикацией — статьи и комментарии хранятся в D1 (SQLite), страницы статей и списков рендерятся на сервере и индексируются поисковиками.
 
 ## Что умеет
 
@@ -36,6 +36,12 @@
 | Темы | светлая и тёмная, по умолчанию — как в системе, выбор запоминается |
 | Офлайн | service worker: навигация network-first, статика cache-first, скриншоты сайтов — отдельный кэш |
 | Без JavaScript | `noscript.html` — полный каталог обычной страницей со статусами доступности, генерируется скриптом |
+| Блог и гайды | `/blog/` и `/guides/`: списки с поиском, серверный рендер, RSS-лента `/rss.xml`, `sitemap.xml`, микроразметка Schema.org (Article / HowTo) |
+| Открытая публикация | `/write/` — любой посетитель публикует статью или гайд без регистрации и ключа; Markdown, предпросмотр, черновик в браузере |
+| Комментарии | к статьям, гайдам и в гостевой книге — без аккаунтов; ограничение частоты по IP, ловушка для ботов |
+| Модерация | удаление статей и комментариев по админ-ключу (`ADMIN_KEY`, заголовок `x-admin-key`) через API |
+| Тема | светлая/тёмная/как в системе — без вспышки при загрузке, выбор запоминается, работает и на серверных страницах |
+| Адреса | настоящие пути (`/catalog/torrents/`, `/blog/<slug>/`) вместо хэшей; старые ссылки `#/cat/...` продолжают работать |
 
 ## Дизайн
 
@@ -53,12 +59,32 @@
 
 ```
 .
-├── index.html              # разметка: hero, поиск, факты, разделы, страницы, диалоги
+├── index.html              # SPA-оболочка каталога: hero, поиск, факты, разделы, страницы, диалоги
 ├── noscript.html           # статический каталог (генерируется)
 ├── css/
 │   ├── tokens.css          # палитра, типографика, шаг, радиусы, движение
 │   ├── base.css            # reset, фокус, overflow-x: clip, reduced motion
-│   └── style.css           # страница: сетки, компоненты, адаптив
+│   ├── style.css           # страница: сетки, компоненты, адаптив
+│   └── pages.css           # блог, гайды, статья, гостевая, редактор
+├── functions/              # Cloudflare Pages Functions (API и серверный рендер)
+│   ├── _lib/
+│   │   ├── layout.js       # общий каркас страниц: шапка, подвал, мета-теги, тема
+│   │   ├── markdown.js     # безопасный Markdown → HTML, slugify
+│   │   ├── pages.js        # рендер списков, статьи, гайда, гостевой, редактора
+│   │   └── http.js         # JSON-ответы, IP-хеш, проверка админ-ключа
+│   ├── api/
+│   │   ├── articles.js     # GET/POST/DELETE статей и гайдов (публикация открытая)
+│   │   ├── comments.js     # комментарии и гостевая книга
+│   │   └── markdown.js     # предпросмотр Markdown в редакторе
+│   ├── blog/               # SSR: /blog/ и /blog/<slug>/
+│   ├── guides/             # SSR: /guides/ и /guides/<slug>/
+│   ├── rss.xml.js          # RSS-лента
+│   └── sitemap.xml.js      # динамический sitemap
+├── content/articles/       # стартовые статьи и гайды (Markdown + frontmatter) → seed.sql
+├── schema.sql              # схема D1: таблицы articles и comments
+├── seed.sql                # наполнение из content/articles (генерируется)
+├── wrangler.toml           # конфиг Pages + привязка D1
+├── .github/workflows/deploy.yml  # автодеплой на Cloudflare Pages при push в main
 ├── js/
 │   ├── app.js              # точка входа: события, экраны, инициализация
 │   ├── store.js            # состояние, localStorage, подписки
@@ -70,11 +96,15 @@
 │   ├── icons.js            # линейные глифы
 │   ├── labels.js           # подписи, статусы доступности, синонимы, подсказки клавиш
 │   ├── groups.js            # группы подразделов для докс-страниц
-│   └── data.js             # каталог: 9 категорий, 1386 ресурсов
+│   ├── data.js             # каталог: 9 категорий, 1386 ресурсов
+│   ├── comments.js         # виджет комментариев и гостевой книги
+│   └── write.js            # редактор статьи/гайда: черновик, предпросмотр, публикация
 ├── previews/               # скриншоты сайтов (640×400, ~16 КБ) + manifest.json + stubs.json
 ├── scripts/
-│   ├── serve.mjs           # локальный статический сервер
+│   ├── serve.mjs           # локальный статический сервер (SPA без Functions)
 │   ├── generate-fallback.mjs  # пересобирает noscript.html из каталога
+│   ├── build-site.mjs      # сборка dist/ для Cloudflare Pages
+│   ├── seed-sql.mjs        # content/articles → seed.sql
 │   ├── fmhy-fetch.mjs      # собирает ссылки FMHY в scripts/fmhy-links.json
 │   ├── reddit-fetch.mjs    # собирает ссылки мегатредов Reddit в scripts/reddit-links.json
 │   ├── build-piracy-catalog.mjs # собирает каталог из источников (FMHY, мегатреды Reddit)
@@ -176,19 +206,49 @@ node scripts/cleanup-previews.mjs
 
 Файлы кэшируются сервис-воркером отдельно от основной статики и грузятся только при открытии карточки.
 
-## Релиз
+## Хостинг и деплой
 
-Пакет готов к публикации: это статические файлы, достаточно залить корень на любой хостинг (GitHub Pages, Netlify, Cloudflare Pages, nginx).
+Сайт работает на **Cloudflare Pages** + **Pages Functions** + **D1** (бесплатные тарифы):
 
-Перед публикацией:
+- прод: https://megathread-ru.pages.dev/
+- проект Pages: `megathread-ru`, база D1: `megathread-db` (привязка `DB` в `wrangler.toml`)
+- автодеплой: `.github/workflows/deploy.yml` — push в `main` → `npm run build` → `wrangler pages deploy dist`
+- секреты репозитория: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
 
 ```bash
-npm run build        # noscript.html в актуальном состоянии
-npm run build:og     # OG-обложка (нужен playwright)
-npm test             # 70 проверок в реальном Chromium
+npm run build        # noscript.html + dist/ (статика, _redirects, _headers, _routes.json, 404, гостевая, редактор)
+npm run dev:pages    # локальный запуск Pages + Functions + локальной D1: http://127.0.0.1:8788
+npm run deploy       # сборка и ручной деплой на Cloudflare Pages
+npm run seed:sql     # content/articles/*.md → seed.sql
+wrangler d1 execute megathread-db --remote --file=schema.sql   # схема
+wrangler d1 execute megathread-db --remote --file=seed.sql     # стартовые материалы
 ```
 
-Сервис-воркер кэширует статику по списку из `sw.js` — после релиза подними версию кэша (`CACHE = 'megathread-v8'`), чтобы клиенты получили свежие файлы.
+### Блог, гайды и гостевая
+
+- `/blog/` и `/guides/` — списки (серверный рендер из D1, поиск через `?q=`), `/blog/<slug>/` и `/guides/<slug>/` — страницы материалов с мета-тегами, canonical, Open Graph, JSON-LD и комментариями.
+- `/write/` — редактор: выбрать раздел (статья или гайд), заполнить поля и опубликовать. Ключ не нужен, материал сразу попадает в ленту, RSS и `sitemap.xml`. Черновик хранится в `localStorage`.
+- `/guestbook/` — гостевая книга (комментарии к странице `guestbook`).
+- API: `GET/POST /api/articles`, `GET/POST/DELETE /api/comments`, `POST /api/markdown`.
+- Ограничения от спама: 2 публикации за 10 минут и 8 в сутки на IP-хеш, 5 комментариев за 10 минут и 40 в сутки, honeypot-поле, проверка «слишком быстро», лимиты длины.
+
+### Модерация
+
+Секрет Pages `ADMIN_KEY` (задаётся `wrangler pages secret put ADMIN_KEY --project-name megathread-ru`). Удаление — запросом с заголовком `x-admin-key`:
+
+```bash
+curl -X DELETE "https://megathread-ru.pages.dev/api/articles?slug=<slug>" -H "x-admin-key: <ADMIN_KEY>"
+curl -X DELETE "https://megathread-ru.pages.dev/api/comments?id=<id>" -H "x-admin-key: <ADMIN_KEY>"
+curl -X DELETE "https://megathread-ru.pages.dev/api/comments?page=blog/<slug>" -H "x-admin-key: <ADMIN_KEY>"
+```
+
+Удаление статьи заодно удаляет её комментарии. Для точечных правок можно ходить в базу: `wrangler d1 execute megathread-db --remote --command "UPDATE articles SET status='hidden' WHERE slug='…'"` — скрытые материалы (и их комментарии) не показываются и не индексируются.
+
+### Старый адрес
+
+GitHub Pages (`stintik-123.github.io/MegaThread`) переключён на ветку `gh-pages` с лёгкой страницей-редиректом: она переносит посетителя на `megathread-ru.pages.dev`, сохраняя старые хэш-маршруты (`#/cat/torrents` и т.п.).
+
+Сервис-воркер кэширует статику по списку из `sw.js` — после релиза подними версию кэша (`CACHE = 'megathread-v17'`), чтобы клиенты получили свежие файлы.
 
 ## Лицензия и содержимое
 

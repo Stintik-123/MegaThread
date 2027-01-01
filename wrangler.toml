@@ -1,0 +1,10 @@
+# Cloudflare Pages + Functions + D1 для MegaThread.
+# Деплой: npm run build && wrangler pages deploy dist --project-name=megathread-ru --branch=main
+name = "megathread-ru"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "megathread-db"
+database_id = "571431ac-a76c-4a8f-a2a0-070f9a5fa09b"

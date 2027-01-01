@@ -1,28 +1,30 @@
-const CACHE = 'megathread-v16';
+const CACHE = 'megathread-v17';
 const PREVIEW_CACHE = 'megathread-previews-v2';
 
 // Все модули и стили, от которых зависит интерактивный каталог.
 const ASSETS = [
-  './',
-  './index.html',
-  './noscript.html',
-  './css/style.css',
-  './css/tokens.css',
-  './css/base.css',
-  './js/app.js',
-  './js/data.js',
-  './js/labels.js',
-  './js/icons.js',
-  './js/store.js',
-  './js/search.js',
-  './js/render.js',
-  './js/router.js',
-  './js/catalog.js',
-  './js/collections.js',
-  './js/groups.js',
-  './manifest.json',
-  './icons/icon.svg',
-  './icons/icon-maskable.svg',
+  '/',
+  '/index.html',
+  '/noscript.html',
+  '/css/style.css',
+  '/css/tokens.css',
+  '/css/base.css',
+  '/css/pages.css',
+  '/js/app.js',
+  '/js/data.js',
+  '/js/labels.js',
+  '/js/icons.js',
+  '/js/store.js',
+  '/js/search.js',
+  '/js/render.js',
+  '/js/router.js',
+  '/js/catalog.js',
+  '/js/collections.js',
+  '/js/groups.js',
+  '/js/comments.js',
+  '/manifest.json',
+  '/icons/icon.svg',
+  '/icons/icon-maskable.svg',
 ];
 
 self.addEventListener('install', (event) => {
@@ -66,25 +68,32 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Навигация: сеть → кэш
+  // API (комментарии, статьи) и админка всегда идут в сеть и не кэшируются.
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin/')) return;
+
+  // Навигация: сеть → кэш этой страницы → оболочка каталога.
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('./index.html', copy));
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
           return res;
         })
-        .catch(() =>
-          caches.match('./index.html').then((r) => r || caches.match('./'))
-        )
+        .catch(async () => {
+          const own = await caches.match(req, { ignoreSearch: true });
+          if (own) return own;
+          return (await caches.match('/index.html')) || (await caches.match('/')) || Response.error();
+        })
     );
     return;
   }
 
   // Скриншоты — отдельный кэш. Network-first: картинки переснимаются, и старый
   // кадр не должен висеть в офлайне вечно.
-  if (url.pathname.includes('/previews/')) {
+  if (url.pathname.startsWith('/previews/')) {
     event.respondWith(
       caches.open(PREVIEW_CACHE).then(async (cache) => {
         try {
@@ -122,7 +131,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Остальная статика: кэш → сеть
+  // Остальная статика: кэш → сеть.
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;

@@ -7,3 +7,7 @@ shots/
 .parsed.json
 previews/_run.log
 previews/index.html
+dist/
+.wrangler/
+.dev.vars
+node_modules/

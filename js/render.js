@@ -203,7 +203,7 @@ export function renderResourceDialog(r, fav) {
   const cat = CAT_BY_ID[r.cat];
   const osText = r.os.map(osLabel).join(', ');
   const ru = r.ru || 'ok';
-  const shot = 'previews/' + previewFile(r.url);
+  const shot = '/previews/' + previewFile(r.url);
   const note = usefulNote(r);
 
   return `
@@ -326,7 +326,7 @@ function countOf(counts, id) {
 export function renderSidebarCats(cats, counts, activeCat = null) {
   return (cats || [])
     .map(
-      (cat) => `<a class="sidenav__link${cat.id === activeCat ? ' is-active' : ''}" href="#/cat/${escapeHtml(cat.id)}">
+      (cat) => `<a class="sidenav__link${cat.id === activeCat ? ' is-active' : ''}" href="/catalog/${escapeHtml(cat.id)}/" data-link>
   <span class="sidenav__icon">${icon(cat.icon, 18)}</span>
   <span class="sidenav__text">${escapeHtml(cat.title)}</span>
   <span class="sidenav__count">${countOf(counts, cat.id)}</span>
@@ -338,7 +338,7 @@ export function renderSidebarCats(cats, counts, activeCat = null) {
 /** Карточка раздела в плитке на главной. */
 export function renderCatCard(cat, count) {
   return `
-<a class="catcard" href="#/cat/${escapeHtml(cat.id)}">
+<a class="catcard" href="/catalog/${escapeHtml(cat.id)}/" data-link>
   <span class="catcard__icon">${icon(cat.icon, 20)}</span>
   <span class="catcard__body"><b class="catcard__title">${escapeHtml(cat.title)}</b><span class="catcard__desc">${escapeHtml(cat.desc)}</span></span>
   <span class="catcard__count">${count}</span>

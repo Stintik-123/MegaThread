@@ -2,17 +2,31 @@
   "name": "MegaThread — пиратский сборник",
   "short_name": "MegaThread",
   "description": "Пиратский сборник: трекеры, раздачи, зеркала, онлайн-кино, аниме, репаки игр, книги, музыка и инструменты обхода блокировок",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#fafafa",
   "theme_color": "#fafafa",
   "orientation": "any",
   "lang": "ru-RU",
   "dir": "ltr",
-  "categories": ["utilities", "education", "entertainment"],
+  "categories": [
+    "utilities",
+    "education",
+    "entertainment"
+  ],
   "icons": [
-    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
   ]
 }

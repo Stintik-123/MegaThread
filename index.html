@@ -9,20 +9,29 @@
 <meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta name="keywords" content="пиратский сборник, трекеры, торренты, раздачи, зеркала, обход блокировок, кино, сериалы, аниме, игры, репаки, книги, музыка, файлообменники, приватность, r/Ru_Piracy">
-<link rel="canonical" href="https://stintik-123.github.io/MegaThread/">
+<link rel="canonical" href="https://megathread-ru.pages.dev/">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="MegaThread — пиратский сборник: трекеры, раздачи, зеркала">
 <meta property="og:description" content="Трекеры, раздачи, зеркала и обход блокировок — с честной меткой доступности у каждой ссылки.">
-<meta property="og:url" content="https://stintik-123.github.io/MegaThread/">
-<meta property="og:image" content="icons/og-image.png">
+<meta property="og:url" content="https://megathread-ru.pages.dev/">
+<meta property="og:image" content="https://megathread-ru.pages.dev/icons/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-<link rel="apple-touch-icon" href="icons/icon.svg">
-<link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+<link rel="apple-touch-icon" href="/icons/icon.svg">
+<link rel="stylesheet" href="/css/style.css">
+<script>
+/* Тема применяется до первой отрисовки, чтобы не было вспышки светлого фона. */
+(function () {
+  document.documentElement.classList.add('js');
+  try {
+    var s = JSON.parse(localStorage.getItem('megathread.v1') || '{}');
+    if (s.theme === 'light' || s.theme === 'dark') document.documentElement.setAttribute('data-theme', s.theme);
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 
@@ -30,7 +39,7 @@
 
 <noscript>
   <div class="noscript">
-    <p><b>Интерактивному каталогу нужен JavaScript.</b> Полный список ресурсов доступен и без него — <a href="noscript.html">открыть статическую версию</a>.</p>
+    <p><b>Интерактивному каталогу нужен JavaScript.</b> Полный список ресурсов доступен и без него — <a href="/noscript.html">открыть статическую версию</a>.</p>
   </div>
 </noscript>
 
@@ -41,22 +50,25 @@
       <span></span><span></span><span></span>
     </button>
 
-    <a class="brand" href="#/" data-link>
+    <a class="brand" href="/" data-link>
       <span class="brand__mark" aria-hidden="true">
-        <img src="icons/RuPiracy.png" alt="" width="28" height="28">
+        <img src="/icons/RuPiracy.png" alt="" width="28" height="28">
       </span>
       <span class="brand__name">Mega<em>Thread</em></span>
     </a>
 
     <nav class="nav" aria-label="Основная навигация">
-      <a href="#/" data-link class="nav__link is-active">Каталог</a>
-      <a href="#/collections" data-link class="nav__link">Подборки</a>
-      <a href="#/tags" data-link class="nav__link">Метки</a>
-      <a href="#/favorites" data-link class="nav__link">
+      <a href="/" data-link class="nav__link is-active">Каталог</a>
+      <a href="/collections/" data-link class="nav__link">Подборки</a>
+      <a href="/tags/" data-link class="nav__link">Метки</a>
+      <a href="/blog/" class="nav__link">Статьи</a>
+      <a href="/guides/" class="nav__link">Гайды</a>
+      <a href="/guestbook/" class="nav__link">Гостевая</a>
+      <a href="/favorites/" data-link class="nav__link">
         Избранное
         <span class="nav__count" id="fav-badge" hidden>0</span>
       </a>
-      <a href="#/about" data-link class="nav__link">О проекте</a>
+      <a href="/about/" data-link class="nav__link">О проекте</a>
       <a href="https://github.com/Stintik-123/MegaThread" target="_blank" rel="noopener noreferrer" class="nav__link">GitHub</a>
     </nav>
 
@@ -96,11 +108,11 @@
       <div class="sidenav">
         <div class="sidenav__title">Инструменты</div>
         <nav class="sidenav__nav" aria-label="Инструменты">
-          <a class="sidenav__link" href="#/catalog">Весь каталог</a>
-          <a class="sidenav__link" href="#/collections">Подборки</a>
-          <a class="sidenav__link" href="#/tags">Метки</a>
-          <a class="sidenav__link" href="#/favorites">Избранное</a>
-          <a class="sidenav__link" href="#/search">Поиск</a>
+          <a class="sidenav__link" href="/catalog/" data-link>Весь каталог</a>
+          <a class="sidenav__link" href="/collections/" data-link>Подборки</a>
+          <a class="sidenav__link" href="/tags/" data-link>Метки</a>
+          <a class="sidenav__link" href="/favorites/" data-link>Избранное</a>
+          <a class="sidenav__link" href="/search/" data-link>Поиск</a>
           <button class="sidenav__link" type="button" data-random>Случайный ресурс</button>
           <button class="sidenav__link" type="button" data-export-all>Выгрузить каталог</button>
         </nav>
@@ -120,9 +132,19 @@
       </div>
 
       <div class="sidenav">
+        <div class="sidenav__title">Читать</div>
+        <nav class="sidenav__nav" aria-label="Статьи и гайды">
+          <a class="sidenav__link" href="/blog/">Статьи</a>
+          <a class="sidenav__link" href="/guides/">Гайды</a>
+          <a class="sidenav__link" href="/guestbook/">Гостевая книга</a>
+          <a class="sidenav__link" href="/write/">Написать статью</a>
+        </nav>
+      </div>
+
+      <div class="sidenav">
         <div class="sidenav__title">О проекте</div>
         <nav class="sidenav__nav" aria-label="О проекте">
-          <a class="sidenav__link" href="#/rules">Правила и дисклеймер</a>
+          <a class="sidenav__link" href="/rules/" data-link>Правила и дисклеймер</a>
           <a class="sidenav__link" href="https://github.com/Stintik-123/MegaThread" target="_blank" rel="noopener noreferrer">Исходный код</a>
         </nav>
       </div>
@@ -149,12 +171,12 @@
         </div>
 
         <div class="hero__tools">
-          <a class="link-btn" href="#/catalog">Весь каталог</a>
+          <a class="link-btn" href="/catalog/" data-link>Весь каталог</a>
         </div>
       </div>
 
       <figure class="hero__visual hero__visual--club">
-        <img class="hero__avatar" src="icons/RuPiracy.png" alt="Аватар сообщества r/Ru_Piracy" width="112" height="112">
+        <img class="hero__avatar" src="/icons/RuPiracy.png" alt="Аватар сообщества r/Ru_Piracy" width="112" height="112">
         <div class="hero__club">
           <b>r/Ru_Piracy</b>
           <span>Пиратское русскоязычное сообщество</span>
@@ -358,7 +380,7 @@
   <div class="container footer__inner">
     <div class="footer__brand">
       <span class="brand__mark" aria-hidden="true">
-        <img src="icons/RuPiracy.png" alt="" width="28" height="28">
+        <img src="/icons/RuPiracy.png" alt="" width="28" height="28">
       </span>
       <div>
         <b>MegaThread</b>
@@ -366,10 +388,12 @@
       </div>
     </div>
     <nav class="footer__links" aria-label="Ссылки">
-      <a href="#/collections" data-link>Подборки</a>
-      <a href="#/tags" data-link>Метки</a>
-      <a href="#/about" data-link>О проекте</a>
-      <a href="#/rules" data-link>Правила</a>
+      <a href="/collections/" data-link>Подборки</a>
+      <a href="/tags/" data-link>Метки</a>
+      <a href="/blog/">Статьи</a>
+      <a href="/guides/">Гайды</a>
+      <a href="/about/" data-link>О проекте</a>
+      <a href="/rules/" data-link>Правила</a>
       <a href="https://github.com/Stintik-123/MegaThread" target="_blank" rel="noopener noreferrer">Исходный код</a>
       <a href="https://github.com/Stintik-123/MegaThread/issues/new" target="_blank" rel="noopener noreferrer">Предложить ресурс</a>
       <a href="https://github.com/Stintik-123/MegaThread/issues" target="_blank" rel="noopener noreferrer">Сообщить об ошибке</a>
@@ -425,6 +449,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="visually-hidden" id="live-status" role="status" aria-live="polite"></div>
 
-<script type="module" src="js/app.js"></script>
+<script type="module" src="/js/app.js"></script>
 </body>
 </html>

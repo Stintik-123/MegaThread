@@ -9,7 +9,7 @@ import * as catalog from './catalog.js';
 import * as render from './render.js';
 import { groupResources } from './groups.js';
 import { COLLECTIONS, collectionItems, collectionTotal } from './collections.js';
-import { parseHash, buildHash, navigate, readFilters, writeFilters } from './router.js';
+import { parseRoute, buildHash, navigate, readFilters, writeFilters } from './router.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -148,14 +148,14 @@ function showView(name) {
     if (node) node.classList.toggle('is-active', key === name);
   }
   const hrefFor = {
-    home: '#/',
-    catalog: '#/catalog',
-    favorites: '#/favorites',
-    collections: '#/collections',
-    tags: '#/tags',
-    about: '#/about',
-    rules: '#/rules',
-    search: '#/search',
+    home: '/',
+    catalog: '/catalog/',
+    favorites: '/favorites/',
+    collections: '/collections/',
+    tags: '/tags/',
+    about: '/about/',
+    rules: '/rules/',
+    search: '/search/',
   };
   $$('.nav__link[data-link]').forEach((a) => {
     a.classList.toggle('is-active', a.getAttribute('href') === hrefFor[name]);
@@ -164,7 +164,7 @@ function showView(name) {
     const href = a.getAttribute('href');
     if (!href) return;
     const active =
-      (name === 'category' && href.startsWith('#/cat/') && href === `#/cat/${state.catId}`) ||
+      (name === 'category' && href.startsWith('/catalog/') && href === `/catalog/${state.catId}/`) ||
       href === hrefFor[name];
     a.classList.toggle('is-active', Boolean(active));
   });
@@ -336,9 +336,10 @@ function plural(n, one, few, many) {
 function renderCategory(catId) {
   const cat = CAT_BY_ID[catId];
   if (!cat) {
-    navigate('#/');
+    navigate('/');
     return;
   }
+  document.title = `${cat.title} — MegaThread`;
   state.catId = catId;
   el.catTitle.textContent = cat.title;
   el.catDesc.textContent = cat.desc;
@@ -448,12 +449,12 @@ function openResource(name) {
 function openByHash(name) {
   const r = catalog.findByName(name);
   if (!r) {
-    navigate('#/');
+    navigate('/');
     return;
   }
   store.pushRecent(r.name);
   showResourceDialog(r);
-  history.replaceState(null, '', '#/');
+  history.replaceState(null, '', '/');
 }
 
 /* ============================ подборки ============================ */
@@ -534,7 +535,7 @@ function renderRuLegend() {
 /* ============================ роутинг ============================ */
 
 function applyRoute() {
-  const route = parseHash();
+  const route = parseRoute();
 
   if (route.name === 'home') {
     state.filters = readFilters(route.params);
@@ -726,6 +727,15 @@ function initEvents() {
 
   // --- глобальный клик по делегированным кнопкам ---
   document.addEventListener('click', (e) => {
+    // Внутренние ссылки SPA: переход без перезагрузки по настоящему пути.
+    const spaLink = e.target.closest('a[data-link][href^="/"]');
+    if (spaLink && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      navigate(spaLink.getAttribute('href'));
+      window.scrollTo({ top: 0 });
+      closeSidebar();
+      return;
+    }
     const closeRes = e.target.closest('[data-close-res]');
     if (closeRes) {
       el.resDialog.close();
@@ -904,6 +914,8 @@ function initEvents() {
   }
 
   window.addEventListener('hashchange', applyRoute);
+  window.addEventListener('popstate', applyRoute);
+  window.addEventListener('route:change', applyRoute);
 }
 
 function toggleFilter(btn) {
@@ -957,7 +969,7 @@ function refreshLists() {
 
 function initPwa() {
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
 
   let deferred = null;
