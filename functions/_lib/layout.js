@@ -157,11 +157,11 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <meta property="og:image" content="${escHtml(ogImageUrl)}">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="manifest" href="/manifest.json">
-<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
-<link rel="icon" href="/icons/site-avatar.ico" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="/icons/site-avatar-180.png">
+<link rel="manifest" href="/manifest.json?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=2">
+<link rel="icon" href="/icons/site-avatar.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/site-avatar-180.png?v=2">
 <link rel="stylesheet" href="/css/style.css?v=23">
 <link rel="stylesheet" href="/css/pages.css?v=23">
 ${extraHead}
