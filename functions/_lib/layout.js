@@ -160,8 +160,8 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
 <link rel="apple-touch-icon" href="/icons/icon.svg">
-<link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/pages.css">
+<link rel="stylesheet" href="/css/style.css?v=23">
+<link rel="stylesheet" href="/css/pages.css?v=23">
 ${extraHead}
 ${THEME_EARLY}
 </head>
