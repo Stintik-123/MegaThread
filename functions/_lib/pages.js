@@ -1,7 +1,7 @@
 // Серверный рендер публичных страниц: списки статей/гайдов, статья, гайд,
 // гостевая книга и страница «Написать». Используется в Functions и сборке.
 
-import { renderMarkdown } from './markdown.js';
+import { renderMarkdown, readingMinutes } from './markdown.js';
 import { pageShell, escHtml, formatDateRu, SITE, notFoundPage } from './layout.js';
 
 export const TYPE_META = {
@@ -64,6 +64,7 @@ export function articleCardHtml(row) {
       <span class="badge">${escHtml(meta.label)}</span>
       <time datetime="${new Date(row.created_at).toISOString()}">${escHtml(formatDateRu(row.created_at))}</time>
       <span>· ${escHtml(row.author)}</span>
+      <span>· ${readingMinutes(row.body_md)} мин</span>
     </p>
     <h2 class="post-card__title"><a href="${url}">${escHtml(row.title)}</a></h2>
     ${row.description ? `<p class="post-card__desc">${escHtml(row.description)}</p>` : ''}
@@ -161,6 +162,7 @@ export function renderArticlePage(row) {
   const url = `${SITE.url}${meta.base}${row.slug}/`;
   const pageKey = `${row.type === 'guide' ? 'guides' : 'blog'}/${row.slug}`;
   const iso = new Date(row.created_at).toISOString();
+  const minutes = readingMinutes(row.body_md);
   const description = row.description || row.title;
 
   const body = `<nav class="crumbs" aria-label="Хлебные крошки">
@@ -178,6 +180,8 @@ export function renderArticlePage(row) {
         <span class="article__author">${escHtml(row.author)}</span>
         <span>·</span>
         <time datetime="${iso}">${escHtml(formatDateRu(row.created_at))}</time>
+        <span>·</span>
+        <span>${minutes} ${plural(minutes, ['минута', 'минуты', 'минут'])} чтения</span>
       </p>
       ${tagsHtml(row.tags)}
     </header>
