@@ -238,6 +238,8 @@ export function renderMarkdown(md) {
     if (/^\s*([-*+]|\d+\.)\s+/.test(line)) {
       flushParagraph(para);
       const ordered = /^\s*\d+\.\s+/.test(line);
+      const startMatch = ordered ? line.match(/^\s*(\d+)\.\s+/) : null;
+      const startNum = startMatch ? Number(startMatch[1]) : 1;
       const items = [];
       while (i < lines.length && /^\s*([-*+]|\d+\.)\s+/.test(lines[i])) {
         const m = lines[i].match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
@@ -253,7 +255,8 @@ export function renderMarkdown(md) {
         }
       }
       const tag = ordered ? 'ol' : 'ul';
-      out.push(`<${tag}${ordered ? ' class="prose__ol"' : ''}>${items.join('')}</${tag}>`);
+      const attrs = ordered ? ` class="prose__ol"${startNum > 1 ? ` start="${startNum}"` : ''}` : '';
+      out.push(`<${tag}${attrs}>${items.join('')}</${tag}>`);
       continue;
     }
 

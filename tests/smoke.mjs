@@ -26,7 +26,7 @@ const { server, port } = await listen(0);
 const BASE = `http://127.0.0.1:${port}`;
 
 const browser = await chromium.launch();
-const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'ru-RU' });
 const page = await context.newPage();
 
 const consoleErrors = [];
@@ -346,7 +346,7 @@ try {
   check('манифест читается', manifest.name.includes('MegaThread'), manifest.name);
   check('в манифесте 2 иконки', manifest.icons.length === 2, String(manifest.icons.length));
   for (const ic of manifest.icons) {
-    const ok = await page.evaluate(async (p) => (await fetch(p)).ok, '/' + ic.src);
+    const ok = await page.evaluate(async (p) => (await fetch(p)).ok, BASE + ic.src);
     check('иконка ' + ic.src + ' доступна', ok);
   }
 

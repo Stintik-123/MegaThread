@@ -42,6 +42,32 @@ const THEME_EARLY = `<script>
     if (m) m.setAttribute('content', dark ? '#0e0e11' : '#fafafa');
   } catch (e) {}
 })();
+</script>
+<script>
+/* Язык интерфейса определяется до первой отрисовки: ?lang=, память браузера, язык системы. */
+(function () {
+  var codes = 'ru,en,zh,hi,es,ar,fr,pt,id,ja,ko,de,tr,vi,it,pl,uk,nl,th,fa,he,sv,cs,ro,hu,el,da,fi,no'.split(',');
+  var rtl = { ar: 1, fa: 1, he: 1 };
+  function norm(v) {
+    if (!v) return '';
+    var c = String(v).toLowerCase().replace('_', '-').split('-')[0];
+    if (c === 'nb' || c === 'nn') c = 'no';
+    return codes.indexOf(c) >= 0 ? c : '';
+  }
+  var lang = '';
+  try {
+    lang = norm(new URLSearchParams(location.search).get('lang'));
+    if (lang) localStorage.setItem('megathread.lang', lang);
+    if (!lang) lang = norm(localStorage.getItem('megathread.lang'));
+  } catch (e) {}
+  if (!lang) {
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < list.length && !lang; i++) lang = norm(list[i]);
+  }
+  if (!lang) lang = 'en';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = rtl[lang] ? 'rtl' : 'ltr';
+})();
 </script>`;
 
 const THEME_TOGGLE_SCRIPT = `<script>
@@ -74,6 +100,7 @@ const THEME_TOGGLE_SCRIPT = `<script>
 
 const SUN = `<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.5 4.5M19.5 19.5l-1.6-1.6M17.9 6.1l1.6-1.6M4.5 19.5l1.6-1.6"/></svg>`;
 const MOON = `<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"/></svg>`;
+const GLOBE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg>`;
 
 function navLink(href, label, active) {
   return `<a href="${href}" class="nav__link${active === href ? ' is-active' : ''}">${label}</a>`;
@@ -163,6 +190,7 @@ ${THEME_EARLY}
     </nav>
     <div class="header__actions">
       <a class="btn btn--quiet btn--sm header__write" href="/write/">Написать</a>
+      <button class="icon-btn lang-btn" id="lang-toggle" type="button" aria-label="Сменить язык" title="Сменить язык">${GLOBE}<span class="lang-btn__code" id="lang-code" data-no-i18n>RU</span></button>
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Сменить тему">${SUN}${MOON}</button>
     </div>
   </div>
@@ -200,7 +228,7 @@ ${body}
 </footer>
 
 ${THEME_TOGGLE_SCRIPT}
-${scripts.map((src) => `<script type="module" src="${escHtml(src)}"></script>`).join('\n')}
+${(scripts.includes('/js/i18n.js') ? scripts : ['/js/i18n.js', ...scripts]).map((src) => `<script type="module" src="${escHtml(src)}"></script>`).join('\n')}
 </body>
 </html>
 `;

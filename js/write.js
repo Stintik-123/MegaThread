@@ -66,7 +66,7 @@ if (form) {
     if (!els.description.value) els.description.value = draft.description || '';
     if (!els.tags.value) els.tags.value = draft.tags || '';
     if (!els.body.value) els.body.value = draft.body || '';
-    setStatus(`Восстановлен черновик${draft.savedAt ? ` от ${new Date(draft.savedAt).toLocaleString('ru-RU')}` : ''}.`);
+    setStatus('Восстановлен черновик.');
   }
 
   // Раздел из query-строки: /write/?type=guide
