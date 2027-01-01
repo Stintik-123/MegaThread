@@ -174,7 +174,7 @@ ${THEME_EARLY}
       <span></span><span></span><span></span>
     </button>
     <a class="brand" href="/">
-      <span class="brand__mark" aria-hidden="true"><img src="/icons/RuPiracy.png" alt="" width="28" height="28"></span>
+      <span class="brand__mark" aria-hidden="true"><img src="/icons/rupiracy-mark.png" alt="" width="28" height="28"></span>
       <span class="brand__name">Mega<em>Thread</em></span>
     </a>
     <nav class="nav" id="nav" aria-label="Основная навигация">
@@ -205,7 +205,7 @@ ${body}
 <footer class="footer">
   <div class="container footer__inner">
     <div class="footer__brand">
-      <span class="brand__mark" aria-hidden="true"><img src="/icons/RuPiracy.png" alt="" width="28" height="28"></span>
+      <span class="brand__mark" aria-hidden="true"><img src="/icons/rupiracy-mark.png" alt="" width="28" height="28"></span>
       <div>
         <b>MegaThread</b>
         <p>Пиратский сборник трекеров, раздач и зеркал. Без аккаунтов и рекламы.</p>

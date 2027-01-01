@@ -74,10 +74,10 @@
   height: 28px;
   flex: none;
   border-radius: var(--radius-ctl);
-  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-  color: var(--accent-fg);
+  background: var(--surface-2);
+  border: var(--border) solid var(--line);
+  color: var(--fg);
   overflow: hidden;
-  box-shadow: 0 4px 12px -4px var(--accent);
 }
 .brand__mark svg { width: 16px; height: 16px; }
 .brand__mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1448,19 +1448,26 @@ mark {
   box-shadow: var(--shadow-2);
 }
 
-.hero__avatar {
+.hero__avatar-wrap {
+  display: grid;
+  place-items: center;
   width: 112px;
   height: 112px;
   flex: none;
   border-radius: var(--radius-ctl);
   border: var(--border) solid var(--line);
-  object-fit: cover;
   background: var(--surface-2);
+  overflow: hidden;
 }
 
-/* Стикер сообщества остаётся фиолетовым по умолчанию — переводим в монохром:
-   в светлой теме обесцвечиваем, в тёмной обесцвечиваем и инвертируем,
-   чтобы белая подложка не светилась пятном на графите. */
+.hero__avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Прозрачный монохромный знак сообщества: в светлой теме тёмный,
+   в тёмной — инвертируется в светлый, без чёрного квадрата подложки. */
 .brand__mark img,
 .hero__avatar {
   filter: grayscale(1);
