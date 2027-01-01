@@ -1,4 +1,4 @@
-﻿/* Автотесты MegaThread: поднимает сервер, открывает сайт в headless Chromium
+﻿/* Автотесты Atlas: поднимает сервер, открывает сайт в headless Chromium
    и проверяет поведение. Запуск: node tests/smoke.mjs */
 import { chromium } from 'playwright';
 import { listen } from '../scripts/serve.mjs';
@@ -39,7 +39,7 @@ try {
   /* ---------- 1. главная страница ---------- */
   const res = await page.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
   check('страница отдаёт 200', res.status() === 200, String(res.status()));
-  check('заголовок содержит MegaThread', (await page.title()).includes('MegaThread'));
+  check('заголовок содержит Atlas', (await page.title()).includes('Atlas'));
 
   /* ---------- 2. счётчики ---------- */
   const facts = await page.$$eval('.fact b', (nodes) => nodes.map((n) => n.textContent.trim()));
@@ -343,7 +343,7 @@ try {
     const r = await fetch(base + '/manifest.json');
     return r.json();
   }, BASE);
-  check('манифест читается', manifest.name.includes('MegaThread'), manifest.name);
+  check('манифест читается', manifest.name.includes('Atlas'), manifest.name);
   check('в манифесте есть иконки', manifest.icons.length >= 2, String(manifest.icons.length));
   for (const ic of manifest.icons) {
     const ok = await page.evaluate(async (p) => (await fetch(p)).ok, BASE + ic.src);

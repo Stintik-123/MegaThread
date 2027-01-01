@@ -4,7 +4,7 @@
 import { spawn } from 'node:child_process';
 
 const OWNER = 'Stintik-123';
-const REPO = 'MegaThread';
+const REPO = 'Atlas';
 const API = 'https://api.github.com';
 
 const DESCRIPTION =

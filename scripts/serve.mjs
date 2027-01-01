@@ -54,6 +54,6 @@ export function listen(port = 0) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   listen(PORT).then(({ port }) => {
-    console.log('MegaThread: http://localhost:' + port);
+    console.log('Atlas: http://localhost:' + port);
   });
 }

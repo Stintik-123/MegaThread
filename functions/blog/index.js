@@ -33,8 +33,8 @@ export async function onRequestGet({ request, env }) {
   } catch (e) {
     return new Response(
       pageShell({
-        title: 'Статьи — MegaThread',
-        description: 'Статьи MegaThread временно недоступны.',
+        title: 'Статьи — Atlas',
+        description: 'Статьи Atlas временно недоступны.',
         canonicalPath: '/blog/',
         noindex: true,
         active: '/blog/',

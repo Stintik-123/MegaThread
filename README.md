@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="icons/og-image.png" width="100%" alt="MegaThread" />
+  <img src="icons/og-image.png" width="100%" alt="Atlas" />
 </div>
 
 <p align="center">
-  <img src="docs/screenshot.png" width="100%" alt="MegaThread — главная страница" />
+  <img src="docs/screenshot.png" width="100%" alt="Atlas — главная страница" />
 </p>
 
-# MegaThread — пиратский сборник
+# Atlas — пиратский сборник
 
 Пиратский сборник трекеров, раздач, зеркал и инструментов обхода блокировок. **1386 ресурсов в 9 разделах.**
 

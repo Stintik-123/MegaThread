@@ -160,7 +160,7 @@ function showView(name) {
     rules: '/rules/',
     search: '/search/',
   };
-  $$('.nav__link[data-link]').forEach((a) => {
+  $$('.nav__link[data-link], .tabbar__item[data-link]').forEach((a) => {
     a.classList.toggle('is-active', a.getAttribute('href') === hrefFor[name]);
   });
   $$('.sidenav__link').forEach((a) => {
@@ -178,15 +178,15 @@ function showView(name) {
 
 function titleFor(name) {
   switch (name) {
-    case 'catalog': return 'Весь каталог — MegaThread';
-    case 'favorites': return 'Избранное — MegaThread';
-    case 'collections': return 'Подборки — MegaThread';
-    case 'tags': return 'Метки — MegaThread';
-    case 'about': return 'О проекте — MegaThread';
-    case 'rules': return 'Правила — MegaThread';
-    case 'search': return 'Поиск — MegaThread';
-    case 'category': return 'Категория — MegaThread';
-    default: return 'MegaThread — пиратский сборник трекеров, раздач и зеркал';
+    case 'catalog': return 'Весь каталог — Atlas';
+    case 'favorites': return 'Избранное — Atlas';
+    case 'collections': return 'Подборки — Atlas';
+    case 'tags': return 'Метки — Atlas';
+    case 'about': return 'О проекте — Atlas';
+    case 'rules': return 'Правила — Atlas';
+    case 'search': return 'Поиск — Atlas';
+    case 'category': return 'Категория — Atlas';
+    default: return 'Atlas — пиратский сборник трекеров, раздач и зеркал';
   }
 }
 
@@ -342,7 +342,7 @@ function renderCategory(catId) {
     navigate('/');
     return;
   }
-  document.title = `${cat.title} — MegaThread`;
+  document.title = `${cat.title} — Atlas`;
   state.catId = catId;
   el.catTitle.textContent = cat.title;
   el.catDesc.textContent = cat.desc;
@@ -377,6 +377,11 @@ function updateFavBadge() {
   const n = store.getState().favorites.length;
   el.favBadge.textContent = String(n);
   el.favBadge.hidden = n === 0;
+  const tabBadge = document.getElementById('tab-fav-badge');
+  if (tabBadge) {
+    tabBadge.textContent = String(n);
+    tabBadge.hidden = n === 0;
+  }
 }
 
 /* ============================ палитра поиска ============================ */
@@ -594,7 +599,7 @@ function applyRoute() {
 /* ============================ экспорт ============================ */
 
 function toMarkdown(list) {
-  const head = '# MegaThread — избранное\n';
+  const head = '# Atlas — избранное\n';
   const byCat = new Map();
   for (const r of list) {
     if (!byCat.has(r.cat)) byCat.set(r.cat, []);

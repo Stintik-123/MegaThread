@@ -1,4 +1,4 @@
-// Клиентская локализация интерфейса MegaThread.
+// Клиентская локализация интерфейса Atlas.
 // Русский — исходный язык разметки; для остальных языков подгружается
 // /i18n/<lang>.json (переводы строк интерфейса, шаблонов и коротких фраз).
 // Статьи, гайды и комментарии не переводятся — они остаются на языке автора.
@@ -252,7 +252,7 @@ function translateTitleString(src) {
   if (!dict) return src;
   const exact = dict.map[src];
   if (exact) return exact;
-  const suffix = ' — MegaThread';
+  const suffix = ' — Atlas';
   if (src.endsWith(suffix)) {
     const head = src.slice(0, -suffix.length);
     const tr = dict.map[head];

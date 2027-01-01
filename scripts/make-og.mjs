@@ -41,7 +41,7 @@ const html = `<!DOCTYPE html>
 <body>
   <div class="mark">
     <img src="${AVATAR_DATA}" alt="" width="46" height="46">
-    <span>Mega<em>Thread</em></span>
+    <span>Atlas</span>
   </div>
   <div>
     <h1>Пиратский сборник трекеров и раздач</h1>

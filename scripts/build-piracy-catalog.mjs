@@ -388,7 +388,7 @@ const resJson = resources
   )
   .join(',\n');
 
-const header = `// Пиратский каталог MegaThread. Единственный источник правды по составу.
+const header = `// Пиратский каталог Atlas. Единственный источник правды по составу.
 // ${CATEGORIES.length} категорий, ${resources.length} ресурсов.
 // Собран из FMHY, мегатреда Reddit и открытых пиратских списков.
 // ru: ok — открывается напрямую, limited — работает не всегда, blocked — нужен обход,

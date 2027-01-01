@@ -1,11 +1,11 @@
-// Общий каркас страниц MegaThread: шапка, подвал, мета-теги, тема.
+// Общий каркас страниц Atlas: шапка, подвал, мета-теги, тема.
 // Используется и в Cloudflare Pages Functions (SSR статей и списков),
 // и в скрипте сборки статических страниц.
 
 export const SITE = {
-  name: 'MegaThread',
+  name: 'Atlas',
   url: 'https://megathread-ru.pages.dev',
-  title: 'MegaThread — пиратский сборник трекеров, раздач и зеркал',
+  title: 'Atlas — пиратский сборник трекеров, раздач и зеркал',
   description:
     'Трекеры, раздачи, зеркала и обход блокировок — с честной меткой доступности у каждой ссылки.',
   ogImage: '/icons/og-image.png',
@@ -150,7 +150,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <link rel="canonical" href="${escHtml(canonical)}">
 
 <meta property="og:type" content="${escHtml(ogType)}">
-<meta property="og:site_name" content="MegaThread">
+<meta property="og:site_name" content="Atlas">
 <meta property="og:title" content="${escHtml(title)}">
 <meta property="og:description" content="${escHtml(description)}">
 <meta property="og:url" content="${escHtml(canonical)}">
@@ -164,6 +164,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/site-avatar-180.png?v=2">
 <link rel="stylesheet" href="/css/style.css?v=23">
 <link rel="stylesheet" href="/css/pages.css?v=23">
+<link rel="stylesheet" href="/css/atlas.css?v=1">
 ${extraHead}
 ${THEME_EARLY}
 </head>
@@ -176,8 +177,8 @@ ${THEME_EARLY}
       <span></span><span></span><span></span>
     </button>
     <a class="brand" href="/">
-      <span class="brand__mark" aria-hidden="true"><span class="pirate-mark"></span></span>
-      <span class="brand__name">Mega<em>Thread</em></span>
+      <span class="brand__mark" aria-hidden="true"><img class="photo-avatar" src="/icons/RuPiracy.png" alt="" width="128" height="128" decoding="async"></span>
+      <span class="brand__name">Atlas</span>
     </a>
     <nav class="nav" id="nav" aria-label="Основная навигация">
       ${navLink('/', 'Каталог', active)}
@@ -207,9 +208,9 @@ ${body}
 <footer class="footer">
   <div class="container footer__inner">
     <div class="footer__brand">
-      <span class="brand__mark" aria-hidden="true"><span class="pirate-mark"></span></span>
+      <span class="brand__mark" aria-hidden="true"><img class="photo-avatar" src="/icons/RuPiracy.png" alt="" width="128" height="128" decoding="async"></span>
       <div>
-        <b>MegaThread</b>
+        <b>Atlas</b>
         <p>Пиратский сборник трекеров, раздач и зеркал. Без аккаунтов и рекламы.</p>
       </div>
     </div>
@@ -229,6 +230,7 @@ ${body}
   </p>
 </footer>
 
+<nav class="tabbar" aria-label="Нижнее меню"><a class="tabbar__item is-active" href="/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="tabbar__label">Главная</span></a><a class="tabbar__item" href="/catalog/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="tabbar__label">Каталог</span></a><a class="tabbar__item" href="/search/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tabbar__label">Поиск</span></a><a class="tabbar__item" href="/favorites/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="tabbar__label">Избранное</span><span class="tabbar__badge" id="tab-fav-badge" hidden>0</span></a><button class="tabbar__item" id="tab-more" type="button" aria-label="Ещё разделы"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span class="tabbar__label">Ещё</span></button></nav><script>(function(){var m=document.getElementById("tab-more");if(m)m.addEventListener("click",function(){var b=document.getElementById("burger");if(b)b.click();});})();</script>
 ${THEME_TOGGLE_SCRIPT}
 ${(scripts.includes('/js/i18n.js') ? scripts : ['/js/i18n.js', ...scripts]).map((src) => `<script type="module" src="${escHtml(src)}"></script>`).join('\n')}
 </body>
@@ -239,7 +241,7 @@ ${(scripts.includes('/js/i18n.js') ? scripts : ['/js/i18n.js', ...scripts]).map(
 /** Страница 404. */
 export function notFoundPage() {
   return pageShell({
-    title: 'Страница не найдена — MegaThread',
+    title: 'Страница не найдена — Atlas',
     description: 'Такой страницы нет. Откройте каталог или поиск по сайту.',
     canonicalPath: '/404.html',
     noindex: true,

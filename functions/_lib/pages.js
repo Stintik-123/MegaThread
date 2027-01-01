@@ -117,7 +117,7 @@ ${cards}
   ${pager}`;
 
   return pageShell({
-    title: `${meta.listTitle} — MegaThread`,
+    title: `${meta.listTitle} — Atlas`,
     description: meta.listLead,
     canonicalPath: meta.base + (page > 1 ? `?page=${page}` : ''),
     body,
@@ -145,7 +145,7 @@ function articleJsonLd(row, url) {
     dateModified: new Date(row.updated_at || row.created_at).toISOString(),
     inLanguage: 'ru',
     author: { '@type': 'Person', name: row.author },
-    publisher: { '@type': 'Organization', name: 'MegaThread', url: SITE.url },
+    publisher: { '@type': 'Organization', name: 'Atlas', url: SITE.url },
     mainEntityOfPage: url,
     image: SITE.url + SITE.ogImage,
   };
@@ -204,7 +204,7 @@ ${renderMarkdown(row.body_md)}
   <script type="application/ld+json">${articleJsonLd(row, url)}</script>`;
 
   return pageShell({
-    title: `${row.title} — ${meta.listTitle} MegaThread`,
+    title: `${row.title} — ${meta.listTitle} Atlas`,
     description,
     canonicalPath: `${meta.base}${row.slug}/`,
     ogType: 'article',
@@ -288,8 +288,8 @@ export function renderWritePage(initialType = 'article') {
   </form>`;
 
   return pageShell({
-    title: 'Написать статью или гайд — MegaThread',
-    description: 'Напишите статью или гайд для MegaThread без регистрации: публикация открытая, материалы индексируются поисковиками.',
+    title: 'Написать статью или гайд — Atlas',
+    description: 'Напишите статью или гайд для Atlas без регистрации: публикация открытая, материалы индексируются поисковиками.',
     canonicalPath: '/write/',
     active: '/write/',
     body,
@@ -311,8 +311,8 @@ export function renderGuestbookPage() {
   </section>`;
 
   return pageShell({
-    title: 'Гостевая книга — MegaThread',
-    description: 'Отзывы, вопросы и предложения по каталогу MegaThread. Пишите без регистрации.',
+    title: 'Гостевая книга — Atlas',
+    description: 'Отзывы, вопросы и предложения по каталогу Atlas. Пишите без регистрации.',
     canonicalPath: '/guestbook/',
     active: '/guestbook/',
     body,

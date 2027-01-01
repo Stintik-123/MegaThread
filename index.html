@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MegaThread — пиратский сборник: трекеры, раздачи, зеркала</title>
-<meta name="description" content="MegaThread — пиратский сборник: торрент-трекеры, онлайн-кино и сериалы, аниме, репаки игр, библиотеки книг, инструменты обхода блокировок. Собрано из FMHY и мегатреда Reddit.">
+<title>Atlas — пиратский сборник: трекеры, раздачи, зеркала</title>
+<meta name="description" content="Atlas — пиратский сборник: торрент-трекеры, онлайн-кино и сериалы, аниме, репаки игр, библиотеки книг, инструменты обхода блокировок. Собрано из FMHY и мегатреда Reddit.">
 <meta name="theme-color" content="#fafafa">
 <meta name="color-scheme" content="light dark">
 <!-- Сайт сам умеет тёмную тему, поэтому Dark Reader не нужен: не даём ему перекрашивать страницу -->
@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://megathread-ru.pages.dev/">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="MegaThread — пиратский сборник: трекеры, раздачи, зеркала">
+<meta property="og:title" content="Atlas — пиратский сборник: трекеры, раздачи, зеркала">
 <meta property="og:description" content="Трекеры, раздачи, зеркала и обход блокировок — с честной меткой доступности у каждой ссылки.">
 <meta property="og:url" content="https://megathread-ru.pages.dev/">
 <meta property="og:image" content="https://megathread-ru.pages.dev/icons/og-image.png">
@@ -25,6 +25,7 @@
 <link rel="icon" href="/icons/site-avatar.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/site-avatar-180.png?v=2">
 <link rel="stylesheet" href="/css/style.css?v=23">
+<link rel="stylesheet" href="/css/atlas.css?v=1">
 <script>
 /* Тема применяется до первой отрисовки, чтобы не было вспышки светлого фона. */
 (function () {
@@ -84,8 +85,8 @@
     </button>
 
     <a class="brand" href="/" data-link>
-      <span class="brand__mark" aria-hidden="true"><span class="pirate-mark"></span></span>
-      <span class="brand__name">Mega<em>Thread</em></span>
+      <span class="brand__mark" aria-hidden="true"><img class="photo-avatar" src="/icons/RuPiracy.png" alt="" width="128" height="128" decoding="async"></span>
+      <span class="brand__name">Atlas</span>
     </a>
 
     <nav class="nav" aria-label="Основная навигация">
@@ -210,7 +211,7 @@
 
       <figure class="hero__visual hero__visual--club">
         <span class="hero__avatar-wrap">
-          <span class="pirate-mark pirate-mark--hero" role="img" aria-label="Аватар сообщества r/Ru_Piracy"></span>
+          <img class="photo-avatar photo-avatar--hero" src="/icons/RuPiracy.png" alt="Аватар сообщества r/Ru_Piracy" width="512" height="512" decoding="async">
         </span>
         <div class="hero__club">
           <b>r/Ru_Piracy</b>
@@ -221,6 +222,8 @@
     </div>
 
     <div class="facts" id="facts"></div>
+
+    <section class="quick" aria-label="Быстрый доступ"><a class="quick__tile" href="/catalog/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><b>Каталог</b><small>Все ресурсы</small></a><a class="quick__tile" href="/search/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><b>Поиск</b><small>По всему сайту</small></a><a class="quick__tile" href="/collections/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><b>Подборки</b><small>Готовые наборы</small></a><a class="quick__tile" href="/favorites/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/></svg></span><b>Избранное</b><small>Сохранённое</small></a><a class="quick__tile" href="/blog/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></span><b>Статьи</b><small>Разборы тем</small></a><a class="quick__tile" href="/guides/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><b>Гайды</b><small>Пошагово</small></a><a class="quick__tile" href="/guestbook/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>Гостевая</b><small>Вопросы и отзывы</small></a><a class="quick__tile" href="/write/" data-link><span class="quick__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><b>Написать</b><small>Статья или ресурс</small></a></section>
 
     <section class="section" id="recent-block" hidden></section>
 
@@ -354,7 +357,7 @@
   <section class="view" id="view-about">
     <div class="prose">
       <h1>О проекте</h1>
-      <p class="prose__lead">MegaThread — открытый пиратский сборник: трекеры, раздачи, зеркала и обход блокировок. Каждая ссылка проверяется на доступность.</p>
+      <p class="prose__lead">Atlas — открытый пиратский сборник: трекеры, раздачи, зеркала и обход блокировок. Каждая ссылка проверяется на доступность.</p>
 
       <h2>Что внутри</h2>
       <p>Только пиратский контент: торрент-трекеры и индексы, онлайн-кино и сериалы, аниме, репаки игр и ROM, библиотеки книг и аудиокниг, музыкальные раздачи, приватные трекеры, файлообменники и инструменты обхода блокировок. Софт для разработки, легальные стриминги и бесплатные тарифы сюда не попадают.</p>
@@ -414,9 +417,9 @@
 <footer class="footer">
   <div class="container footer__inner">
     <div class="footer__brand">
-      <span class="brand__mark" aria-hidden="true"><span class="pirate-mark"></span></span>
+      <span class="brand__mark" aria-hidden="true"><img class="photo-avatar" src="/icons/RuPiracy.png" alt="" width="128" height="128" decoding="async"></span>
       <div>
-        <b>MegaThread</b>
+        <b>Atlas</b>
         <p>Пиратский сборник трекеров, раздач и зеркал. Без аккаунтов и рекламы.</p>
       </div>
     </div>
@@ -484,5 +487,6 @@
 
 <script type="module" src="/js/i18n.js"></script>
 <script type="module" src="/js/app.js"></script>
+<nav class="tabbar" aria-label="Нижнее меню"><a class="tabbar__item is-active" href="/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="tabbar__label">Главная</span></a><a class="tabbar__item" href="/catalog/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="tabbar__label">Каталог</span></a><a class="tabbar__item" href="/search/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tabbar__label">Поиск</span></a><a class="tabbar__item" href="/favorites/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="tabbar__label">Избранное</span><span class="tabbar__badge" id="tab-fav-badge" hidden>0</span></a><button class="tabbar__item" id="tab-more" type="button" aria-label="Ещё разделы"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span class="tabbar__label">Ещё</span></button></nav><script>(function(){var m=document.getElementById("tab-more");if(m)m.addEventListener("click",function(){var b=document.getElementById("burger");if(b)b.click();});})();</script>
 </body>
 </html>

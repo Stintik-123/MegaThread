@@ -29,7 +29,7 @@ for (const file of files) {
   const title = meta.title || slug;
   const type = meta.type === 'guide' ? 'guide' : 'article';
   const description = meta.description || '';
-  const author = meta.author || 'Редакция MegaThread';
+  const author = meta.author || 'Редакция Atlas';
   const tags = (meta.tags || '').split(',').map((t) => t.trim()).filter(Boolean).join(', ');
   const ts = meta.date ? Date.parse(meta.date + 'T12:00:00Z') : Date.now();
   const stamp = Number.isFinite(ts) ? ts : Date.now();

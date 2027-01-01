@@ -1,4 +1,4 @@
--- MegaThread: схема базы D1 (SQLite).
+-- Atlas: схема базы D1 (SQLite).
 -- Применение: wrangler d1 execute megathread-db --remote --file=schema.sql
 
 CREATE TABLE IF NOT EXISTS articles (
