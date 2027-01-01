@@ -1,4 +1,4 @@
-const CACHE = 'megathread-v17';
+const CACHE = 'megathread-v18';
 const PREVIEW_CACHE = 'megathread-previews-v2';
 
 // Все модули и стили, от которых зависит интерактивный каталог.
@@ -74,7 +74,8 @@ self.addEventListener('fetch', (event) => {
   // Навигация: сеть → кэш этой страницы → оболочка каталога.
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      // no-cache: всегда сверяемся с сервером (ETag), чтобы не залипал старый HTML.
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();
@@ -118,7 +119,9 @@ self.addEventListener('fetch', (event) => {
 
   if (isCode) {
     event.respondWith(
-      fetch(req)
+      // no-cache: ревалидация по ETag вместо слепого чтения часового HTTP-кэша,
+      // иначе после обновления сайта посетители видят старые стили и скрипты.
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res.ok && res.type === 'basic') {
             const copy = res.clone();
