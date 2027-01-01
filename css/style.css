@@ -296,11 +296,9 @@ body.nav-open .nav-scrim { opacity: 1; pointer-events: auto; }
 }
 .hero__title em {
   font-style: normal;
-  background: linear-gradient(120deg, var(--accent), var(--accent-strong));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  /* Сплошной цвет вместо градиента с background-clip: text: такой текст
+     ломается в Dark Reader и при принудительных цветах браузера. */
+  color: var(--accent);
 }
 .hero__sentence {
   margin-top: var(--s4);
@@ -380,11 +378,7 @@ body.nav-open .nav-scrim { opacity: 1; pointer-events: auto; }
   font-variant-numeric: tabular-nums;
   letter-spacing: -.03em;
   line-height: 1.2;
-  background: linear-gradient(120deg, var(--fg), var(--fg-faint));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: var(--fg);
 }
 .fact span { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--fg-muted); }
 

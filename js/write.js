@@ -18,6 +18,9 @@ if (form) {
     submit: document.getElementById('article-submit'),
     previewBtn: document.getElementById('article-preview-btn'),
     preview: document.getElementById('article-preview'),
+    imageFile: document.getElementById('article-image-file'),
+    imageUrlBtn: document.getElementById('article-image-url'),
+    videoBtn: document.getElementById('article-video-url'),
   };
 
   function setStatus(text, kind = '') {
@@ -72,6 +75,91 @@ if (form) {
 
   restoreDraft();
   ['input', 'change'].forEach((ev) => form.addEventListener(ev, saveDraft));
+
+  // --- Медиа: фото с компьютера, фото по ссылке, видео ---
+  function insertAtCursor(text, block = false) {
+    const ta = els.body;
+    const start = ta.selectionStart ?? ta.value.length;
+    const end = ta.selectionEnd ?? start;
+    const before = ta.value.slice(0, start);
+    const after = ta.value.slice(end);
+    let chunk = text;
+    if (block) {
+      const pre = before && !before.endsWith('\n\n') ? (before.endsWith('\n') ? '\n' : '\n\n') : '';
+      const post = after && !after.startsWith('\n') ? '\n\n' : after ? '' : '\n';
+      chunk = pre + text + post;
+    }
+    ta.value = before + chunk + after;
+    const pos = before.length + chunk.length;
+    ta.focus();
+    ta.setSelectionRange(pos, pos);
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function fileToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error('Не удалось прочитать файл.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  els.imageFile?.addEventListener('change', async () => {
+    const file = els.imageFile.files && els.imageFile.files[0];
+    els.imageFile.value = '';
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) {
+      setStatus('Поддерживаются только JPEG, PNG, WebP и GIF.', 'error');
+      return;
+    }
+    if (file.size > 600 * 1024) {
+      setStatus(`Картинка больше 600 КБ (${Math.round(file.size / 1024)} КБ). Сожмите её и попробуйте снова.`, 'error');
+      return;
+    }
+    setStatus('Загружаем фото…');
+    try {
+      const dataUrl = await fileToDataUrl(file);
+      const res = await fetch('/api/media', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ dataUrl }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Не удалось загрузить фото.');
+      const alt = (file.name || 'Фото').replace(/\.[a-z0-9]+$/i, '').replace(/[\[\]]/g, '').slice(0, 80) || 'Фото';
+      insertAtCursor(`![${alt}](${data.url})`, true);
+      setStatus('Фото вставлено в текст.', 'ok');
+    } catch (e) {
+      setStatus(e.message || 'Ошибка сети.', 'error');
+    }
+  });
+
+  els.imageUrlBtn?.addEventListener('click', () => {
+    const raw = window.prompt('Адрес картинки (начинается с https://):');
+    if (raw === null) return;
+    const u = raw.trim();
+    if (!/^https?:\/\//i.test(u) || /\s/.test(u)) {
+      setStatus('Нужна прямая ссылка на картинку, начинающаяся с https://', 'error');
+      return;
+    }
+    let alt = window.prompt('Подпись к фото (необязательно):', '') ?? '';
+    alt = alt.replace(/[\[\]]/g, '').trim();
+    insertAtCursor(`![${alt}](${u})`, true);
+    setStatus('Картинка вставлена в текст.', 'ok');
+  });
+
+  els.videoBtn?.addEventListener('click', () => {
+    const raw = window.prompt('Ссылка на YouTube или Vimeo (например, https://www.youtube.com/watch?v=…):');
+    if (raw === null) return;
+    const u = raw.trim();
+    if (!/^https?:\/\//i.test(u) || /\s/.test(u)) {
+      setStatus('Нужна ссылка, начинающаяся с https://', 'error');
+      return;
+    }
+    insertAtCursor(u, true);
+    setStatus('Видео вставлено: в предпросмотре и на странице оно станет плеером.', 'ok');
+  });
 
   // --- Предпросмотр -----------------------------------------------------
   els.previewBtn.addEventListener('click', async () => {

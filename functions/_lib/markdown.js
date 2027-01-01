@@ -26,11 +26,20 @@ function inline(text) {
     return `\u0000${codes.length - 1}\u0000`;
   });
 
-  // Картинки ![alt](url)
-  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) => {
+  // Готовый HTML складываем в плейсхолдеры, чтобы последующие правила
+  // не портили атрибуты (адреса часто содержат _ и *).
+  const htmls = [];
+  const keep = (html) => `\u0001${htmls.push(html) - 1}\u0001`;
+  const ext = 'target="_blank" rel="noopener noreferrer"';
+
+  // Картинки ![alt](url "подпись")
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (m, alt, url, title) => {
     const u = safeUrl(url);
     if (!u) return alt;
-    return `<img src="${escHtml(u)}" alt="${escHtml(alt)}" loading="lazy">`;
+    const t = title ? ` title="${escHtml(title)}"` : '';
+    return keep(
+      `<img src="${escHtml(u)}" alt="${escHtml(alt)}"${t} loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+    );
   });
 
   // Ссылки [текст](url)
@@ -38,7 +47,21 @@ function inline(text) {
     const u = safeUrl(url);
     if (!u) return label;
     const external = /^https?:\/\//i.test(u);
-    return `<a href="${escHtml(u)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
+    return keep(`<a href="${escHtml(u)}"${external ? ` ${ext}` : ''}>${label}</a>`);
+  });
+
+  // Голые ссылки https://… превращаем в кликабельные (хвостовая пунктуация остаётся текстом).
+  s = s.replace(/(^|[\s(])(https?:\/\/[^\s<>"']+)/g, (m, pre, raw) => {
+    let url = raw;
+    let tail = '';
+    const tm = url.match(/([.,;:!?]+)$/);
+    if (tm) {
+      tail = tm[1];
+      url = url.slice(0, -tail.length);
+    }
+    const u = safeUrl(url);
+    if (!u) return m;
+    return `${pre}${keep(`<a href="${escHtml(u)}" ${ext}>${escHtml(url)}</a>`)}${tail}`;
   });
 
   // Выделение
@@ -48,9 +71,30 @@ function inline(text) {
   s = s.replace(/(^|[^_])_([^_\n]+)_/g, '$1<em>$2</em>');
   s = s.replace(/~~([^~\n]+)~~/g, '<del>$1</del>');
 
-  // Вернуть код
+  // Вернуть код и готовый HTML
   s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => codes[Number(i)]);
+  s = s.replace(/\u0001(\d+)\u0001/g, (_, i) => htmls[Number(i)]);
   return s;
+}
+
+/**
+ * Медиа-вставки по ссылке: YouTube, Vimeo, прямые видеофайлы.
+ * Возвращает готовый HTML-блок или null, если ссылка не медиа.
+ */
+export function mediaEmbed(url) {
+  const u = String(url || '').trim();
+  if (!/^https?:\/\//i.test(u)) return null;
+  let m;
+  if ((m = u.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/))) {
+    return `<div class="prose__embed"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="YouTube" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+  }
+  if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d{6,12})/))) {
+    return `<div class="prose__embed"><iframe src="https://player.vimeo.com/video/${m[1]}" title="Vimeo" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+  }
+  if (/^https?:\/\/[^\s]+\.(?:mp4|webm|ogv|mov)(?:[?#][^\s]*)?$/i.test(u)) {
+    return `<div class="prose__embed prose__embed--video"><video controls preload="metadata" playsinline src="${escHtml(u)}"></video></div>`;
+  }
+  return null;
 }
 
 function isTableSeparator(line) {
@@ -107,6 +151,39 @@ export function renderMarkdown(md) {
       flushParagraph(para);
       i++;
       continue;
+    }
+
+    // Картинка отдельной строкой → <figure> с подписью из alt/title.
+    const imgLine = line.match(/^\s*!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/);
+    if (imgLine) {
+      const u = safeUrl(imgLine[2]);
+      if (u) {
+        flushParagraph(para);
+        const alt = imgLine[1] || '';
+        const caption = imgLine[3] || '';
+        const cap = caption
+          ? `<figcaption>${escHtml(caption)}</figcaption>`
+          : alt
+            ? `<figcaption>${escHtml(alt)}</figcaption>`
+            : '';
+        out.push(
+          `<figure class="prose__figure"><img src="${escHtml(u)}" alt="${escHtml(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">${cap}</figure>`
+        );
+        i++;
+        continue;
+      }
+    }
+
+    // Ссылка на YouTube / Vimeo / видеофайл отдельной строкой → встроенный плеер.
+    const mediaUrlLine = line.trim();
+    if (/^https?:\/\/\S+$/.test(mediaUrlLine)) {
+      const embed = mediaEmbed(mediaUrlLine);
+      if (embed) {
+        flushParagraph(para);
+        out.push(embed);
+        i++;
+        continue;
+      }
     }
 
     // Заголовок

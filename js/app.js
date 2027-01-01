@@ -124,7 +124,10 @@ function applyTheme(theme) {
     root.removeAttribute('data-theme');
   }
   const meta = $('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#15171c');
+  if (meta) {
+    const dark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    meta.setAttribute('content', dark ? '#0e0e11' : '#fafafa');
+  }
 }
 
 function initTheme() {
@@ -719,10 +722,6 @@ function initEvents() {
       openHelp();
       return;
     }
-    if (e.key.toLowerCase() === 'r') {
-      e.preventDefault();
-      randomResource();
-    }
   });
 
   // --- глобальный клик по делегированным кнопкам ---
@@ -800,15 +799,6 @@ function initEvents() {
     const copyUrl = e.target.closest('[data-copy-url]');
     if (copyUrl) {
       copyText(copyUrl.dataset.copyUrl);
-      return;
-    }
-    if (e.target.closest('[data-random]')) {
-      randomResource();
-      return;
-    }
-    if (e.target.closest('[data-export-all]')) {
-      download('megathread-каталог.md', toMarkdown(RESOURCES));
-      toast('Каталог сохранён в файл');
       return;
     }
     if (e.target.closest('[data-export-fav]')) {
@@ -937,13 +927,6 @@ function toggleFilter(btn) {
     renderAll();
   }
   announce(btn.getAttribute('aria-pressed') === 'true' ? 'Фильтр снят' : 'Фильтр включён');
-}
-
-function randomResource() {
-  const list = catalog.filterResources({ tags: state.filters.tags, os: state.filters.os });
-  const pool = list.length ? list : RESOURCES;
-  const r = pool[Math.floor(Math.random() * pool.length)];
-  openResource(r.name);
 }
 
 function openHelp() {

@@ -63,7 +63,7 @@ async function main() {
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: geolocation=(), microphone=(), camera=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https: blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
 
 /css/*
   Cache-Control: public, max-age=3600
@@ -87,7 +87,7 @@ async function main() {
   //    остальная статика не тратит лимит вызовов Functions.
   const routes = {
     version: 1,
-    include: ['/api/*', '/blog', '/blog/*', '/guides', '/guides/*', '/rss.xml', '/sitemap.xml'],
+    include: ['/api/*', '/media/*', '/blog', '/blog/*', '/guides', '/guides/*', '/rss.xml', '/sitemap.xml'],
     exclude: [],
   };
   await writeFile(path.join(dist, '_routes.json'), JSON.stringify(routes, null, 2) + '\n', 'utf8');

@@ -38,3 +38,16 @@ CREATE INDEX IF NOT EXISTS idx_comments_page_status_created
 
 CREATE INDEX IF NOT EXISTS idx_comments_ip_created
   ON comments (ip_hash, created_at);
+
+-- Картинки, загруженные через редактор статей (base64, до 600 КБ).
+CREATE TABLE IF NOT EXISTS media (
+  id TEXT PRIMARY KEY,
+  mime TEXT NOT NULL,
+  ext TEXT NOT NULL,
+  size INTEGER NOT NULL,
+  data TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  ip_hash TEXT NOT NULL DEFAULT ''
+);
+
+CREATE INDEX IF NOT EXISTS idx_media_ip_created ON media (ip_hash, created_at);

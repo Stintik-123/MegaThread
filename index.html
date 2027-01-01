@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>MegaThread — пиратский сборник: трекеры, раздачи, зеркала</title>
 <meta name="description" content="MegaThread — пиратский сборник: торрент-трекеры, онлайн-кино и сериалы, аниме, репаки игр, библиотеки книг, инструменты обхода блокировок. Собрано из FMHY и мегатреда Reddit.">
-<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafafa">
 <meta name="color-scheme" content="light dark">
+<!-- Сайт сам умеет тёмную тему, поэтому Dark Reader не нужен: не даём ему перекрашивать страницу -->
+<meta name="darkreader-lock">
 <meta name="keywords" content="пиратский сборник, трекеры, торренты, раздачи, зеркала, обход блокировок, кино, сериалы, аниме, игры, репаки, книги, музыка, файлообменники, приватность, r/Ru_Piracy">
 <link rel="canonical" href="https://megathread-ru.pages.dev/">
 
@@ -28,7 +29,11 @@
   document.documentElement.classList.add('js');
   try {
     var s = JSON.parse(localStorage.getItem('megathread.v1') || '{}');
-    if (s.theme === 'light' || s.theme === 'dark') document.documentElement.setAttribute('data-theme', s.theme);
+    var t = s.theme;
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', dark ? '#0e0e11' : '#fafafa');
   } catch (e) {}
 })();
 </script>
@@ -113,8 +118,6 @@
           <a class="sidenav__link" href="/tags/" data-link>Метки</a>
           <a class="sidenav__link" href="/favorites/" data-link>Избранное</a>
           <a class="sidenav__link" href="/search/" data-link>Поиск</a>
-          <button class="sidenav__link" type="button" data-random>Случайный ресурс</button>
-          <button class="sidenav__link" type="button" data-export-all>Выгрузить каталог</button>
         </nav>
       </div>
 

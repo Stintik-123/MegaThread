@@ -31,6 +31,16 @@ export function typeMeta(type) {
   return TYPE_META[type] || TYPE_META.article;
 }
 
+/** Первая картинка материала: для og:image и превью в соцсетях. */
+function firstImage(md) {
+  const m = String(md || '').match(/!\[[^\]]*\]\(([^)\s]+)/);
+  if (!m) return '';
+  const u = m[1].trim();
+  if (/^https?:\/\//i.test(u)) return u;
+  if (/^\/(?!\/)/.test(u)) return SITE.url + u;
+  return '';
+}
+
 function parseTags(tags) {
   return String(tags || '')
     .split(',')
@@ -198,6 +208,7 @@ ${renderMarkdown(row.body_md)}
     description,
     canonicalPath: `${meta.base}${row.slug}/`,
     ogType: 'article',
+    ogImage: firstImage(row.body_md),
     active: meta.base,
     body,
     scripts: ['/js/comments.js'],
@@ -250,7 +261,16 @@ export function renderWritePage(initialType = 'article') {
     </label>
 
     <label class="field">
-      <span class="field__label">Текст материала <small>(Markdown: <code>## Заголовок</code>, <code>- список</code>, <code>**жирный**</code>, <code>[ссылка](https://…)</code>)</small></span>
+      <span class="field__label">Текст материала <small>(Markdown: <code>## Заголовок</code>, <code>- список</code>, <code>**жирный**</code>, <code>[ссылка](https://…)</code>, <code>![подпись](https://…)</code>)</small></span>
+      <div class="editor__tools" role="toolbar" aria-label="Вставить медиа">
+        <label class="btn btn--quiet btn--sm editor__upload">
+          Загрузить фото
+          <input type="file" id="article-image-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        </label>
+        <button class="btn btn--quiet btn--sm" type="button" id="article-image-url">Фото по ссылке</button>
+        <button class="btn btn--quiet btn--sm" type="button" id="article-video-url">Видео YouTube / Vimeo</button>
+        <span class="editor__tools-hint">Фото до 600 КБ или ссылкой; ссылка на YouTube, Vimeo или видеофайл отдельной строкой станет плеером.</span>
+      </div>
       <textarea class="input textarea editor__body" name="body" id="article-body" rows="18" minlength="80" maxlength="60000" placeholder="## С чего начать&#10;&#10;Расскажите по шагам…" required></textarea>
     </label>
 

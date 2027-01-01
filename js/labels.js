@@ -207,7 +207,6 @@ export const SYNONYMS = {
 export const SHORTCUTS = [
   { keys: '/', desc: 'Фокус на поиске' },
   { keys: '⌘ / Ctrl + K', desc: 'Фокус на поиске' },
-  { keys: 'R', desc: 'Случайный ресурс' },
   { keys: '?', desc: 'Эта подсказка' },
   { keys: 'Esc', desc: 'Закрыть окно' },
   { keys: '↑ ↓', desc: 'Выбор в результатах поиска' },

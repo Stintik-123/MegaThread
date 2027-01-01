@@ -1,0 +1,16 @@
+name: Reddit check
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Curl reddit json
+        run: |
+          for ua in "megathread-sync/1.0 (by /u/Stintik_Official)" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"; do
+            code=$(curl -sS -m 30 -A "$ua" -o /tmp/r.json -w '%{http_code}' 'https://www.reddit.com/r/Ru_Piracy/top.json?t=year&limit=25&raw_json=1')
+            echo "UA=$ua -> $code size=$(wc -c < /tmp/r.json)"
+            head -c 120 /tmp/r.json; echo
+          done
+          code=$(curl -sS -m 30 -A "megathread-sync/1.0" -o /tmp/o.json -w '%{http_code}' 'https://old.reddit.com/r/Ru_Piracy/top.json?t=year&limit=25&raw_json=1'); echo "old.reddit -> $code size=$(wc -c < /tmp/o.json)"
+          code=$(curl -sS -m 30 -o /tmp/a.json -w '%{http_code}' 'https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=Ru_Piracy&limit=25&sort=desc&fields=id,title,selftext,url,permalink,author,created_utc,score,num_comments,is_self'); echo "arctic -> $code size=$(wc -c < /tmp/a.json)"; head -c 120 /tmp/a.json; echo

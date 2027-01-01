@@ -35,7 +35,11 @@ const THEME_EARLY = `<script>
   document.documentElement.classList.add('js');
   try {
     var s = JSON.parse(localStorage.getItem('megathread.v1') || '{}');
-    if (s.theme === 'light' || s.theme === 'dark') document.documentElement.setAttribute('data-theme', s.theme);
+    var t = s.theme;
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', dark ? '#0e0e11' : '#fafafa');
   } catch (e) {}
 })();
 </script>`;
@@ -56,6 +60,8 @@ const THEME_TOGGLE_SCRIPT = `<script>
     var next = effective === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     save(next);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#0e0e11' : '#fafafa');
   });
   var burger = document.getElementById('burger');
   var nav = document.getElementById('nav');
@@ -96,10 +102,11 @@ export function pageShell(o) {
     noindex = false,
     active = '',
     ogType = 'website',
+    ogImage = '',
     extraHead = '',
   } = o;
   const canonical = SITE.url + canonicalPath;
-  const ogImage = SITE.url + SITE.ogImage;
+  const ogImageUrl = ogImage || SITE.url + SITE.ogImage;
 
   return `<!DOCTYPE html>
 <html lang="ru">
@@ -109,9 +116,10 @@ export function pageShell(o) {
 <title>${escHtml(title)}</title>
 <meta name="description" content="${escHtml(description)}">
 ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="index, follow">'}
-<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafafa">
 <meta name="color-scheme" content="light dark">
+<!-- Сайт сам умеет тёмную тему, поэтому Dark Reader не нужен: не даём ему перекрашивать страницу -->
+<meta name="darkreader-lock">
 <link rel="canonical" href="${escHtml(canonical)}">
 
 <meta property="og:type" content="${escHtml(ogType)}">
@@ -119,7 +127,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <meta property="og:title" content="${escHtml(title)}">
 <meta property="og:description" content="${escHtml(description)}">
 <meta property="og:url" content="${escHtml(canonical)}">
-<meta property="og:image" content="${escHtml(ogImage)}">
+<meta property="og:image" content="${escHtml(ogImageUrl)}">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="manifest" href="/manifest.json">
