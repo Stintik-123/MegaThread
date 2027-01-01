@@ -1,11 +1,11 @@
-// Общий каркас страниц MegaThread: шапка, подвал, мета-теги, тема.
+// Общий каркас страниц Atlas: шапка, подвал, мета-теги, тема.
 // Используется и в Cloudflare Pages Functions (SSR статей и списков),
 // и в скрипте сборки статических страниц.
 
 export const SITE = {
-  name: 'MegaThread',
+  name: 'Atlas',
   url: 'https://megathread-ru.pages.dev',
-  title: 'MegaThread — пиратский сборник трекеров, раздач и зеркал',
+  title: 'Atlas — пиратский сборник трекеров, раздач и зеркал',
   description:
     'Трекеры, раздачи, зеркала и обход блокировок — с честной меткой доступности у каждой ссылки.',
   ogImage: '/icons/og-image.png',
@@ -150,7 +150,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <link rel="canonical" href="${escHtml(canonical)}">
 
 <meta property="og:type" content="${escHtml(ogType)}">
-<meta property="og:site_name" content="MegaThread">
+<meta property="og:site_name" content="Atlas">
 <meta property="og:title" content="${escHtml(title)}">
 <meta property="og:description" content="${escHtml(description)}">
 <meta property="og:url" content="${escHtml(canonical)}">
@@ -162,7 +162,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=2">
 <link rel="icon" href="/icons/site-avatar.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/site-avatar-180.png?v=2">
-<link rel="stylesheet" href="/css/style.css?v=23">
+<link rel="stylesheet" href="/css/style.css?v=25">
 <link rel="stylesheet" href="/css/pages.css?v=23">
 ${extraHead}
 ${THEME_EARLY}
@@ -177,7 +177,7 @@ ${THEME_EARLY}
     </button>
     <a class="brand" href="/">
       <span class="brand__mark" aria-hidden="true"><span class="pirate-mark"></span></span>
-      <span class="brand__name">Mega<em>Thread</em></span>
+      <span class="brand__name">Atlas</span>
     </a>
     <nav class="nav" id="nav" aria-label="Основная навигация">
       ${navLink('/', 'Каталог', active)}
@@ -209,7 +209,7 @@ ${body}
     <div class="footer__brand">
       <span class="brand__mark" aria-hidden="true"><span class="pirate-mark"></span></span>
       <div>
-        <b>MegaThread</b>
+        <b>Atlas</b>
         <p>Пиратский сборник трекеров, раздач и зеркал. Без аккаунтов и рекламы.</p>
       </div>
     </div>
@@ -239,7 +239,7 @@ ${(scripts.includes('/js/i18n.js') ? scripts : ['/js/i18n.js', ...scripts]).map(
 /** Страница 404. */
 export function notFoundPage() {
   return pageShell({
-    title: 'Страница не найдена — MegaThread',
+    title: 'Страница не найдена — Atlas',
     description: 'Такой страницы нет. Откройте каталог или поиск по сайту.',
     canonicalPath: '/404.html',
     noindex: true,
