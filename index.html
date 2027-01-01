@@ -1,1 +1,103 @@
-PLACEHOLDER_WILL_FAIL
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Atlas — пиратский сборник</title>
+<meta name="description" content="Atlas — каталог трекеров, гайды и статьи.">
+<meta name="theme-color" content="#fafafa">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<link rel="canonical" href="https://megathread-ru.pages.dev/">
+<link rel="manifest" href="/manifest.json?v=2">
+<link rel="icon" href="/icons/site-avatar.ico?v=2" sizes="any">
+<link rel="stylesheet" href="/css/style.css?v=25">
+<link rel="stylesheet" href="/css/atlas.css?v=1">
+<script>(function(){document.documentElement.classList.add('js');try{var s=JSON.parse(localStorage.getItem('megathread.v1')||'{}');var t=s.theme;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);var dark=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',dark?'#0e0e11':'#fafafa');}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="header" id="header">
+<div class="header__inner">
+<button class="icon-btn burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>
+<a class="brand" href="/" data-link><span class="brand__mark" aria-hidden="true"><span class="pirate-mark"></span></span><span class="brand__name">Atlas</span></a>
+<nav class="nav" aria-label="Основная навигация">
+<a href="/" data-link class="nav__link is-active">Каталог</a>
+<a href="/collections/" data-link class="nav__link">Подборки</a>
+<a href="/tags/" data-link class="nav__link">Метки</a>
+<a href="/blog/" class="nav__link">Статьи</a>
+<a href="/guides/" class="nav__link">Гайды</a>
+<a href="/guestbook/" class="nav__link">Гостевая</a>
+<a href="/favorites/" data-link class="nav__link">Избранное <span class="nav__count" id="fav-badge" hidden>0</span></a>
+<a href="/about/" data-link class="nav__link">О проекте</a>
+</nav>
+<div class="header__actions">
+<button class="searchbtn" id="search-open" type="button" aria-label="Открыть поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="searchbtn__label">Поиск</span><kbd class="searchbtn__kbd">Ctrl K</kbd></button>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Сменить тему"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"/></svg></button>
+</div>
+</div>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><div class="sidebar__inner">
+<div class="sidenav"><div class="sidenav__title">Разделы</div><nav class="sidenav__nav" id="sidebar-cats"></nav></div>
+<div class="sidenav"><div class="sidenav__title">Читать</div><nav class="sidenav__nav">
+<a class="sidenav__link" href="/blog/">Статьи</a>
+<a class="sidenav__link" href="/guides/">Гайды</a>
+<a class="sidenav__link" href="/write/">Написать</a>
+</nav></div>
+</div></aside>
+<main id="main" class="main">
+<section class="view is-active" id="view-home">
+<div class="hero"><div class="hero__text">
+<p class="hero__meta" id="hero-meta">Atlas · собирается вручную</p>
+<h1 class="hero__title">Всё нужное <em>в одном месте</em></h1>
+<p class="hero__sentence">Каталог трекеров, гайды, статьи и статусы доступности.</p>
+<div class="hero__search"><button class="searchbtn searchbtn--wide" id="search-open-hero" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Найти ресурс, гайд или статью</span><kbd>Ctrl K</kbd></button></div>
+</div>
+<figure class="hero__visual hero__visual--club"><span class="hero__avatar-wrap"><span class="pirate-mark pirate-mark--hero"></span></span><div class="hero__club"><b>r/Ru_Piracy</b><span>Пиратское русскоязычное сообщество</span></div></figure>
+</div>
+<nav class="hub" aria-label="Быстрые разделы">
+<a class="hub__card" href="/catalog/" data-link><b>Каталог</b><span>Все ресурсы</span></a>
+<a class="hub__card" href="/collections/" data-link><b>Подборки</b><span>Готовые наборы</span></a>
+<a class="hub__card" href="/blog/"><b>Статьи</b><span>Разборы</span></a>
+<a class="hub__card" href="/guides/"><b>Гайды</b><span>Как скачать</span></a>
+<a class="hub__card" href="/favorites/" data-link><b>Избранное</b><span>В браузере</span></a>
+<a class="hub__card" href="/write/"><b>Написать</b><span>Без аккаунта</span></a>
+</nav>
+<div class="facts" id="facts"></div>
+<section class="section" id="home-articles-section"><div class="section__head"><h2>Статьи и гайды</h2><p><a href="/blog/">Все статьи</a> · <a href="/guides/">Гайды</a></p></div><div class="postgrid" id="home-articles"><p class="home-empty">Загрузка…</p></div></section>
+<section class="section" id="recent-block" hidden></section>
+<section class="section"><div class="section__head"><h2>Разделы каталога</h2></div><div class="catgrid" id="cat-grid"></div></section>
+<section class="section"><div class="section__head"><h2>С чего начать</h2></div><div class="picks" id="start-grid"></div></section>
+<section class="section"><div class="section__head"><h2>Открывается напрямую</h2></div><div class="no-vpn" id="novpn-grid"></div></section>
+<section class="section"><div class="section__head"><h2>Подборки</h2></div><div class="collections" id="collections"></div></section>
+</section>
+<section class="view" id="view-catalog"><div class="page-head"><div class="page-head__text"><h1>Весь каталог</h1></div><div class="page-head__count"><b id="all-count">0</b><span>ресурсов</span></div></div><div class="toolbar"><div class="chips" id="all-tags"></div><div class="chips" id="all-os"></div><label class="select"><span class="select__label">сортировка</span><select id="sort-select"></select></label></div><div class="res-list" id="all-list"></div><button class="btn btn--quiet more-btn" id="more-btn" type="button" data-more hidden>ещё</button></section>
+<section class="view" id="view-category"><div class="page-head"><div class="page-head__icon" id="cat-icon"></div><div class="page-head__text"><h1 id="cat-title">Категория</h1><p id="cat-desc"></p></div><div class="page-head__count"><b id="cat-count">0</b><span>ресурсов</span></div></div><div class="toolbar"><div class="chips" id="cat-tags"></div><div class="chips" id="cat-os"></div></div><div class="doclist" id="cat-list"></div></section>
+<section class="view" id="view-favorites"><div class="page-head"><div class="page-head__text"><h1>Избранное</h1></div><div class="page-head__count"><b id="fav-count">0</b><span>сохранено</span></div></div><div class="fav-actions" id="fav-actions" hidden><button class="btn btn--quiet" type="button" data-export-fav>Скачать</button><button class="btn btn--quiet" type="button" data-clear-fav>Очистить</button><input id="fav-import-file" type="file" accept=".json" hidden></div><div class="res-list" id="fav-list"></div></section>
+<section class="view" id="view-collections"><div class="page-head"><div class="page-head__text"><h1>Подборки</h1></div><div class="page-head__count"><b id="col-count">0</b><span>подборок</span></div></div><div class="collections" id="collections-page"></div></section>
+<section class="view" id="view-tags"><div class="page-head"><div class="page-head__text"><h1>Метки</h1></div><div class="page-head__count"><b id="tags-count">0</b><span>меток</span></div></div><div id="tagcloud"></div></section>
+<section class="view" id="view-search"><div class="page-head"><div class="page-head__text"><h1 id="search-title">Поиск</h1><p id="search-count"></p></div></div><div class="res-list" id="search-list"></div></section>
+<section class="view" id="view-about"><div class="page-head"><div class="page-head__text"><h1>О проекте</h1></div></div><div class="prose" id="about-body"></div></section>
+<section class="view" id="view-rules"><div class="page-head"><div class="page-head__text"><h1>Правила</h1></div></div><div class="prose" id="rules-body"></div></section>
+</main>
+</div>
+<footer class="footer"><div class="container footer__inner"><div class="footer__brand"><span class="brand__mark"><span class="pirate-mark"></span></span><div><b>Atlas</b><p>Пиратский сборник. Без рекламы.</p></div></div></div></footer>
+<nav class="tabbar" id="tabbar" aria-label="Мобильная навигация">
+<a href="/" data-link class="tabbar__item is-active" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg><span>Главная</span></a>
+<a href="/search/" data-link class="tabbar__item" data-tab="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Поиск</span></a>
+<a href="/blog/" class="tabbar__item" data-tab="blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Статьи</span></a>
+<a href="/favorites/" data-link class="tabbar__item" data-tab="favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4.5 2.2 4.5 5 .7-3.6 3.5.9 5.1L12 15.9 7.5 18.3l.9-5.1L4.8 9.7l5-.7z"/></svg><span>Избранное</span><span class="tabbar__badge" id="tabbar-fav-badge" hidden>0</span></a>
+<button type="button" class="tabbar__item" id="tabbar-more" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Ещё</span></button>
+</nav>
+<dialog class="palette" id="palette"><div class="palette__box"><div class="palette__head"><svg class="palette__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="palette-input" type="search" placeholder="Поиск по каталогу…" autocomplete="off" spellcheck="false" aria-label="Поиск"><kbd class="palette__kbd">Esc</kbd></div><div class="palette__results" id="palette-results" role="listbox"></div></div></dialog>
+<dialog class="modal" id="res-dialog"><div class="dialog__body" id="res-dialog-body"></div></dialog>
+<dialog class="modal" id="help-dialog"><div class="dialog__body" id="help-dialog-body"></div></dialog>
+<button class="to-top" id="to-top" type="button" hidden aria-label="Наверх">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="visually-hidden" id="live-status" role="status" aria-live="polite"></div>
+<script type="module" src="/js/i18n.js"></script>
+<script type="module" src="/js/app.js"></script>
+<script src="/js/atlas.js"></script>
+</body>
+</html>
