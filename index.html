@@ -14,7 +14,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Atlas — пиратский сборник: трекеры, раздачи, зеркала">
-<meta property="og:description" content="Трекеры, раздачи, зеркала и обход блокировок — с честной меткой доступности у каждой ссылки.">
+<meta property="og:description" content="Трекеры, раздачи, онлайн-кино, аниме, игры, книги, музыка и обход блокировок в одном каталоге.">
 <meta property="og:url" content="https://megathread-ru.pages.dev/">
 <meta property="og:image" content="https://megathread-ru.pages.dev/icons/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,8 +24,8 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=2">
 <link rel="icon" href="/icons/site-avatar.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/site-avatar-180.png?v=2">
-<link rel="stylesheet" href="/css/style.css?v=25">
-<link rel="stylesheet" href="/css/atlas.css?v=3">
+<link rel="stylesheet" href="/css/style.css?v=26">
+<link rel="stylesheet" href="/css/atlas.css?v=4">
 <script>
 /* Тема применяется до первой отрисовки, чтобы не было вспышки светлого фона. */
 (function () {
@@ -94,10 +94,6 @@
       <a href="/collections/" data-link class="nav__link">Подборки</a>
       <a href="/blog/" class="nav__link">Статьи</a>
       <a href="/guides/" class="nav__link">Гайды</a>
-      <a href="/favorites/" data-link class="nav__link">
-        Избранное
-        <span class="nav__count" id="fav-badge" hidden>0</span>
-      </a>
     </nav>
 
     <div class="header__actions">
@@ -142,6 +138,7 @@
           <a class="sidenav__link" href="/collections/" data-link>Подборки</a>
           <a class="sidenav__link" href="/blog/">Статьи</a>
           <a class="sidenav__link" href="/guides/">Гайды</a>
+          <a class="sidenav__link" href="/favorites/" data-link>Избранное <span class="sidenav__count" id="fav-badge" hidden>0</span></a>
           <a class="sidenav__link" href="/guestbook/">Гостевая книга</a>
           <a class="sidenav__link" href="/about/" data-link>О проекте</a>
           <a class="sidenav__link" href="/rules/" data-link>Правила и дисклеймер</a>
@@ -156,11 +153,17 @@
   <!-- ===================== HOME ===================== -->
   <section class="view is-active" id="view-home">
 
-    <div class="hero">
+    <div class="hero hero--home">
       <div class="hero__text">
-        <p class="hero__meta" id="hero-meta">Собирается вручную</p>
-        <h1 class="hero__title">Сборник <em>пиратских ресурсов и трекеров</em></h1>
-        <p class="hero__sentence">Торрент-трекеры, онлайн-кино и сериалы, аниме, репаки игр, библиотеки книг и инструменты обхода блокировок. У каждой ссылки метка доступности: открывается, нужен обход или зеркало.</p>
+        <p class="hero__badge" id="hero-meta">Собирается вручную</p>
+        <h1 class="hero__title">Atlas</h1>
+        <p class="hero__sentence">Пиратский сборник: трекеры и раздачи, онлайн-кино, аниме, игры, книги, музыка и инструменты обхода блокировок. Один каталог без рекламы и аккаунтов.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--pill" href="/catalog/" data-link>Весь каталог</a>
+          <a class="btn btn--quiet btn--pill" href="/collections/" data-link>Подборки</a>
+          <a class="btn btn--quiet btn--pill" href="/blog/">Статьи</a>
+          <a class="btn btn--quiet btn--pill" href="/guides/">Гайды</a>
+        </div>
         <div class="hero__search">
           <button class="searchbtn searchbtn--wide" id="search-open-hero" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -168,26 +171,20 @@
             <kbd>Ctrl K</kbd>
           </button>
         </div>
-        <div class="hero__tools">
-          <a class="link-btn" href="/catalog/" data-link>Весь каталог</a>
-        </div>
+      </div>
+      <div class="hero__avatar" aria-hidden="true">
+        <img src="/icons/site-avatar-512.png" alt="" width="512" height="512" decoding="async">
       </div>
     </div>
+
     <section class="section" id="recent-block" hidden></section>
-    <section class="section">
-      <div class="section__head">
-        <h2>Разделы каталога</h2>
-        <p>Откройте раздел, отфильтруйте по меткам или платформе</p>
-      </div>
-      <div class="catgrid" id="cat-grid"></div>
-    </section>
 
     <section class="section">
-      <div class="section__head">
-        <h2>С чего начать</h2>
-        <p>Десять ссылок, которые закрывают большинство задач</p>
+      <div class="section__head section__head--center">
+        <h2>Выберите раздел</h2>
+        <p>Девять категорий: от трекеров и раздач до обхода блокировок</p>
       </div>
-      <div class="picks" id="start-grid"></div>
+      <div class="catgrid catgrid--fmhy" id="cat-grid"></div>
     </section>
   </section>
 
@@ -250,7 +247,7 @@
     <div class="page-head">
       <div class="page-head__text">
         <h1>Подборки</h1>
-        <p>Готовые наборы под конкретные задачи: без обхода блокировок, на русском, для новичка</p>
+        <p>Готовые наборы под конкретные задачи: трекеры, кино, книги, игры, музыка и обход блокировок</p>
       </div>
       <div class="page-head__count"><b id="col-count">0</b><span>подборок</span></div>
     </div>
@@ -292,11 +289,7 @@
       <p class="prose__lead">Atlas — открытый пиратский сборник: трекеры, раздачи, зеркала и обход блокировок. Каждая ссылка проверяется на доступность.</p>
 
       <h2>Что внутри</h2>
-      <p>Только пиратский контент: торрент-трекеры и индексы, онлайн-кино и сериалы, аниме, репаки игр и ROM, библиотеки книг и аудиокниг, музыкальные раздачи, приватные трекеры, файлообменники и инструменты обхода блокировок. Софт для разработки, легальные стриминги и бесплатные тарифы сюда не попадают.</p>
-
-      <h2>Статусы доступности</h2>
-      <p>У каждого ресурса есть метка доступности — она опирается на отчёты сообщества и регулярные проверки ссылок:</p>
-      <ul class="prose__list" id="ru-legend"></ul>
+      <p>Торрент-трекеры и индексы, онлайн-кино и сериалы, аниме, репаки игр и ROM, библиотеки книг и аудиокниг, музыкальные раздачи, файлообменники и инструменты обхода блокировок. Софт для разработки, легальные стриминги и бесплатные тарифы сюда не попадают.</p>
 
       <h2>Как пользоваться</h2>
       <ul class="prose__list">
@@ -308,7 +301,7 @@
       </ul>
 
       <h2>Что здесь не так</h2>
-      <p>Каталог не врёт про доступность: если сервис заблокирован или у него регулярно меняются домены, у него стоит честная метка, а не ссылка в надежде, что «пролезет». Расписания и зеркала меняются — если ресурс перестал открываться, отметьте это через «Предложить ресурс».</p>
+      <p>Домены зеркал меняются, а сайты иногда закрываются. Если ресурс перестал открываться или у него появился новый адрес — сообщите через «Предложить ресурс».</p>
 
       <h2>Присоединиться</h2>
       <p>Каталог открыт: добавление ресурса, исправление устаревшей ссылки или замена зеркала — всё через <a href="https://github.com/Stintik-123/MegaThread/issues/new" target="_blank" rel="noopener noreferrer">issues на GitHub</a>. Код открыт, каталог можно форкнуть и вести свою версию.</p>
@@ -327,8 +320,8 @@
       <h2>Правила каталога</h2>
       <ul class="prose__list">
         <li>В каталог попадают только пиратские ресурсы и инструменты, которые нужны для их использования.</li>
-        <li>Для каждого ресурса указан статус доступности и, если есть, короткое примечание о том, что делать при блокировке или смене домена.</li>
-        <li>Ссылки ведут на страницы самих проектов. Трекеры, индексы и зеркала помечены в описании и статусе.</li>
+        <li>У некоторых ресурсов есть короткое примечание о том, что делать при блокировке или смене домена.</li>
+        <li>Ссылки ведут на страницы самих проектов.</li>
         <li>Вредоносные сборки, фишинговые зеркала и «крякнутые» версии с неизвестным источником в каталог не попадают.</li>
         <li>Если ресурс перестал работать — он удаляется, а не остаётся «на всякий случай».</li>
       </ul>
@@ -340,7 +333,7 @@
       <p>Сайт не имеет серверной части: избранное, недавние ресурсы и настройки темы хранятся только в вашем браузере. Никакой аналитики, счётчиков и cookie — кроме тех, что вы сами поставите расширениями.</p>
 
       <h2>Ошибки</h2>
-      <p>Нашли мёртвую ссылку или неверный статус? Напишите в <a href="https://github.com/Stintik-123/MegaThread/issues" target="_blank" rel="noopener noreferrer">issues</a> — правки вносятся быстро.</p>
+      <p>Нашли мёртвую ссылку? Напишите в <a href="https://github.com/Stintik-123/MegaThread/issues" target="_blank" rel="noopener noreferrer">issues</a> — правки вносятся быстро.</p>
     </div>
   </section>
   </main>
@@ -418,6 +411,6 @@
 
 <script type="module" src="/js/i18n.js"></script>
 <script type="module" src="/js/app.js"></script>
-<nav class="tabbar" aria-label="Нижнее меню"><a class="tabbar__item is-active" href="/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="tabbar__label">Главная</span></a><a class="tabbar__item" href="/catalog/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="tabbar__label">Каталог</span></a><a class="tabbar__item" href="/search/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tabbar__label">Поиск</span></a><a class="tabbar__item" href="/favorites/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="tabbar__label">Избранное</span><span class="tabbar__badge" id="tab-fav-badge" hidden>0</span></a><button class="tabbar__item" id="tab-more" type="button" aria-label="Ещё разделы"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span class="tabbar__label">Ещё</span></button></nav><script>(function(){var m=document.getElementById("tab-more");if(m)m.addEventListener("click",function(){var b=document.getElementById("burger");if(b)b.click();});})();</script>
+<nav class="tabbar" aria-label="Нижнее меню"><a class="tabbar__item is-active" href="/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="tabbar__label">Главная</span></a><a class="tabbar__item" href="/catalog/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="tabbar__label">Каталог</span></a><a class="tabbar__item" href="/search/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tabbar__label">Поиск</span></a><a class="tabbar__item" href="/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5L19 8v11.5H5z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 7.5h3.5"/></svg><span class="tabbar__label">Статьи</span></a><button class="tabbar__item" id="tab-more" type="button" aria-label="Ещё разделы"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span class="tabbar__label">Ещё</span></button></nav><script>(function(){var m=document.getElementById("tab-more");if(m)m.addEventListener("click",function(){var b=document.getElementById("burger");if(b)b.click();});})();</script>
 </body>
 </html>

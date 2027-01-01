@@ -28,13 +28,6 @@ const TAG_LABELS = {
   'чаты': 'чаты', 'эмуляторы': 'эмуляторы',
 };
 
-const RU_LABELS = {
-  ok: 'открывается',
-  limited: 'работает с оговорками',
-  blocked: 'заблокирован',
-  mirror: 'нужно зеркало',
-};
-
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -52,11 +45,10 @@ const sections = CATEGORIES.map((cat) => {
     .map((r) => {
       const tags = r.tags.map((t) => TAG_LABELS[t] || t).join(', ');
       const os = r.os.map((o) => OS_LABELS[o] || o).join(', ');
-      const ru = RU_LABELS[r.ru || 'ok'];
       const note = r.note ? `<em>${esc(r.note)}</em>` : '';
       return `    <li><a href="${esc(r.url)}" rel="noopener noreferrer">${esc(r.name)}</a>
       <span>${esc(r.desc)}</span>
-      <small>${esc(tags)} · ${esc(os)} · ${esc(ru)}</small>${note ? '\n      ' + note : ''}</li>`;
+      <small>${esc(tags)} · ${esc(os)}</small>${note ? '\n      ' + note : ''}</li>`;
     })
     .join('\n');
   return `  <section>

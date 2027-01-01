@@ -1,7 +1,7 @@
 // Чистые функции разметки. Никаких обращений к DOM-состоянию.
 
 import { icon } from './icons.js';
-import { TAG_LABELS, OS_LABELS, RU_LABELS } from './labels.js';
+import { TAG_LABELS, OS_LABELS } from './labels.js';
 import { CAT_BY_ID } from './data.js';
 import { escapeHtml, highlight, hostOf } from './search.js';
 
@@ -11,11 +11,6 @@ export function tagLabel(tag) {
 
 export function osLabel(os) {
   return OS_LABELS[os] || os;
-}
-
-/** Метка доступности. */
-export function ruLabel(ru) {
-  return RU_LABELS[ru] || RU_LABELS.ok;
 }
 
 /**
@@ -126,11 +121,6 @@ function cleanDesc(desc, cat, tags) {
   return d;
 }
 
-export function ruBadge(ru) {
-  const id = ru || 'ok';
-  return `<span class="ru ru--${id}" title="Доступность">${escapeHtml(ruLabel(id))}</span>`;
-}
-
 /** Строка ресурса в общем списке. */
 export function renderResource(r, { fav = false, terms = null } = {}) {
   const cat = CAT_BY_ID[r.cat];
@@ -147,7 +137,6 @@ export function renderResource(r, { fav = false, terms = null } = {}) {
     <div class="row__meta">
       <span class="row__cat" data-cat="${escapeHtml(r.cat)}">${escapeHtml(cat ? cat.title : '')}</span>
       <span class="row__os">${escapeHtml(osText)}</span>
-      ${ruBadge(r.ru)}
     </div>
   </div>
   <div class="row__tags">
@@ -202,7 +191,6 @@ export function renderOsChip(id, label, count, active) {
 export function renderResourceDialog(r, fav) {
   const cat = CAT_BY_ID[r.cat];
   const osText = r.os.map(osLabel).join(', ');
-  const ru = r.ru || 'ok';
   const shot = '/previews/' + previewFile(r.url);
   const note = usefulNote(r);
 
@@ -222,11 +210,10 @@ export function renderResourceDialog(r, fav) {
 </div>
 <p class="modal__desc">${escapeHtml(cleanDesc(r.desc, r.cat, r.tags))}</p>
 <div class="modal__meta">
-  ${ruBadge(ru)}
   ${r.tags.map((t) => `<span class="tag">${escapeHtml(tagLabel(t))}</span>`).join('')}
   <span class="tag tag--os">${escapeHtml(osText)}</span>
 </div>
-${note ? `<div class="modal__note modal__note--ru"><b>${escapeHtml(ruLabel(ru))}</b><span>${escapeHtml(note)}</span></div>` : ''}
+${note ? `<div class="modal__note"><span>${escapeHtml(note)}</span></div>` : ''}
 <p class="modal__url">${escapeHtml(r.url)}</p>
 <div class="modal__actions">
   <a class="btn btn--primary" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
@@ -256,7 +243,6 @@ export function renderCollection(col, items) {
       .map(
         (r) => `<li>
       <button type="button" data-open="${escapeHtml(r.name)}">${escapeHtml(r.name)}</button>
-      <span class="colcard__tag tag--${r.ru || 'ok'}">${escapeHtml(ruLabel(r.ru))}</span>
     </li>`
       )
       .join('')}
@@ -276,16 +262,6 @@ export function renderTagCloud(tags) {
       return `<button class="tagcloud__item" type="button" data-tag-page="${escapeHtml(t.id)}"
         style="font-size:${size}px">${escapeHtml(tagLabel(t.id))}<span>${t.n}</span></button>`;
     })
-    .join('');
-}
-
-/** Легенда статусов доступности. */
-export function renderRuLegend(entries) {
-  return entries
-    .map(
-      (e) => `<li><span class="ru ru--${e.id}">${escapeHtml(e.label)}</span>
-      <span>${escapeHtml(e.hint)}</span></li>`
-    )
     .join('');
 }
 
@@ -328,13 +304,14 @@ export function renderSidebarCats(cats, counts, activeCat = null) {
     .join('');
 }
 
-/** Карточка раздела в плитке на главной. */
+/** Карточка раздела в плитке на главной (в духе FMHY: иконка-плитка, название, описание). */
 export function renderCatCard(cat, count) {
+  const countTitle = count ? ` title="${count} ресурсов"` : '';
   return `
-<a class="catcard" href="/catalog/${escapeHtml(cat.id)}/" data-link>
-  <span class="catcard__icon">${icon(cat.icon, 20)}</span>
-  <span class="catcard__body"><b class="catcard__title">${escapeHtml(cat.title)}</b><span class="catcard__desc">${escapeHtml(cat.desc)}</span></span>
-  <span class="catcard__count">${count}</span>
+<a class="catcard catcard--${escapeHtml(cat.id)}" href="/catalog/${escapeHtml(cat.id)}/" data-link${countTitle}>
+  <span class="catcard__icon">${icon(cat.icon, 22)}</span>
+  <b class="catcard__title">${escapeHtml(cat.title)}</b>
+  <span class="catcard__desc">${escapeHtml(cat.desc)}</span>
 </a>`;
 }
 
@@ -375,7 +352,7 @@ function renderDocItem(r) {
         <button class="docitem__name" type="button" data-open="${name}">${name}</button>
         <span class="docitem__desc">${escapeHtml(cleanDesc(r.desc, r.cat, r.tags || []))}</span>
       </div>
-      <div class="docitem__meta">${ruBadge(r.ru)}${tagHtml}</div>
+      <div class="docitem__meta">${tagHtml}</div>
       <div class="docitem__actions">
         <button class="ico" type="button" data-fav="${name}" aria-pressed="false" aria-label="В избранное" title="В избранное">${icon('star', 15)}</button>
         <a class="ico" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="Открыть ${name}" title="Открыть ${name}">${icon('external', 15)}</a>

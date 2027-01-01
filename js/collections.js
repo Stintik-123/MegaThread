@@ -13,13 +13,6 @@ export const COLLECTIONS = [
     limit: 12,
   },
   {
-    id: 'novpn',
-    title: 'Открывается напрямую',
-    desc: 'Ссылки, которые работают без обходных инструментов',
-    rule: { ru: ['ok'] },
-    limit: 12,
-  },
-  {
     id: 'bypass',
     title: 'Обход блокировок',
     desc: 'VPN, конфиги и инструменты против DPI',
@@ -68,13 +61,6 @@ export const COLLECTIONS = [
     rule: { cat: ['downloads'] },
     limit: 12,
   },
-  {
-    id: 'mirrors',
-    title: 'Нужно зеркало',
-    desc: 'Домены, которые регулярно меняются',
-    rule: { ru: ['mirror', 'blocked'] },
-    limit: 12,
-  },
 ];
 
 /** Отбирает ресурсы подборки по её правилу. */
@@ -83,15 +69,13 @@ export function collectionItems(col) {
   let list = RESOURCES;
 
   if (r.cat) list = list.filter((x) => r.cat.includes(x.cat));
-  if (r.ru) list = list.filter((x) => r.ru.includes(x.ru || 'ok'));
   if (r.tags) {
     list = list.filter((x) => r.tags.some((t) => x.tags.includes(t)));
   }
 
-  // приоритет: сначала то, что работает, потом популярные разделы
+  // приоритет: русскоязычные и бесплатные ресурсы, дальше по алфавиту
   const weight = (x) => {
     let w = 0;
-    if ((x.ru || 'ok') === 'ok') w += 3;
     if (x.tags.includes('русский')) w += 1;
     if (x.tags.includes('бесплатно')) w += 1;
     return w;
@@ -119,7 +103,6 @@ export function collectionTotal(col) {
   const r = col.rule || {};
   let list = RESOURCES;
   if (r.cat) list = list.filter((x) => r.cat.includes(x.cat));
-  if (r.ru) list = list.filter((x) => r.ru.includes(x.ru || 'ok'));
   if (r.tags) list = list.filter((x) => r.tags.some((t) => x.tags.includes(t)));
   return list.length;
 }
@@ -127,7 +110,6 @@ export function collectionTotal(col) {
 /** Иконка для подборки — по её id. */
 export const COLLECTION_ICONS = {
   trackers: 'download',
-  novpn: 'shield',
   bypass: 'shield',
   streaming: 'film',
   books: 'book',
@@ -135,7 +117,6 @@ export const COLLECTION_ICONS = {
   music: 'music',
   tools: 'tool',
   downloads: 'download',
-  mirrors: 'search',
 };
 
 export const CATEGORY_COUNT = CATEGORIES.length;

@@ -55,6 +55,19 @@ try {
   check(`в сайдбаре ${CAT_COUNT} разделов`, sideLinks === CAT_COUNT, String(sideLinks));
   const sideCounts = await page.$$eval('#sidebar-cats .sidenav__count', (n) => n.length);
   check('у разделов в сайдбаре есть счётчики', sideCounts === CAT_COUNT, String(sideCounts));
+  const navLinks = await page.$$eval('.nav .nav__link', (n) => n.map((x) => x.getAttribute('href')));
+  check('в шапке есть раздел «Статьи» (/blog/)', navLinks.includes('/blog/'), navLinks.join(' '));
+  check('в шапке нет «Избранного»', !navLinks.some((h) => /favorites/.test(h || '')), navLinks.join(' '));
+  const sideFav = await page.$$eval('#sidebar .sidenav__link[href="/favorites/"]', (n) => n.length);
+  check('«Избранное» переехало в боковое меню', sideFav === 1, String(sideFav));
+
+  /* ---------- 4b. главная в духе FMHY ---------- */
+  const heroAvatar = await page.$$eval('.hero--home .hero__avatar img', (n) => n.length);
+  check('на главной есть аватар проекта', heroAvatar === 1, String(heroAvatar));
+  const heroPills = await page.$$eval('.hero--home .hero__cta .btn--pill', (n) => n.length);
+  check('на главной есть кнопки-пилюли разделов', heroPills >= 3, String(heroPills));
+  const homeSectionsEarly = await page.$$eval('#view-home .section__head h2', (n) => n.map((x) => x.textContent.trim()));
+  check('на главной нет дублирующих блоков', !homeSectionsEarly.some((t) => /Открывается напрямую|Подборки|С чего начать/i.test(t)), homeSectionsEarly.join(' | '));
 
   /* ---------- 5. весь каталог ---------- */
   await page.goto(BASE + '/index.html#/catalog', { waitUntil: 'networkidle' });
@@ -117,7 +130,7 @@ try {
   check('избранное пережило перезагрузку', badgeAfter.trim() === '1', badgeAfter);
 
   /* ---------- 10. страница избранного ---------- */
-  await page.click('.nav .nav__link[href="/favorites/"]');
+  await page.goto(BASE + '/index.html#/favorites', { waitUntil: 'networkidle' });
   await page.waitForSelector('#view-favorites.is-active', { timeout: 3000 });
   const favRows = await page.$$eval('#fav-list .row', (n) => n.length);
   check('в избранном одна запись', favRows === 1, String(favRows));
@@ -232,32 +245,32 @@ try {
   check('тема пережила перезагрузку', themeAfter === theme, String(themeAfter));
 
   /* ---------- 20. недавние ---------- */
-  await page.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
-  await page.click('#start-grid .pick__name');
-  await page.waitForSelector('#res-dialog[open]', { timeout: 3000 });
-  await page.keyboard.press('Escape');
-  await page.waitForTimeout(350);
-  check('блок недавних появился', await page.isVisible('#recent-block'));
-
-  /* ---------- 21. статусы доступности ---------- */
   await page.goto(BASE + '/index.html#/catalog', { waitUntil: 'networkidle' });
   await page.waitForSelector('#view-catalog.is-active', { timeout: 3000 });
-  const ruBadges = await page.$$eval('#all-list .ru', (n) => n.length);
-  check('у строк каталога есть метка доступности', ruBadges > 0, String(ruBadges));
-  const ruStates = await page.$$eval('#all-list .ru', (n) =>
-    [...new Set(n.map((x) => [...x.classList].find((c) => c.startsWith('ru--'))))]
-  );
-  check(
-    'метки используют понятные состояния',
-    ruStates.every((s) => ['ru--ok', 'ru--limited', 'ru--blocked', 'ru--mirror'].includes(s)),
-    ruStates.join(',')
-  );
-  await page.click('.brand');
+  await page.click('#all-list .row__name');
+  await page.waitForSelector('#res-dialog[open]', { timeout: 3000 });
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(250);
+  await page.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
   await page.waitForSelector('#view-home.is-active', { timeout: 3000 });
-  const startPicks = await page.$$eval('#start-grid .pick', (n) => n.length);
-  check('в «С чего начать» десять ссылок', startPicks === 10, String(startPicks));
-  const homeSections = await page.$$eval('#view-home .section__head h2', (n) => n.map((x) => x.textContent.trim()));
-  check('на главной нет дублирующих блоков', !homeSections.some((t) => /Открывается напрямую|Подборки/i.test(t)), homeSections.join(' | '));
+  check('блок недавних появился', await page.isVisible('#recent-block'));
+  await page.evaluate(() => localStorage.removeItem('atlas:recent'));
+
+  /* ---------- 21. бесполезных статусов доступности больше нет ---------- */
+  await page.goto(BASE + '/index.html#/catalog', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#view-catalog.is-active', { timeout: 3000 });
+  const ruBadges = await page.$eval('#all-list', (n) => n.querySelectorAll('.ru, [class*="ru--"]').length);
+  check('у строк каталога нет метки доступности', ruBadges === 0, String(ruBadges));
+  const rowText = await page.$$eval('#all-list .row', (rows) => rows.slice(0, 12).map((r) => r.textContent));
+  check(
+    'в строках не осталось «заблокировано / нужно зеркало»',
+    rowText.every((t) => !/Заблокирован|Нужно зеркало|Открывается/i.test(t)),
+    rowText.find((t) => /Заблокирован|Нужно зеркало|Открывается/i.test(t)) || ''
+  );
+  await page.goto(BASE + '/index.html#/about', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#view-about.is-active', { timeout: 3000 });
+  const aboutLegend = await page.$eval('#view-about', (n) => /Открывается напрямую|Нужно зеркало|Заблокировано/i.test(n.textContent));
+  check('на странице «О проекте» нет легенды статусов', !aboutLegend);
 
   /* ---------- 22. подборки ---------- */
   await page.click('.nav .nav__link[href="/collections/"]');
@@ -281,7 +294,7 @@ try {
   await page.goto(BASE + '/index.html#/about', { waitUntil: 'networkidle' });
   await page.waitForSelector('#view-about.is-active', { timeout: 3000 });
   const aboutText = await page.textContent('#view-about');
-  check('страница «О проекте» содержит легенду статусов', /Открывается|оговорк|зеркал/i.test(aboutText));
+  check('страница «О проекте» рассказывает про Atlas', /Atlas/.test(aboutText));
   await page.goto(BASE + '/index.html#/rules', { waitUntil: 'networkidle' });
   await page.waitForSelector('#view-rules.is-active', { timeout: 3000 });
   const rulesText = await page.textContent('#view-rules');
@@ -298,9 +311,9 @@ try {
   check('в карточке есть скриншот сайта', Boolean(shotSrc && shotSrc.includes('previews/')), String(shotSrc));
   const cardMeta = await page.textContent('#res-dialog-body .modal__meta');
   check(
-    'в карточке есть статус доступности',
-    /Открывается|оговорк|зеркал|Заблокирован/i.test(cardMeta),
-    cardMeta.slice(0, 60)
+    'в карточке есть метки и платформа, но нет статусов доступности',
+    /Windows|Android|iOS|macOS|Linux|любая/i.test(cardMeta) && !/Открывается|оговорк|зеркал|Заблокирован/i.test(cardMeta),
+    cardMeta.slice(0, 80)
   );
   const cardUrl = await page.getAttribute('#res-dialog-body .modal__actions a', 'href');
   check('в карточке есть ссылка на сайт', Boolean(cardUrl && cardUrl.startsWith('http')), String(cardUrl));
@@ -335,10 +348,10 @@ try {
   check(`без JS видно все ${TOTAL} ресурсов`, noJsItems === TOTAL, String(noJsItems));
   const noJsCats = await noJs.$$eval('section', (n) => n.length);
   check(`без JS видно ${CAT_COUNT} категорий`, noJsCats === CAT_COUNT, String(noJsCats));
-  const noJsRu = await noJs.$$eval('li small', (n) =>
-    n.filter((x) => /открывается|оговорк|зеркал|заблокирован/i.test(x.textContent)).length
+  const noJsMeta = await noJs.$$eval('li small', (n) =>
+    n.filter((x) => x.textContent.trim().length > 0 && !/открывается|оговорк|зеркал|заблокирован/i.test(x.textContent)).length
   );
-  check('без JS видны статусы доступности', noJsRu === TOTAL, String(noJsRu));
+  check('без JS у каждой ссылки есть метки и платформы', noJsMeta === TOTAL, `${noJsMeta} из ${TOTAL}`);
   await noJsContext.close();
 
   /* ---------- 27. манифест и иконки ---------- */

@@ -7,7 +7,7 @@ export const SITE = {
   url: 'https://megathread-ru.pages.dev',
   title: 'Atlas — пиратский сборник трекеров, раздач и зеркал',
   description:
-    'Трекеры, раздачи, зеркала и обход блокировок — с честной меткой доступности у каждой ссылки.',
+    'Трекеры, раздачи, онлайн-кино, аниме, игры, книги, музыка и обход блокировок в одном каталоге.',
   ogImage: '/icons/og-image.png',
 };
 
@@ -133,8 +133,8 @@ export function pageShell(o) {
   } = o;
   const canonical = SITE.url + canonicalPath;
   const ogImageUrl = ogImage || SITE.url + SITE.ogImage;
-  // «Ещё» подсвечиваем на страницах, которых нет среди четырёх вкладок нижнего меню
-  const tabHrefs = ['/', '/catalog/', '/search/', '/favorites/'];
+  // «Ещё» подсвечиваем на страницах, которых нет среди вкладок нижнего меню
+  const tabHrefs = ['/', '/catalog/', '/search/', '/blog/', '/favorites/'];
   const moreActive = Boolean(active) && !tabHrefs.includes(active);
 
   return `<!DOCTYPE html>
@@ -164,9 +164,9 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=2">
 <link rel="icon" href="/icons/site-avatar.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/site-avatar-180.png?v=2">
-<link rel="stylesheet" href="/css/style.css?v=25">
+<link rel="stylesheet" href="/css/style.css?v=26">
 <link rel="stylesheet" href="/css/pages.css?v=24">
-<link rel="stylesheet" href="/css/atlas.css?v=3">
+<link rel="stylesheet" href="/css/atlas.css?v=4">
 ${extraHead}
 ${THEME_EARLY}
 </head>
@@ -187,7 +187,6 @@ ${THEME_EARLY}
       ${navLink('/collections/', 'Подборки', active)}
       ${navLink('/blog/', 'Статьи', active)}
       ${navLink('/guides/', 'Гайды', active)}
-      ${navLink('/favorites/', 'Избранное', active)}
     </nav>
     <div class="header__actions">
       <a class="btn btn--quiet btn--sm header__write" href="/write/">Написать</a>
@@ -228,7 +227,7 @@ ${body}
   </p>
 </footer>
 
-<nav class="tabbar" aria-label="Нижнее меню"><a class="tabbar__item${active === '/' ? ' is-active' : ''}" href="/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="tabbar__label">Главная</span></a><a class="tabbar__item${active === '/catalog/' ? ' is-active' : ''}" href="/catalog/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="tabbar__label">Каталог</span></a><a class="tabbar__item${active === '/search/' ? ' is-active' : ''}" href="/search/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tabbar__label">Поиск</span></a><a class="tabbar__item${active === '/favorites/' ? ' is-active' : ''}" href="/favorites/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="tabbar__label">Избранное</span></a><button class="tabbar__item${moreActive ? ' is-active' : ''}" id="tab-more" type="button" aria-label="Ещё разделы"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span class="tabbar__label">Ещё</span></button></nav><script>(function(){var m=document.getElementById("tab-more");if(m)m.addEventListener("click",function(){var b=document.getElementById("burger");if(b)b.click();});})();</script>
+<nav class="tabbar" aria-label="Нижнее меню"><a class="tabbar__item${active === '/' ? ' is-active' : ''}" href="/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="tabbar__label">Главная</span></a><a class="tabbar__item${active === '/catalog/' ? ' is-active' : ''}" href="/catalog/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="tabbar__label">Каталог</span></a><a class="tabbar__item${active === '/search/' ? ' is-active' : ''}" href="/search/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tabbar__label">Поиск</span></a><a class="tabbar__item${active === '/blog/' ? ' is-active' : ''}" href="/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5L19 8v11.5H5z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 7.5h3.5"/></svg><span class="tabbar__label">Статьи</span></a><button class="tabbar__item${moreActive ? ' is-active' : ''}" id="tab-more" type="button" aria-label="Ещё разделы"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span class="tabbar__label">Ещё</span></button></nav><script>(function(){var m=document.getElementById("tab-more");if(m)m.addEventListener("click",function(){var b=document.getElementById("burger");if(b)b.click();});})();</script>
 ${THEME_TOGGLE_SCRIPT}
 ${(scripts.includes('/js/i18n.js') ? scripts : ['/js/i18n.js', ...scripts]).map((src) => `<script type="module" src="${escHtml(src)}"></script>`).join('\n')}
 </body>

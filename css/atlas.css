@@ -17,6 +17,24 @@
   overflow: hidden;
   border-radius: 50%;
 }
+/* На очень узком экране (или при сильном зуме) бренд сжимается и обрезается
+   многоточием, а кнопки справа остаются в пределах шапки. */
+.header__inner > .brand {
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+}
+.header__inner > .brand .brand__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.header__actions { flex: 0 0 auto; }
+
+/* счётчик избранного в боковом меню; скрыт, пока список пуст */
+.sidenav__link .sidenav__count { margin-left: auto; }
+.sidenav__count[hidden] { display: none; }
 
 /* ---------- Поиск на странице /search/ ---------- */
 .search-form {
@@ -217,10 +235,8 @@
   /* Одна колонка: в две карточки текст сжимается до одного слова на строку */
   .catgrid { grid-template-columns: minmax(0, 1fr) !important; }
 
-  /* Сетки с длинными подписями: minmax(0,1fr) не даёт им раздуться шире экрана */
-  .picks,
+  /* Сетка подборок: minmax(0,1fr) не даёт ей раздуться шире экрана */
   .collections { grid-template-columns: minmax(0, 1fr) !important; }
-  .pick__why { white-space: normal; overflow: visible; text-overflow: clip; }
 
   .toolbar { flex-wrap: wrap; gap: var(--s2); }
   img, video { max-width: 100%; height: auto; }
@@ -230,8 +246,61 @@
   .page-head { gap: 8px; }
 }
 
+@media (max-width: 1024px) {
+  .catgrid--fmhy { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  /* главная: аватар сверху по центру, текст под ним — как на FMHY с телефона */
+  .hero--home {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--s5);
+    padding: var(--s6) 0 var(--s3);
+    text-align: center;
+  }
+  .hero--home .hero__avatar { order: -1; width: clamp(132px, 34vw, 190px); }
+  .hero--home .hero__title { max-width: none; font-size: clamp(40px, 10vw, 60px); margin-top: var(--s3); }
+  .hero--home .hero__sentence { margin-left: auto; margin-right: auto; }
+  .hero--home .hero__cta { justify-content: center; }
+  .hero--home .hero__search { margin-left: auto; margin-right: auto; width: 100%; }
+  .catgrid--fmhy { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .hero--home .hero__title { font-size: clamp(38px, 12vw, 52px); line-height: 1.05; }
+  .hero--home .hero__sentence { font-size: var(--fs-label); }
+  .hero--home .hero__cta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: var(--s2);
+  }
+  .hero--home .btn--pill { justify-content: center; padding-inline: var(--s3); }
+  .catgrid--fmhy { grid-template-columns: minmax(0, 1fr) !important; }
+  .catcard { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: var(--s3); padding: var(--s4); }
+  .catcard__icon { margin-bottom: 0; }
+  .catcard__desc { flex: 1 1 100%; }
+}
+
 @media (max-width: 400px) {
   .brand__name { font-size: 16px; }
+  /* совсем узкий экран: ужимаем отступы и кнопки, чтобы шапка влезала целиком */
+  .header__inner { gap: 4px; padding-left: 8px; padding-right: 8px; }
+  .header__actions { gap: 2px; }
+  .header .searchbtn,
+  .icon-btn { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
+  .brand__mark { width: 26px; height: 26px; }
+  .brand__name { font-size: 15px; }
+}
+
+@media (max-width: 320px) {
+  .header__inner { gap: 2px; padding-left: 6px; padding-right: 6px; }
+  .header .searchbtn,
+  .icon-btn { width: 32px; height: 32px; min-width: 32px; min-height: 32px; }
+  .brand__mark { width: 24px; height: 24px; }
+  .header__inner > .brand { gap: 6px; }
+  .brand__name { font-size: 14px; }
 }
 
 @media (max-width: 360px) {

@@ -89,6 +89,18 @@
   --shadow-2: 0 8px 24px rgba(19, 19, 22, .10);
   --shadow-3: 0 24px 48px -16px rgba(19, 19, 22, .28);
   --overlay: rgba(19, 19, 22, .45);
+
+  /* иконки разделов на главной: мягкие цветные плитки в духе FMHY */
+  --cat-torrents-fg: #2563eb; --cat-torrents-bg: #e8efff;
+  --cat-streaming-fg: #c2255c; --cat-streaming-bg: #fde8ef;
+  --cat-anime-fg: #7048e8; --cat-anime-bg: #f0e9ff;
+  --cat-games-fg: #2b8a3e; --cat-games-bg: #e6f6ea;
+  --cat-books-fg: #a05a00; --cat-books-bg: #fdf0dc;
+  --cat-music-fg: #b5179e; --cat-music-bg: #fbe7f7;
+  --cat-bypass-fg: #0b7285; --cat-bypass-bg: #e3f5f8;
+  --cat-tools-fg: #495057; --cat-tools-bg: #eceef1;
+  --cat-downloads-fg: #c2410c; --cat-downloads-bg: #fdece2;
+  --avatar-glow: rgba(19, 19, 22, .18);
 }
 
 /* Тема.
@@ -132,6 +144,17 @@
   --shadow-2: 0 8px 24px rgba(0, 0, 0, .55);
   --shadow-3: 0 24px 48px -16px rgba(0, 0, 0, .8);
   --overlay: rgba(0, 0, 0, .6);
+
+    --cat-torrents-fg: #7aa2ff; --cat-torrents-bg: rgba(122, 162, 255, .16);
+    --cat-streaming-fg: #ff8fb1; --cat-streaming-bg: rgba(255, 143, 177, .14);
+    --cat-anime-fg: #b197fc; --cat-anime-bg: rgba(177, 151, 252, .16);
+    --cat-games-fg: #69db7c; --cat-games-bg: rgba(105, 219, 124, .14);
+    --cat-books-fg: #ffc078; --cat-books-bg: rgba(255, 192, 120, .14);
+    --cat-music-fg: #f783d2; --cat-music-bg: rgba(247, 131, 210, .14);
+    --cat-bypass-fg: #66d9e8; --cat-bypass-bg: rgba(102, 217, 232, .14);
+    --cat-tools-fg: #ced4da; --cat-tools-bg: rgba(206, 212, 218, .12);
+    --cat-downloads-fg: #ffa94d; --cat-downloads-bg: rgba(255, 169, 77, .14);
+    --avatar-glow: rgba(255, 255, 255, .16);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -169,5 +192,16 @@
     --shadow-2: 0 8px 24px rgba(0, 0, 0, .55);
     --shadow-3: 0 24px 48px -16px rgba(0, 0, 0, .8);
     --overlay: rgba(0, 0, 0, .6);
+
+    --cat-torrents-fg: #7aa2ff; --cat-torrents-bg: rgba(122, 162, 255, .16);
+    --cat-streaming-fg: #ff8fb1; --cat-streaming-bg: rgba(255, 143, 177, .14);
+    --cat-anime-fg: #b197fc; --cat-anime-bg: rgba(177, 151, 252, .16);
+    --cat-games-fg: #69db7c; --cat-games-bg: rgba(105, 219, 124, .14);
+    --cat-books-fg: #ffc078; --cat-books-bg: rgba(255, 192, 120, .14);
+    --cat-music-fg: #f783d2; --cat-music-bg: rgba(247, 131, 210, .14);
+    --cat-bypass-fg: #66d9e8; --cat-bypass-bg: rgba(102, 217, 232, .14);
+    --cat-tools-fg: #ced4da; --cat-tools-bg: rgba(206, 212, 218, .12);
+    --cat-downloads-fg: #ffa94d; --cat-downloads-bg: rgba(255, 169, 77, .14);
+    --avatar-glow: rgba(255, 255, 255, .16);
   }
 }

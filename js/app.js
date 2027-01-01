@@ -2,7 +2,7 @@
 
 import { RESOURCES, CATEGORIES, CAT_BY_ID } from './data.js';
 import { icon } from './icons.js';
-import { TAG_LABELS, OS_LABELS, SORT_OPTIONS, SHORTCUTS, RU_LABELS, RU_HINTS } from './labels.js';
+import { TAG_LABELS, OS_LABELS, SORT_OPTIONS, SHORTCUTS } from './labels.js';
 import * as store from './store.js';
 import * as search from './search.js';
 import * as catalog from './catalog.js';
@@ -51,7 +51,6 @@ const el = {
   favBadge: $('#fav-badge'),
   favActions: $('#fav-actions'),
   recentBlock: $('#recent-block'),
-  startGrid: $('#start-grid'),
   collectionsPage: $('#collections-page'),
   colCount: $('#col-count'),
   tagcloud: $('#tagcloud'),
@@ -61,7 +60,6 @@ const el = {
   searchForm: $('#search-form'),
   searchInput: $('#search-q'),
   searchList: $('#search-list'),
-  ruLegend: $('#ru-legend'),
   toast: $('#toast'),
   live: $('#live-status'),
   themeToggle: $('#theme-toggle'),
@@ -195,26 +193,6 @@ function renderHeroMeta() {
   }
 }
 
-const START_PICKS = [
-  'RuTracker', 'rutor.info', 'LibGen', 'Nyaa', 'FitGirl Repacks', 'Anna\'s Archive', 'qBittorrent', 'uBlock Origin', 'Wotaku', 'Z-Library',
-];
-
-function renderStartPicks() {
-  const picks = START_PICKS.map((n) => RESOURCES.find((r) => r.name === n)).filter(Boolean);
-  el.startGrid.innerHTML = picks
-    .map(
-      (r) => `
-<div class="pick">
-  <span class="pick__icon">${icon(CAT_BY_ID[r.cat] ? CAT_BY_ID[r.cat].icon : 'app', 18)}</span>
-  <span class="pick__body">
-    <button class="pick__name" type="button" data-open="${r.name.replace(/"/g, '&quot;')}">${r.name}</button>
-    <span class="pick__why">${r.desc}</span>
-  </span>
-</div>`
-    )
-    .join('');
-}
-
 function renderCategories() {
   const counts = catalog.categoryCounts();
   el.catGrid.innerHTML = CATEGORIES.map((c) => render.renderCatCard(c, counts.get(c.id) || 0)).join('');
@@ -344,13 +322,9 @@ function renderFavorites() {
 
 function updateFavBadge() {
   const n = store.getState().favorites.length;
+  if (!el.favBadge) return;
   el.favBadge.textContent = String(n);
   el.favBadge.hidden = n === 0;
-  const tabBadge = document.getElementById('tab-fav-badge');
-  if (tabBadge) {
-    tabBadge.textContent = String(n);
-    tabBadge.hidden = n === 0;
-  }
 }
 
 /* ============================ палитра поиска ============================ */
@@ -461,12 +435,10 @@ function searchPageItems(params) {
   const tag = params.get('tag');
   const os = params.get('os');
   const cat = params.get('cat');
-  const ru = params.get('ru');
 
   let list = RESOURCES;
   if (cat) list = list.filter((r) => r.cat === cat);
   if (tag) list = list.filter((r) => r.tags.includes(tag));
-  if (ru) list = list.filter((r) => (r.ru || 'ok') === ru);
   if (os) {
     const set = new Set(os.split(','));
     list = list.filter((r) => (set.has('any') ? r.os.includes('any') : r.os.includes('any') || set.has(r.os[0])));
@@ -485,12 +457,11 @@ function renderSearchPage(params) {
   const q = (params.get('q') || '').trim();
   const tag = params.get('tag');
   const cat = params.get('cat');
-  const ru = params.get('ru');
   const os = params.get('os');
 
   if (el.searchInput) el.searchInput.value = q;
 
-  if (!q && !tag && !cat && !ru && !os) {
+  if (!q && !tag && !cat && !os) {
     el.searchTitle.textContent = 'Поиск';
     el.searchCount.textContent = '';
     el.searchList.innerHTML = render.renderEmpty('Введите запрос', 'Например: VPN, аниме, торренты, книги.');
@@ -503,7 +474,6 @@ function renderSearchPage(params) {
   if (q) title = 'Результаты: ' + q;
   else if (tag) title = 'Метка: ' + (TAG_LABELS[tag] || tag);
   else if (cat) title = 'Раздел: ' + (CAT_BY_ID[cat] ? CAT_BY_ID[cat].title : cat);
-  else if (ru) title = 'Статус: ' + (RU_LABELS[ru] || ru);
   else title = 'Поиск';
 
   el.searchTitle.textContent = title;
@@ -511,14 +481,6 @@ function renderSearchPage(params) {
   el.searchList.innerHTML = list.length
     ? list.map((r) => render.renderResource(r, { fav: store.isFavorite(r.name) })).join('')
     : render.renderEmpty('Ничего не найдено', 'Попробуйте другой запрос или сбросьте фильтры.');
-}
-
-/* ============================ легенда статусов ============================ */
-
-function renderRuLegend() {
-  el.ruLegend.innerHTML = render.renderRuLegend(
-    Object.keys(RU_LABELS).map((id) => ({ id, label: RU_LABELS[id], hint: RU_HINTS[id] }))
-  );
 }
 
 /* ============================ роутинг ============================ */
@@ -751,7 +713,6 @@ function initEvents() {
         const params = {};
         if (r.cat) params.cat = r.cat[0];
         if (r.tags) params.tag = r.tags[0];
-        if (r.ru) params.ru = r.ru[0];
         navigate(buildHash('search', { params }));
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -971,10 +932,8 @@ function init() {
   renderHeroMeta();
   renderCategories();
   renderSidebar();
-  renderStartPicks();
   renderCollections();
   renderTags();
-  renderRuLegend();
   updateFavBadge();
   renderRecent();
   renderAll();
