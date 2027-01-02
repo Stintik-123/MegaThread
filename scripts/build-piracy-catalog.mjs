@@ -14,7 +14,6 @@ const CATEGORIES = [
   { id: 'games', title: 'Игры', desc: 'Репаки, ROM и эмуляторы', icon: 'gamepad' },
   { id: 'books', title: 'Книги и аудиокниги', desc: 'Библиотеки, зеркала и статьи', icon: 'book' },
   { id: 'music', title: 'Музыка', desc: 'Раздачи, рипы и радио', icon: 'music' },
-  { id: 'bypass', title: 'Обход блокировок', desc: 'VPN, конфиги и инструменты против DPI', icon: 'shield' },
   { id: 'tools', title: 'Инструменты', desc: 'Клиенты, архиваторы и загрузчики', icon: 'tool' },
   { id: 'downloads', title: 'Файлообменники', desc: 'Крупные файлы и временные ссылки', icon: 'download' },
 ];
@@ -95,7 +94,7 @@ const SECTION_TO_CAT = {
   games: 'games',
   books: 'books',
   music: 'music',
-  privacy: 'bypass',
+  privacy: null,
   software: 'tools',
   misc: 'downloads',
   downloads: 'downloads',
@@ -109,7 +108,6 @@ const KEYWORD_CATS = [
   [/игр|game|rom|эмулятор|emulator|retroarch|dolphin|rpcs3|pcsx|retro/i, 'games'],
   [/книг|book|litres|libgen|z-lib|zlibrary|annas-archive|аудиокниг|audiobook|manga|манга|comic|комикс|ya novels/i, 'books'],
   [/музык|music|альбом|album|dj-mix|lossless|flac|podcast|радио|radio/i, 'music'],
-  [/vpn|dpi|обход|bypass|конфиг|config|proxy|tor\b|socks|amnezia|goodbyedpi|zapret|shadowsocks|wireguard|outline|v2ray|xray|3x-ui/i, 'bypass'],
   [/трекер|torrent|qbittorrent|transmission|deluge|rutorrent|7-zip|winrar|rar|archivator|vlc|плеер|медиа|плеер|download manager|загрузчик|jdownloader|idm|filezilla|megatools|скачивал/i, 'tools'],
   [/файлообмен|filehost|upload|transfer|мега|mediafire|dropbox|гигапик|gigapack|pixeldrain|1fichier|zippyshare|bayfiles|krakenfiles|fileditch|wormhole/i, 'downloads'],
   [/онлайн|watch|смотреть|кино|фильм|movie|сериал|series|kino|rezka|hd-rezka|rutracker|kis|kissanime|tsarstudio|hd-torrents|линк|раздат/i, 'streaming'],
@@ -123,7 +121,6 @@ const TAGS_BY_CAT = {
   games: ['игры', 'скачивание', 'репаки'],
   books: ['книги', 'бесплатно'],
   music: ['музыка', 'аудио'],
-  bypass: ['VPN', 'обход', 'конфиги', 'DPI'],
   tools: ['утилиты', 'клиенты', 'системные'],
   downloads: ['файлообменники', 'скачивание'],
   cracks: ['утилиты', 'системные'],
@@ -170,17 +167,19 @@ const GENERIC_DESC = {
   games: 'Раздачи игр и репаки',
   books: 'Библиотека книг и статей',
   music: 'Раздачи и рипы музыки',
-  bypass: 'Инструмент обхода блокировок',
   tools: 'Инструмент для загрузки и распаковки',
   downloads: 'Файлообменник для больших файлов',
   cracks: 'Обход лицензий и проверки подлинности',
 };
+
+const BYPASS_HINTS = /vpn|впн|обход(?:а|ом)? блокиров|инструмент обхода|bypassed\.wtf|proxybay|censortracker|foxyproxy|wireguard|amnezia|mullvad|protonvpn/i;
 
 function isBlocked(item) {
   const host = hostOf(item.url);
   const hay = (item.name + ' ' + item.url + ' ' + (item.desc || '')).toLowerCase();
   if (ADULT_HINTS.some((w) => hay.includes(w))) return true;
   if (BLOCK_DOMAINS.some((d) => host === d || host.endsWith('.' + d))) return true;
+  if (BYPASS_HINTS.test(hay)) return true;
   return false;
 }
 
@@ -202,7 +201,7 @@ for (const item of items) {
   const host = hostOf(item.url);
   if (!host) continue;
   const cat = pickCategory(item);
-  if (!cat) continue;
+  if (!cat || cat === 'bypass') continue;
 
   const prev = byHost.get(host);
   if (prev) {
@@ -281,7 +280,7 @@ const resources = [];
 for (const [host, item] of byHost) {
   const fix = FIX_BY_URL.get(normUrl(item.url)) || {};
   const cat = CATEGORIES.find((c) => c.id === (fix.cat || item.cat));
-  if (!cat) continue;
+  if (!cat || cat === 'bypass') continue;
   const desc =
     (fix.desc || item.desc || '').replace(/\s+/g, ' ').trim() ||
     GENERIC_DESC[cat.id] ||
@@ -300,7 +299,7 @@ for (const [host, item] of byHost) {
 }
 
 /* ============================ опорные ресурсы ============================ */
-// То, без чего пиратский набор не работает: русские трекеры, обход блокировок,
+// То, без чего пиратский набор не работает: русские трекеры,
 // клиенты и инструменты. Добавляются вручную, чтобы не потерялись при сборе.
 
 const CORE = [
@@ -321,16 +320,9 @@ const CORE = [
   { cat: 'tools', name: '4K Video Downloader', url: 'https://www.4kdownload.com/', desc: 'Загрузка видео и аудиодорожек с YouTube и других сервисов', tags: ['утилиты', 'видео'], ru: 'ok' },
   { cat: 'tools', name: 'MediaInfo', url: 'https://mediaarea.net/en/MediaInfo', desc: 'Показывает метаданные файла: кодек, битрейт, дорожки, субтитры', tags: ['утилиты', 'системные'], ru: 'ok' },
   { cat: 'tools', name: 'uBlock Origin', url: 'https://ublock.org/', desc: 'Расширение блокирует рекламу и вредоносные скрипты', tags: ['расширения', 'браузеры'], ru: 'ok' },
-  { cat: 'bypass', name: 'AmneziaVPN', url: 'https://amnezia.org/', desc: 'Русский VPN с обходом DPI и собственным протоколом', tags: ['VPN', 'обход', 'русский'], ru: 'ok' },
-  { cat: 'bypass', name: 'AmneziaWG', url: 'https://amnezia.org/documentation/instructions/amneziawg/', desc: 'Протокол WireGuard с маскировкой трафика', tags: ['VPN', 'обход', 'конфиги'], ru: 'ok' },
-  { cat: 'bypass', name: 'Proton VPN', url: 'https://protonvpn.com/', desc: 'Швейцарский VPN с бесплатным тарифом и собственными серверами', tags: ['VPN'], ru: 'limited', note: 'Бесплатный тариф ограничен по серверам, часть функций — платно.' },
-  { cat: 'bypass', name: 'Mullvad VPN', url: 'https://mullvad.net/', desc: 'VPN без логи и без слежки, оплата криптовалютой', tags: ['VPN', 'приватность'], ru: 'ok' },
-  { cat: 'bypass', name: 'AdGuard DNS', url: 'https://adguard-dns.io/', desc: 'Блокировка рекламы на уровне DNS, работает на любом устройстве', tags: ['adblock', 'приватность'], ru: 'ok' },
-  { cat: 'bypass', name: 'GoodbyeDPI', url: 'https://github.com/valeriangalliat/goodbyedpi', desc: 'Локальный обход DPI без VPN', tags: ['DPI', 'обход'], ru: 'ok' },
-  { cat: 'bypass', name: 'Zapret', url: 'https://github.com/bol-van/zapret', desc: 'Набор инструментов против блокировок и DPI', tags: ['DPI', 'обход'], ru: 'ok' },
   { cat: 'books', name: 'LibGen', url: 'https://libgen.is/', desc: 'Библиотека: книги, статьи, стандарты, аудиокниги', tags: ['книги', 'зеркала'], ru: 'mirror', note: 'Домены LibGen меняются каждые несколько недель — актуальный ищите в поиске.' },
   { cat: 'books', name: "Anna's Archive", url: 'https://annas-archive.org/', desc: 'Крупнейший каталог книг и статей с быстрым поиском', tags: ['книги', 'бесплатно'], ru: 'ok' },
-  { cat: 'books', name: 'Z-Library', url: 'https://z-lib.gd/', desc: 'Библиотека книг с поиском по ISBN и названию', tags: ['книги', 'зеркала'], ru: 'blocked', note: 'Домены заблокированы: открывается через обход, часть зеркал требует аккаунт.' },
+  { cat: 'books', name: 'Z-Library', url: 'https://z-lib.gd/', desc: 'Библиотека книг с поиском по ISBN и названию', tags: ['книги', 'зеркала'], ru: 'blocked', note: 'Домены часто меняются; часть зеркал требует аккаунт.' },
   { cat: 'books', name: 'Б-ОК / Bookzz', url: 'https://b-ok.org/', desc: 'Библиотека книг на нескольких языках, поиск по автору', tags: ['книги'], ru: 'ok' },
   { cat: 'anime', name: 'Nyaa', url: 'https://nyaa.si/', desc: 'Индекс аниме и восточных сериалов, часто в lossless', tags: ['торренты', 'аниме'], ru: 'ok' },
   { cat: 'anime', name: 'AniDex', url: 'https://anidex.info/', desc: 'Трекер аниме с двойными озвучками и субтитрами', tags: ['аниме', 'торренты'], ru: 'ok' },
@@ -351,7 +343,7 @@ const CORE = [
   // автоматически из мегатредов, поэтому живут здесь, в CORE.
   { cat: 'books', name: 'BookTracker', url: 'https://booktracker.org/', desc: 'Библиотека книг и сборников, включая зеркала Флибусты. Поиск по авторам и жанрам.', tags: ['книги', 'библиотека', 'флибуста'], ru: 'ok' },
   { cat: 'tools', name: 'Futon (Android)', url: 'https://github.com/AppFuton/Futon', desc: 'Форк Kotatsu для Android: чтение манги и новелл из 1200+ источников, история, закладки, трекинг прочитанного.', tags: ['манга', 'приложения'], os: ['a'], ru: 'ok' },
-  { cat: 'books', name: 'Akuma', url: 'https://akuma.moe/', desc: 'Манга, додзинси и другая печатная продукция с каталогом и поиском.', tags: ['манга', 'додзинси'], ru: 'limited', note: 'Отвечает не всегда — домен может не открываться без обхода.' },
+  { cat: 'books', name: 'Akuma', url: 'https://akuma.moe/', desc: 'Манга, додзинси и другая печатная продукция с каталогом и поиском.', tags: ['манга', 'додзинси'], ru: 'limited', note: 'Отвечает не всегда — домен может не открываться.' },
   { cat: 'streaming', name: 'Mogu (Hololive)', url: 'https://mogu.holopirates.moe/', desc: 'Архив платных стримов и видео Hololive.', tags: ['стриминг', 'архив'], ru: 'ok' },
   { cat: 'tools', name: 'Pawchive', url: 'https://pawchive.pw/', desc: 'Архив постов авторов с Patreon, визуальный аналог Kemono.', tags: ['патreon', 'архив'], ru: 'ok' },
   { cat: 'games', name: 'VRCpirate', url: 'https://vrcpirate.com/', desc: 'Модели персонажей, аксессуары и интерактивные объекты для VRChat.', tags: ['VRChat', 'модели'], ru: 'ok' },

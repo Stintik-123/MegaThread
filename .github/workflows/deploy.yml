@@ -27,6 +27,13 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Remove obsolete VPN content from D1
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: d1 execute megathread-db --remote --file=migrations/2026-01-02-remove-vpn-content.sql
+
       - name: Ensure Cloudflare Pages project exists
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

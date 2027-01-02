@@ -17,7 +17,6 @@ const TOTAL = RESOURCES.length;
 const CAT_COUNT = CATEGORIES.length;
 const FIRST_CAT = CATEGORIES[0];
 const TAGS = new Set(RESOURCES.flatMap((r) => r.tags || []));
-const VPN_TAG = ['VPN', 'vpn', 'ВПН'].find((t) => TAGS.has(t));
 
 const results = [];
 let failures = 0;
@@ -57,6 +56,15 @@ try {
   /* ---------- 3. плитка разделов ---------- */
   const cards = await page.$$('.catgrid .catcard');
   check(`${CAT_COUNT} карточек разделов отрисовано`, cards.length === CAT_COUNT, String(cards.length));
+  const hasBypassCat = CATEGORIES.some((c) => c.id === 'bypass' || /vpn|обход блокировок/i.test(`${c.title} ${c.desc}`));
+  check('раздела VPN и обхода блокировок нет', !hasBypassCat);
+  const forbiddenTags = ['VPN', 'обход', 'конфиги', 'DPI'];
+  const vpnResources = RESOURCES.filter((r) => {
+    const text = `${r.name} ${r.desc} ${r.note || ''}`;
+    return (r.tags || []).some((tag) => forbiddenTags.includes(tag)) ||
+      /\bvpn\b|впн|обход(?:а|ом)? блокиров|инструмент обхода|\bbypassed\b|прокси-сервер|веб-прокси/i.test(text);
+  });
+  check('в каталоге не осталось VPN и прокси-ресурсов', vpnResources.length === 0, vpnResources.map((r) => r.name).join(', '));
 
   /* ---------- 4. сайдбар ---------- */
   const sideLinks = await page.$$eval('#sidebar-cats .sidenav__link', (n) => n.length);
@@ -93,20 +101,15 @@ try {
   await page.waitForSelector('#palette[open]', { timeout: 3000 });
   check('Ctrl+K открывает палитру поиска', await page.isVisible('#palette[open]'));
   await page.fill('#palette-input', 'впн');
+  await page.waitForSelector('#palette-results .palette__empty', { timeout: 3000 });
+  const vpnHits = await page.$$eval('#palette-results .palette__item', (nodes) => nodes.length);
+  check('поиск «впн» больше ничего не находит', vpnHits === 0, String(vpnHits));
+  await page.fill('#palette-input', 'торренты');
   await page.waitForSelector('#palette-results .palette__item', { timeout: 3000 });
   const hits = await page.$$eval('#palette-results .palette__item b', (nodes) =>
     nodes.map((n) => n.textContent.trim())
   );
-  check('поиск «впн» что-то находит', hits.length > 0, hits.join(', '));
-  const vpnNames = await page.evaluate(async (base) => {
-    const mod = await import(base + '/js/data.js');
-    return mod.RESOURCES.filter((r) => (r.tags || []).some((t) => /vpn/i.test(t))).map((r) => r.name);
-  }, BASE);
-  check(
-    'в выдаче только VPN-ресурсы',
-    vpnNames.length > 0 && hits.length > 0 && hits.every((h) => vpnNames.includes(h)),
-    hits.join(', ')
-  );
+  check('поиск «торренты» что-то находит', hits.length > 0, hits.join(', '));
 
   /* ---------- 7. Enter открывает первый результат ---------- */
   await page.keyboard.press('Enter');
@@ -189,22 +192,24 @@ try {
   await page.waitForSelector('#view-catalog.is-active', { timeout: 3000 });
   await page.click('#all-tags .chip--more');
   await page.waitForTimeout(250);
-  await page.click('#all-tags .chip:has-text("VPN")');
+  const vpnChip = await page.$('#all-tags .chip:has-text("VPN")');
+  check('в фильтрах каталога нет метки VPN', !vpnChip);
+  await page.click('#all-tags .chip:has-text("аниме")');
   await page.waitForTimeout(300);
-  const vpnCount = await page.$$eval('#all-list .row', (n) => n.length);
-  const vpnTotal = RESOURCES.filter((r) => (r.tags || []).includes('VPN')).length;
+  const animeCount = await page.$$eval('#all-list .row', (n) => n.length);
+  const animeTotal = RESOURCES.filter((r) => (r.tags || []).includes('аниме')).length;
   check(
-    'фильтр «VPN» сузил выдачу',
-    vpnCount > 0 && vpnCount === Math.min(vpnTotal, 48),
-    `${vpnCount} при ${vpnTotal}`
+    'фильтр «аниме» сузил выдачу',
+    animeCount > 0 && animeCount === Math.min(animeTotal, 48),
+    `${animeCount} при ${animeTotal}`
   );
-  const vpnRows = await page.$$eval('#all-list .row', (rows) =>
+  const animeRows = await page.$$eval('#all-list .row', (rows) =>
     rows.map((r) => [...r.querySelectorAll('.row__tags .tag')].map((t) => t.textContent.trim()))
   );
   check(
-    'в выдаче только VPN-ресурсы',
-    vpnRows.length > 0 && vpnRows.every((tags) => tags.includes('VPN')),
-    JSON.stringify(vpnRows)
+    'в выдаче только аниме-ресурсы',
+    animeRows.length > 0 && animeRows.every((tags) => tags.some((t) => t.toLowerCase().includes('аниме'))),
+    JSON.stringify(animeRows)
   );
 
   /* ---------- 16. платформенный фильтр ---------- */
@@ -284,7 +289,9 @@ try {
   await page.click('.nav .nav__link[href="/collections/"]');
   await page.waitForSelector('#view-collections.is-active', { timeout: 3000 });
   const colCards = await page.$$eval('#view-collections .colcard', (n) => n.length);
-  check('подборок не меньше восьми', colCards >= 8, String(colCards));
+  check('подборок не меньше семи', colCards >= 7, String(colCards));
+  const colTitles = await page.$$eval('#view-collections .colcard__title', (n) => n.map((x) => x.textContent.trim()));
+  check('среди подборок нет обхода блокировок', !colTitles.some((t) => /обход блокировок/i.test(t)), colTitles.join(' | '));
   const colItems = await page.$$eval('#view-collections .colcard__list li', (n) => n.length);
   check('в подборках есть ресурсы', colItems > 0, String(colItems));
 
@@ -400,9 +407,14 @@ try {
   await page.fill('#search-q', 'vpn');
   await page.press('#search-q', 'Enter');
   await page.waitForTimeout(300);
+  const vpnSearchRows = await page.$$eval('#search-list .row', (n) => n.length);
+  check('поиск VPN на странице поиска ничего не находит', vpnSearchRows === 0, String(vpnSearchRows));
+  await page.fill('#search-q', 'торренты');
+  await page.press('#search-q', 'Enter');
+  await page.waitForTimeout(300);
   const searchRows = await page.$$eval('#search-list .row', (n) => n.length);
   check('форма поиска на /search/ ищет по каталогу', searchRows > 0, String(searchRows));
-  check('запрос попал в адрес', page.url().includes('q=vpn'), page.url());
+  check('запрос попал в адрес', page.url().includes('q=' + encodeURIComponent('торренты')), page.url());
 
   /* ---------- 30. мобильная вёрстка ---------- */
   const mobile = await context.newPage();
@@ -649,7 +661,7 @@ try {
       continue;
     }
     if (data.lang !== code) i18nMalformed.push(`${code}: lang=${data.lang}`);
-    if (Object.keys(data.map || {}).length < 650) i18nMalformed.push(`${code}: map=${Object.keys(data.map || {}).length}`);
+    if (Object.keys(data.map || {}).length < 600) i18nMalformed.push(`${code}: map=${Object.keys(data.map || {}).length}`);
     if ((data.patterns || []).length !== 26) i18nMalformed.push(`${code}: patterns=${(data.patterns || []).length}`);
     for (const src of requiredI18n) {
       const val = data.map?.[src] || data.phrases?.[src] || (code === 'uk' ? src : '');

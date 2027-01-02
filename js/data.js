@@ -1,5 +1,5 @@
 // Пиратский каталог Atlas. Единственный источник правды по составу.
-// 9 категорий, 1327 ресурсов.
+// 8 категорий, 1229 ресурсов.
 // Собран из FMHY, мегатреда Reddit и открытых пиратских списков.
 
 export const CATEGORIES = [
@@ -38,12 +38,6 @@ export const CATEGORIES = [
     "title": "Музыка",
     "desc": "Раздачи, рипы и радио",
     "icon": "music"
-  },
-  {
-    "id": "bypass",
-    "title": "Обход блокировок",
-    "desc": "VPN, конфиги и инструменты против DPI",
-    "icon": "shield"
   },
   {
     "id": "tools",
@@ -1544,12 +1538,11 @@ export const RESOURCES = [
   {
     "cat": "anime",
     "name": "TVBox",
-    "desc": "Инструмент обхода блокировок. Аниме с озвучкой, субтитрами и манга в открытом доступе",
+    "desc": "Аниме с озвучкой, субтитрами и манга в открытом доступе",
     "url": "https://tvbox.unblocked.gdn/",
     "tags": ["аниме", "стриминг"],
     "os": ["any"],
-    "ru": "ok",
-    "note": "Инструмент обхода блокировок. Аниме с озвучкой, субтитрами и манга в открытом доступе."
+    "ru": "ok"
   },
   {
     "cat": "anime",
@@ -1694,7 +1687,7 @@ export const RESOURCES = [
     "tags": ["манга", "додзинси"],
     "os": ["any"],
     "ru": "limited",
-    "note": "Отвечает не всегда — домен может не открываться без обхода."
+    "note": "Отвечает не всегда — домен может не открываться."
   },
   {
     "cat": "books",
@@ -2717,856 +2710,6 @@ export const RESOURCES = [
     "tags": ["книги", "бесплатно"],
     "os": ["any"],
     "ru": "blocked"
-  },
-  {
-    "cat": "bypass",
-    "name": "3X-UI",
-    "desc": "Списки прокси-серверов для обхода блокировок",
-    "url": "https://docs.sanaei.dev/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Acrylic",
-    "desc": "Прокси-сервисы для обхода блокировок и доступа к сайтам",
-    "url": "https://mayakron.altervista.org/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "AdGuard DNS",
-    "desc": "Блокировка рекламы на уровне DNS, работает на любом устройстве",
-    "url": "https://adguard-dns.io/",
-    "tags": ["adblock", "приватность"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "AirVPN",
-    "desc": "VPN-сервис для обхода блокировок и смены IP-адреса",
-    "url": "https://airvpn.org/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Algo VPN",
-    "desc": "Серверы и готовые конфиги VPN для обхода блокировок",
-    "url": "https://blog.trailofbits.com/2016/12/12/meet-algo-the-vpn-that-works/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "alldebrid.com",
-    "desc": "Инструмент обхода блокировок. Файлы загружаются напрямую, без ожидания и рекламы",
-    "url": "https://alldebrid.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok",
-    "note": "Инструмент обхода блокировок. Файлы загружаются напрямую, без ожидания и рекламы."
-  },
-  {
-    "cat": "bypass",
-    "name": "Amnezia",
-    "desc": "Серверы и готовые конфиги VPN для обхода блокировок",
-    "url": "https://amnezia.org/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["w", "m", "l", "a", "i"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "AmneziaWG",
-    "desc": "Протокол WireGuard с маскировкой трафика",
-    "url": "https://amnezia.org/documentation/instructions/amneziawg/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["w", "m", "l", "a", "i"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Android",
-    "desc": "VPN-сервис для обхода блокировок и смены IP-адреса",
-    "url": "https://0xacab.org/leap/bitmask_android",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "AvoidCensorship",
-    "desc": "Инструмент обхода блокировок и анонимности. Помогает обходить блокировки и оставаться анонимным",
-    "url": "https://avoidcensorship.org/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok",
-    "note": "Инструмент обхода блокировок и анонимности. Помогает обходить блокировки и оставаться анонимным."
-  },
-  {
-    "cat": "bypass",
-    "name": "Bitmask",
-    "desc": "VPN-сервис для обхода блокировок и смены IP-адреса",
-    "url": "https://bitmask.net/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Blockaway",
-    "desc": "Веб-прокси для доступа к заблокированным сайтам",
-    "url": "https://www.blockaway.net/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "blocked"
-  },
-  {
-    "cat": "bypass",
-    "name": "Bypass Paywalls Clean",
-    "desc": "Инструменты и расширения для обхода платных стен: расширение браузера",
-    "url": "https://gitflic.ru/project/magnolia1234/bpc_uploads",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Bypass.lc",
-    "desc": "Обход редиректов и сокращателей ссылок на файлы",
-    "url": "https://bypass.lc/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Bypass.vip",
-    "desc": "Обход редиректов и сокращателей ссылок на файлы",
-    "url": "https://bypass.vip/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok",
-    "note": "Пиратский ресурс из подборки мегатреда. Ресурс из пиратской подборки, доступен по прямой ссылке."
-  },
-  {
-    "cat": "bypass",
-    "name": "calameodownload.com",
-    "desc": "Файлообменник и прямые загрузки. Файлы загружаются напрямую, без ожидания и рекламы",
-    "url": "https://calameodownload.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok",
-    "note": "Файлообменник и прямые загрузки. Файлы загружаются напрямую, без ожидания и рекламы."
-  },
-  {
-    "cat": "bypass",
-    "name": "ClashVerge",
-    "desc": "Клиент для подключения к прокси, VPN и SOCKS",
-    "url": "https://www.clashverge.dev/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Cloudflare One",
-    "desc": "VPN-сервис для обхода блокировок и смены IP-адреса",
-    "url": "https://one.one.one.one/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "CroxyProxy",
-    "desc": "Веб-прокси для доступа к заблокированным сайтам",
-    "url": "https://www.croxyproxy.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "blocked"
-  },
-  {
-    "cat": "bypass",
-    "name": "DNSCrypt",
-    "desc": "Прокси-сервисы для обхода блокировок и доступа к сайтам",
-    "url": "https://dnscrypt.info/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "DNSTT.XYZ",
-    "desc": "Инструмент обхода блокировок и цензуры в интернете",
-    "url": "https://dnstt.xyz/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Downdetector",
-    "desc": "Сервис проверки доступности сайтов и ссылок на контент",
-    "url": "https://downdetector.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Evade",
-    "desc": "Обход редиректов и сокращателей ссылок на файлы",
-    "url": "https://skipped.lol",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "fastssh",
-    "desc": "Готовые конфиги VPN для обхода блокировок",
-    "url": "https://www.fastssh.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "FilterWatch",
-    "desc": "Инструмент обхода блокировок и цензуры в интернете",
-    "url": "https://filter.watch/english/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Flixtor",
-    "desc": "Онлайн-кино и сериалы без подписки. Фильмы и сериалы смотрите без подписки и регистрации",
-    "url": "https://flixtor.to/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok",
-    "note": "Онлайн-кино и сериалы без подписки. Фильмы и сериалы смотрите без подписки и регистрации."
-  },
-  {
-    "cat": "bypass",
-    "name": "Freedium",
-    "desc": "Инструменты и расширения для обхода платных стен",
-    "url": "https://freedium-mirror.cfd/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "FreeSocks",
-    "desc": "Прокси-сервисы для обхода блокировок и доступа к сайтам: приложение",
-    "url": "https://freesocks.org/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "FreeVPN",
-    "desc": "Готовые конфиги VPN для обхода блокировок",
-    "url": "https://www.freevpn.us/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Geph",
-    "desc": "Инструмент обхода блокировок и цензуры в интернете",
-    "url": "https://geph.io/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "GoodbyeDPI",
-    "desc": "Локальный обход DPI без VPN",
-    "url": "https://github.com/valeriangalliat/goodbyedpi",
-    "tags": ["DPI", "обход"],
-    "os": ["w", "m", "l"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "GreenSSH",
-    "desc": "Готовые конфиги VPN для обхода блокировок",
-    "url": "https://www.greenssh.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Hiddify Manager",
-    "desc": "Списки прокси-серверов для обхода блокировок",
-    "url": "https://hiddify.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Howdy",
-    "desc": "Готовые конфиги VPN для обхода блокировок",
-    "url": "https://howdy.id/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Hysteria",
-    "desc": "Списки прокси-серверов для обхода блокировок",
-    "url": "https://v2.hysteria.network/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "JagoanSSH",
-    "desc": "Готовые конфиги VPN для обхода блокировок",
-    "url": "https://www.jagoanssh.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Lantern",
-    "desc": "Приложение для обхода блокировок в странах с цензурой",
-    "url": "https://lantern.io/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "mega-debrid.eu",
-    "desc": "Инструмент обхода блокировок. Файлы загружаются напрямую, без ожидания и рекламы",
-    "url": "https://www.mega-debrid.eu/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok",
-    "note": "Инструмент обхода блокировок. Файлы загружаются напрямую, без ожидания и рекламы."
-  },
-  {
-    "cat": "bypass",
-    "name": "Mullvad VPN",
-    "desc": "VPN без логи и без слежки, оплата криптовалютой",
-    "url": "https://mullvad.net/",
-    "tags": ["VPN", "приватность"],
-    "os": ["w", "m", "l", "a", "i"],
-    "ru": "blocked"
-  },
-  {
-    "cat": "bypass",
-    "name": "NetBird",
-    "desc": "Серверы и готовые конфиги VPN для обхода блокировок",
-    "url": "https://netbird.io/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Nginx Proxy Manager",
-    "desc": "Списки прокси-серверов для обхода блокировок",
-    "url": "https://nginxproxymanager.com",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "No Port Forwarding",
-    "desc": "VPN-сервис для обхода блокировок и смены IP-адреса",
-    "url": "https://www.ivpn.net/blog/gradual-removal-of-port-forwarding/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "NullBeat",
-    "desc": "Дебрид-сервисы и лечи для ускоренной загрузки",
-    "url": "https://nullbeat.thevolecitor.qzz.io/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Nym",
-    "desc": "VPN-сервис для обхода блокировок и смены IP-адреса",
-    "url": "https://nym.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "blocked"
-  },
-  {
-    "cat": "bypass",
-    "name": "OpenTunnel",
-    "desc": "Готовые конфиги VPN для обхода блокировок",
-    "url": "https://opentunnel.net/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "OpenVPN",
-    "desc": "Серверы и готовые конфиги VPN для обхода блокировок",
-    "url": "https://openvpn.net/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Outline",
-    "desc": "Списки прокси-серверов для обхода блокировок",
-    "url": "https://getoutline.org/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Phantom",
-    "desc": "Веб-прокси для доступа к заблокированным сайтам",
-    "url": "https://phantom.lol/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Pixeldrain",
-    "desc": "Файлообменник с большими лимитами и анонимной загрузкой",
-    "url": "https://pixeldrain.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["w", "m", "l", "a", "i"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "post at MyDigitalLife.",
-    "desc": "Файлообменник и прямые загрузки. Файлы загружаются напрямую, без ожидания и рекламы",
-    "url": "https://forums.mydigitallife.net/threads/discussion-microsoft-office-2019.75232/page-9#post-1464024",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok",
-    "note": "Файлообменник и прямые загрузки. Файлы загружаются напрямую, без ожидания и рекламы."
-  },
-  {
-    "cat": "bypass",
-    "name": "PressReleased",
-    "desc": "Инструменты и расширения для обхода платных стен",
-    "url": "https://pressreleased.alwaysdata.net/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Pritunl",
-    "desc": "Серверы и готовые конфиги VPN для обхода блокировок",
-    "url": "https://pritunl.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "PrivadoVPN",
-    "desc": "VPN-сервис для обхода блокировок и смены IP-адреса",
-    "url": "https://privadovpn.com/freevpn",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Proton VPN",
-    "desc": "VPN-сервис для обхода блокировок и доступа к заблокированным сайтам",
-    "url": "https://protonvpn.com",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["w", "m", "l", "a", "i"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Proxy Checker",
-    "desc": "Веб-прокси для доступа к заблокированным сайтам",
-    "url": "https://proxy-checker.net/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Proxyium",
-    "desc": "Веб-прокси для доступа к заблокированным сайтам",
-    "url": "https://proxyium.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "blocked"
-  },
-  {
-    "cat": "bypass",
-    "name": "ProxyOf2",
-    "desc": "Веб-прокси для доступа к заблокированным сайтам",
-    "url": "https://proxyof2.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "ProxyPal",
-    "desc": "Веб-прокси для доступа к заблокированным сайтам",
-    "url": "https://proxypal.net/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "proxysite.video",
-    "desc": "Инструмент обхода блокировок. Помогает обходить блокировки и оставаться анонимным",
-    "url": "https://proxysite.video/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok",
-    "note": "Инструмент обхода блокировок. Помогает обходить блокировки и оставаться анонимным."
-  },
-  {
-    "cat": "bypass",
-    "name": "Psiphon",
-    "desc": "Прокси-сервисы для обхода блокировок и доступа к сайтам: приложение",
-    "url": "https://psiphon.ca/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "RaceVPN",
-    "desc": "Готовые конфиги VPN для обхода блокировок",
-    "url": "https://www.racevpn.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "ReadMedium",
-    "desc": "Инструменты и расширения для обхода платных стен",
-    "url": "https://readmedium.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Reflect4",
-    "desc": "Веб-прокси для доступа к заблокированным сайтам",
-    "url": "https://reflect4.me/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "RiseupVPN",
-    "desc": "VPN-сервис для обхода блокировок и смены IP-адреса",
-    "url": "https://riseup.net/en/vpn",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Scramjet",
-    "desc": "Списки прокси-серверов для обхода блокировок",
-    "url": "https://docs.titaniumnetwork.org/proxies/scramjet/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Shadowmere",
-    "desc": "Готовые конфиги VPN для обхода блокировок",
-    "url": "https://shadowmere.xyz",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Shadowsocks",
-    "desc": "Списки прокси-серверов для обхода блокировок",
-    "url": "https://shadowsocks.org/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok",
-    "note": "Инструмент обхода блокировок и анонимности. Помогает обходить блокировки и оставаться анонимным."
-  },
-  {
-    "cat": "bypass",
-    "name": "sing-box",
-    "desc": "Списки прокси-серверов для обхода блокировок",
-    "url": "https://sing-box.sagernet.org/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Snowflake",
-    "desc": "Прокси-сервисы для обхода блокировок и доступа к сайтам: расширение браузера",
-    "url": "https://snowflake.torproject.org/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "blocked"
-  },
-  {
-    "cat": "bypass",
-    "name": "SSHKit",
-    "desc": "Готовые конфиги VPN для обхода блокировок",
-    "url": "https://sshkit.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "sshOcean",
-    "desc": "Готовые конфиги VPN для обхода блокировок",
-    "url": "https://sshocean.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "SSLSecureProxy",
-    "desc": "Веб-прокси для доступа к заблокированным сайтам",
-    "url": "https://www.sslsecureproxy.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Tailscale",
-    "desc": "Серверы и готовые конфиги VPN для обхода блокировок",
-    "url": "https://tailscale.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Techlore Chart",
-    "desc": "VPN-сервис для обхода блокировок и смены IP-адреса",
-    "url": "https://vpn.techlore.tech/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "tinc VPN",
-    "desc": "Серверы и готовые конфиги VPN для обхода блокировок",
-    "url": "https://www.tinc-vpn.org/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Titanium Network",
-    "desc": "Веб-прокси для доступа к заблокированным сайтам",
-    "url": "https://titaniumnetwork.org/#services",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "TunnlTo",
-    "desc": "Утилиты и клиенты для VPN, прокси и DNS-туннелей",
-    "url": "https://tunnl.to/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Twingate",
-    "desc": "Серверы и готовые конфиги VPN для обхода блокировок",
-    "url": "https://www.twingate.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Unblock Ninja!",
-    "desc": "Инструмент обхода блокировок. Помогает обходить блокировки и оставаться анонимным",
-    "url": "https://unblockninja.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "mirror",
-    "note": "Инструмент обхода блокировок. Помогает обходить блокировки и оставаться анонимным."
-  },
-  {
-    "cat": "bypass",
-    "name": "UnblockSource",
-    "desc": "Инструмент обхода блокировок. Помогает обходить блокировки и оставаться анонимным",
-    "url": "https://unblocksource.nl/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "mirror",
-    "note": "Инструмент обхода блокировок. Помогает обходить блокировки и оставаться анонимным."
-  },
-  {
-    "cat": "bypass",
-    "name": "V2Nodes",
-    "desc": "Готовые конфиги VPN для обхода блокировок",
-    "url": "https://v2nodes.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "VPN Jantit",
-    "desc": "Готовые конфиги VPN для обхода блокировок",
-    "url": "https://www.vpnjantit.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "VPN Relationships",
-    "desc": "VPN-сервис для обхода блокировок и смены IP-адреса",
-    "url": "https://kumu.io/Windscribe/vpn-relationships",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "vpn.fail",
-    "desc": "Готовые конфиги VPN для обхода блокировок",
-    "url": "https://vpn.fail/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "wallabag",
-    "desc": "Инструменты и расширения для обхода платных стен",
-    "url": "https://wallabag.org/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "WG Tunnel",
-    "desc": "Утилиты и клиенты для VPN, прокси и DNS-туннелей",
-    "url": "https://wgtunnel.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "WGDashboard",
-    "desc": "Серверы и готовые конфиги VPN для обхода блокировок",
-    "url": "https://wgdashboard.dev/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Windscribe",
-    "desc": "VPN с бесплатным тарифом и обходом блокировок",
-    "url": "https://windscribe.com",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "blocked"
-  },
-  {
-    "cat": "bypass",
-    "name": "WireSock",
-    "desc": "Утилиты и клиенты для VPN, прокси и DNS-туннелей",
-    "url": "https://wiresock.net/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "Xirvik",
-    "desc": "Пиратский ресурс из подборки мегатреда. Ресурс из пиратской подборки, доступен по прямой ссылке",
-    "url": "https://www.xirvik.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok",
-    "note": "Пиратский ресурс из подборки мегатреда. Ресурс из пиратской подборки, доступен по прямой ссылке."
-  },
-  {
-    "cat": "bypass",
-    "name": "xTeVe",
-    "desc": "Пиратский ресурс из подборки мегатреда. Ресурс из пиратской подборки, доступен по прямой ссылке",
-    "url": "https://xteve.de/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok",
-    "note": "Пиратский ресурс из подборки мегатреда. Ресурс из пиратской подборки, доступен по прямой ссылке."
-  },
-  {
-    "cat": "bypass",
-    "name": "Zapret",
-    "desc": "Набор инструментов против блокировок и DPI",
-    "url": "https://github.com/bol-van/zapret",
-    "tags": ["DPI", "обход"],
-    "os": ["w", "m", "l"],
-    "ru": "ok"
-  },
-  {
-    "cat": "bypass",
-    "name": "ZeroTier",
-    "desc": "Серверы и готовые конфиги VPN для обхода блокировок",
-    "url": "https://www.zerotier.com/",
-    "tags": ["VPN", "обход", "конфиги"],
-    "os": ["any"],
-    "ru": "ok"
   },
   {
     "cat": "downloads",
@@ -6459,15 +5602,6 @@ export const RESOURCES = [
   },
   {
     "cat": "games",
-    "name": "WireGuard",
-    "desc": "Серверы и готовые конфиги VPN для обхода блокировок",
-    "url": "https://www.wireguard.com/",
-    "tags": ["игры", "скачивание", "репаки"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "games",
     "name": "WowroMs",
     "desc": "Эмуляторы и ROM-файлы. Игры, репаки и прошивки скачиваются напрямую из архива",
     "url": "https://wowroms.com/",
@@ -6882,12 +6016,11 @@ export const RESOURCES = [
   {
     "cat": "music",
     "name": "GoSong",
-    "desc": "Инструмент обхода блокировок. Музыкальные альбомы и треки в свободном доступе",
+    "desc": "Музыкальные альбомы и треки в свободном доступе",
     "url": "https://gosong.unblocked.gdn/",
     "tags": ["музыка", "аудио"],
     "os": ["any"],
-    "ru": "ok",
-    "note": "Инструмент обхода блокировок. Музыкальные альбомы и треки в свободном доступе."
+    "ru": "ok"
   },
   {
     "cat": "music",
@@ -7033,12 +6166,11 @@ export const RESOURCES = [
   {
     "cat": "music",
     "name": "MP3Juices",
-    "desc": "Инструмент обхода блокировок. Музыкальные альбомы и треки в свободном доступе",
+    "desc": "Музыкальные альбомы и треки в свободном доступе",
     "url": "https://mp3juices.unblocked.gdn/",
     "tags": ["музыка", "аудио"],
     "os": ["any"],
-    "ru": "ok",
-    "note": "Инструмент обхода блокировок. Музыкальные альбомы и треки в свободном доступе."
+    "ru": "ok"
   },
   {
     "cat": "music",
@@ -10177,7 +9309,7 @@ export const RESOURCES = [
     "tags": ["утилиты", "клиенты", "системные"],
     "os": ["any"],
     "ru": "ok",
-    "note": "Инструмент обхода блокировок. Файлы загружаются напрямую, без ожидания и рекламы."
+    "note": "Файлы загружаются напрямую, без ожидания и рекламы."
   },
   {
     "cat": "tools",
@@ -10711,25 +9843,6 @@ export const RESOURCES = [
   },
   {
     "cat": "torrents",
-    "name": "ByPassed",
-    "desc": "Инструмент обхода блокировок и анонимности. Помогает обходить блокировки и оставаться анонимным",
-    "url": "https://bypassed.wtf/",
-    "tags": ["торренты", "трекеры", "индексы"],
-    "os": ["any"],
-    "ru": "ok",
-    "note": "Инструмент обхода блокировок и анонимности. Помогает обходить блокировки и оставаться анонимным."
-  },
-  {
-    "cat": "torrents",
-    "name": "Censor Tracker",
-    "desc": "Прокси-сервисы для обхода блокировок и доступа к сайтам: расширение браузера",
-    "url": "https://censortracker.org/",
-    "tags": ["торренты", "трекеры", "индексы"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "torrents",
     "name": "CGPeers",
     "desc": "Пиратский трекер и индекс раздач. Торренты и magnet-раздачи в одном месте",
     "url": "https://www.cgpeers.to/",
@@ -10948,15 +10061,6 @@ export const RESOURCES = [
     "name": "FossTorrents T2M",
     "desc": "Помощники для поиска, проверки и скачивания раздач: через торренты",
     "url": "https://fosstorrents.com/t2m/",
-    "tags": ["торренты", "трекеры", "индексы"],
-    "os": ["any"],
-    "ru": "ok"
-  },
-  {
-    "cat": "torrents",
-    "name": "FoxyProxy",
-    "desc": "Прокси-сервисы для обхода блокировок и доступа к сайтам: расширение браузера, трекер",
-    "url": "https://getfoxyproxy.org/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
     "ru": "ok"
@@ -11734,12 +10838,11 @@ export const RESOURCES = [
   {
     "cat": "torrents",
     "name": "Pirateiro",
-    "desc": "Инструмент обхода блокировок. Торренты и magnet-раздачи в одном месте",
+    "desc": "Торренты и magnet-раздачи в одном месте",
     "url": "https://pirateiro.unblocked.gdn/",
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
-    "ru": "ok",
-    "note": "Инструмент обхода блокировок. Торренты и magnet-раздачи в одном месте."
+    "ru": "ok"
   },
   {
     "cat": "torrents",
@@ -11836,16 +10939,6 @@ export const RESOURCES = [
     "tags": ["торренты", "трекеры", "индексы"],
     "os": ["any"],
     "ru": "ok"
-  },
-  {
-    "cat": "torrents",
-    "name": "proxybay.bz",
-    "desc": "Инструмент обхода блокировок. Торренты и magnet-раздачи в одном месте",
-    "url": "https://proxybay.bz/",
-    "tags": ["торренты", "трекеры", "индексы"],
-    "os": ["any"],
-    "ru": "ok",
-    "note": "Инструмент обхода блокировок. Торренты и magnet-раздачи в одном месте."
   },
   {
     "cat": "torrents",
@@ -12718,7 +11811,6 @@ export const RESOURCES = [
     "ru": "ok",
     "note": "Торрент-трекер с большой базой раздач. Торренты и magnet-раздачи в одном месте."
   }
-
 ];
 
 export const CAT_BY_ID = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));

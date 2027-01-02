@@ -1,4 +1,4 @@
-const CACHE = 'megathread-v33';
+const CACHE = 'megathread-v34';
 const PREVIEW_CACHE = 'megathread-previews-v2';
 
 // Все модули и стили, от которых зависит интерактивный каталог.

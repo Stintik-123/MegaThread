@@ -13,13 +13,6 @@ export const COLLECTIONS = [
     limit: 12,
   },
   {
-    id: 'bypass',
-    title: 'Обход блокировок',
-    desc: 'VPN, конфиги и инструменты против DPI',
-    rule: { cat: ['bypass'] },
-    limit: 12,
-  },
-  {
     id: 'streaming',
     title: 'Смотреть онлайн',
     desc: 'Кино, сериалы и аниме без загрузки',
@@ -110,7 +103,6 @@ export function collectionTotal(col) {
 /** Иконка для подборки — по её id. */
 export const COLLECTION_ICONS = {
   trackers: 'download',
-  bypass: 'shield',
   streaming: 'film',
   books: 'book',
   games: 'gamepad',

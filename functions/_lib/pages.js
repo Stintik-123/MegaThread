@@ -11,7 +11,7 @@ export const TYPE_META = {
     label: 'Статья',
     listTitle: 'Статьи',
     listLead:
-      'Разборы трекеров, раздач, зеркал и обходов блокировок. Статью может написать любой — без регистрации.',
+      'Разборы трекеров, раздач, зеркал и файлообменников. Статью может написать любой — без регистрации.',
     writeLabel: 'Написать статью',
     writeCta: 'Предложить свою статью',
   },
@@ -21,7 +21,7 @@ export const TYPE_META = {
     label: 'Гайд',
     listTitle: 'Гайды',
     listLead:
-      'Пошаговые инструкции: как скачивать раздачи, обходить блокировки, проверять зеркала и не попасть на фейки.',
+      'Пошаговые инструкции: как скачивать раздачи, проверять зеркала и не попасть на фейки.',
     writeLabel: 'Написать гайд',
     writeCta: 'Предложить свой гайд',
   },
@@ -257,7 +257,7 @@ export function renderWritePage(initialType = 'article') {
 
     <label class="field">
       <span class="field__label">Теги <small>(необязательно, через запятую)</small></span>
-      <input class="input" name="tags" type="text" maxlength="120" placeholder="трекеры, зеркала, обход блокировок">
+      <input class="input" name="tags" type="text" maxlength="120" placeholder="трекеры, зеркала, книги">
     </label>
 
     <label class="field">

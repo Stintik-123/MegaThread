@@ -52,7 +52,7 @@ function buildCorpus() {
     }).join(' ');
     const descText = rawDesc === desc ? desc : `${rawDesc} ${desc}`;
     const catText = rawCat === catTitle ? catTitle : `${rawCat} ${catTitle}`;
-    // описание категории в корпус не берём: иначе «vpn» находит весь раздел «Приватность»
+    // описание категории в корпус не берём — иначе один запрос находит весь раздел
     const haystack = normalize(
       `${r.name} ${descText} ${catText} ${tagText} ${r.url}`
     );
@@ -125,7 +125,7 @@ export function search(query, limit = 30) {
   return hits.slice(0, limit);
 }
 
-/** Совпадение по границе слова: «vpn» находит «Proton VPN», но не «IVPN». */
+/** Совпадение по границе слова: «торрент» находит «Торрент», но не «Торренты». */
 function wordHit(text, term) {
   const i = text.indexOf(term);
   if (i < 0) return false;

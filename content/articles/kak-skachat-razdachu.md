@@ -40,4 +40,3 @@ date: 2026-01-03
 
 - [Как устроены торренты](/blog/kak-ustroeny-torrenty/)
 - [Безопасность при скачивании](/blog/bezopasnost-pri-skachivanii/)
-- [Обход блокировок](/catalog/bypass/)

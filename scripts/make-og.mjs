@@ -45,13 +45,13 @@ const html = `<!DOCTYPE html>
   </div>
   <div>
     <h1>Пиратский сборник трекеров и раздач</h1>
-    <p class="sub">Кино, аниме, игры, книги, музыка, обход блокировок. Без аккаунтов.</p>
+    <p class="sub">Кино, аниме, игры, книги, музыка, файлообменники. Без аккаунтов.</p>
     <div class="rule"></div>
     <div class="row">
-      <div class="stat"><b>1327</b><span>ресурсов</span></div>
-      <div class="stat"><b>9</b><span>разделов</span></div>
+      <div class="stat"><b>1229</b><span>ресурсов</span></div>
+      <div class="stat"><b>8</b><span>разделов</span></div>
       <div class="stat"><b>0</b><span>рекламы и аккаунтов</span></div>
-      <div class="stat"><b>43</b><span>меток</span></div>
+      <div class="stat"><b>37</b><span>меток</span></div>
     </div>
   </div>
 </body></html>`;

@@ -411,7 +411,7 @@ function renderPalette(query) {
   state.hitIndex = -1;
 
   if (!q) {
-    el.paletteResults.innerHTML = `<div class="palette__empty">Начните вводить запрос: кино, аниме, торренты, VPN, репаки…</div>`;
+    el.paletteResults.innerHTML = `<div class="palette__empty">Начните вводить запрос: кино, аниме, торренты, репаки…</div>`;
     return;
   }
 
@@ -532,7 +532,7 @@ function renderSearchPage(params) {
   if (!q && !tag && !cat && !os) {
     el.searchTitle.textContent = t('Поиск');
     el.searchCount.textContent = '';
-    el.searchList.innerHTML = render.renderEmpty(t('Введите запрос'), t('Например: VPN, аниме, торренты, книги.'));
+    el.searchList.innerHTML = render.renderEmpty(t('Введите запрос'), t('Например: аниме, торренты, книги.'));
     return;
   }
 
