@@ -1,4 +1,4 @@
-const CACHE = 'megathread-v36';
+const CACHE = 'megathread-v37';
 const PREVIEW_CACHE = 'megathread-previews-v2';
 
 // Все модули и стили, от которых зависит интерактивный каталог.
@@ -6,7 +6,7 @@ const ASSETS = [
   '/',
   '/index.html',
   '/noscript.html',
-  '/css/style.css?v=30',
+  '/css/style.css?v=31',
   '/css/tokens.css',
   '/css/base.css',
   '/css/pages.css?v=26',

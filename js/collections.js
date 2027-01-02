@@ -66,9 +66,10 @@ export function collectionItems(col) {
     list = list.filter((x) => r.tags.some((t) => x.tags.includes(t)));
   }
 
-  // приоритет: русскоязычные и бесплатные ресурсы, дальше по алфавиту
+  // приоритет: лучшие ресурсы, затем русскоязычные и бесплатные, дальше по алфавиту
   const weight = (x) => {
     let w = 0;
+    if (x.best) w += 4;
     if (x.tags.includes('русский')) w += 1;
     if (x.tags.includes('бесплатно')) w += 1;
     return w;

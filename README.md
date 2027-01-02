@@ -136,7 +136,7 @@
 │   ├── publish-repo.mjs    # описание, темы и Pages на GitHub
 │   └── shots.mjs           # снимает скриншоты для визуальной проверки
 ├── tests/
-│   └── smoke.mjs           # 134 проверки в headless Chromium
+│   └── smoke.mjs           # 138 проверок в headless Chromium
 ├── sw.js                   # офлайн-кэш
 ├── manifest.json           # PWA-манифест
 └── icons/                  # SVG-иконки и OG-обложка
@@ -265,7 +265,7 @@ curl -X DELETE "https://atlas-ru.pages.dev/api/comments?page=blog/<slug>" -H "x-
 
 GitHub Pages (`stintik-123.github.io/MegaThread`) переключён на ветку `gh-pages` с лёгкой страницей-редиректом: она переносит посетителя на `atlas-ru.pages.dev`, сохраняя старые хэш-маршруты (`#/cat/torrents` и т.п.).
 
-Сервис-воркер кэширует статику по списку из `sw.js` — после релиза подними версию кэша (`CACHE = 'megathread-v36'`), чтобы клиенты получили свежие файлы.
+Сервис-воркер кэширует статику по списку из `sw.js` — после релиза подними версию кэша (`CACHE = 'megathread-v37'`), чтобы клиенты получили свежие файлы.
 
 ## Языки интерфейса
 

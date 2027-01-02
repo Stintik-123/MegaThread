@@ -44,19 +44,25 @@ export const CATEGORY_GROUPS = {
   ]
 };
 
-/** Разбивает ресурсы раздела по группам. Пустые группы не возвращаются. */
+/** Разбивает ресурсы раздела по группам. Пустые группы не возвращаются.
+ *  Отмеченные звёздочкой ресурсы всегда идут отдельным закреплённым блоком сверху. */
 export function groupResources(catId, resources) {
+  const all = resources || [];
+  const pinned = all.filter((r) => r.best);
+  const rest = all.filter((r) => !r.best);
   const defs = CATEGORY_GROUPS[catId] || [];
   const buckets = defs.map((g) => ({ ...g, items: [] }));
   const other = { id: 'other', title: 'Другое', desc: '', tags: [], items: [] };
 
-  for (const r of resources || []) {
+  for (const r of rest) {
     const tags = r.tags || [];
     const hit = buckets.find((g) => g.tags.some((t) => tags.includes(t)));
     (hit || other).items.push(r);
   }
 
-  const out = buckets.filter((g) => g.items.length);
+  const out = [];
+  if (pinned.length) out.push({ id: 'best', title: 'Лучшие', desc: '', tags: [], items: pinned, pinned: true });
+  out.push(...buckets.filter((g) => g.items.length));
   if (other.items.length) out.push(other);
   return out;
 }

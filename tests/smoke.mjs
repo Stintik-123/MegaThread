@@ -174,8 +174,11 @@ try {
   await page.waitForSelector('#view-catalog.is-active', { timeout: 3000 });
   await page.selectOption('#sort-select', 'name');
   const names = await page.$$eval('#all-list .row__name', (n) => n.map((x) => x.textContent.trim()));
-  const sorted = [...names].sort((a, b) => a.localeCompare(b, 'ru'));
-  check('сортировка по названию работает', JSON.stringify(names) === JSON.stringify(sorted));
+  const bestNames = new Set(RESOURCES.filter((r) => r.best).map((r) => r.name));
+  const sorted = [...names].sort(
+    (a, b) => Number(bestNames.has(b)) - Number(bestNames.has(a)) || a.localeCompare(b, 'ru')
+  );
+  check('сортировка по названию работает, лучшие закреплены сверху', JSON.stringify(names) === JSON.stringify(sorted));
   await page.reload({ waitUntil: 'networkidle' });
   const sortAfter = await page.inputValue('#sort-select');
   check('сортировка запомнилась', sortAfter === 'name', sortAfter);
@@ -293,6 +296,21 @@ try {
   check('среди подборок нет обхода блокировок', !colTitles.some((t) => /обход блокировок/i.test(t)), colTitles.join(' | '));
   const colItems = await page.$$eval('#view-collections .colcard__list li', (n) => n.length);
   check('в подборках есть ресурсы', colItems > 0, String(colItems));
+  const colPinned = await page.$$eval('#view-collections .colcard', (cards) =>
+    cards.map((c) => ({
+      flags: [...c.querySelectorAll('.colcard__list li')].map((li) => !!li.querySelector('.best-badge')),
+    }))
+  );
+  check(
+    'в подборках ресурсы со звёздочкой идут первыми',
+    colPinned.length === colCards &&
+      colPinned.every((c) => {
+        const lastBest = c.flags.lastIndexOf(true);
+        const firstPlain = c.flags.indexOf(false);
+        return lastBest !== -1 && (firstPlain === -1 || lastBest < firstPlain);
+      }),
+    JSON.stringify(colPinned.map((c) => c.flags.map(Number).join(''))).slice(0, 240)
+  );
 
   /* ---------- 23. облако меток ---------- */
   await page.goto(BASE + '/index.html#/tags', { waitUntil: 'networkidle' });
@@ -430,6 +448,46 @@ try {
     'в строке раздела звёздочка с подписью «Лучший в категории»',
     bestBadges.length === 3 && bestBadges.every((t) => t === 'Лучший в категории'),
     JSON.stringify(bestBadges)
+  );
+  const bestGroup = await page.evaluate(() => {
+    const g = document.querySelector('#cat-list .docgroup');
+    return {
+      cls: g?.classList.contains('docgroup--best'),
+      title: g?.querySelector('.docgroup__title')?.textContent.replace(/\s+/g, ' ').trim() || '',
+      items: g?.querySelectorAll('.docitem').length || 0,
+      allBest: [...(g?.querySelectorAll('.docitem') || [])].every((i) => !!i.querySelector('.best-badge')),
+      pin: !!g?.querySelector('.docgroup__pin'),
+    };
+  });
+  check(
+    'в разделе лучшие закреплены первым блоком сверху',
+    bestGroup.cls && /Лучшие/.test(bestGroup.title) && bestGroup.items === 3 && bestGroup.allBest && bestGroup.pin,
+    JSON.stringify(bestGroup)
+  );
+
+  await page.goto(BASE + '/index.html#/catalog', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#view-catalog.is-active', { timeout: 3000 });
+  const catalogRows = await page.$$eval('#all-list .row', (rows) =>
+    rows.map((r) => !!r.querySelector('.best-badge'))
+  );
+  check(
+    'в каталоге все лучшие ресурсы закреплены наверху',
+    catalogRows.length >= 25 && catalogRows.slice(0, 24).every(Boolean) && !catalogRows[24],
+    catalogRows.slice(0, 27).map(Number).join('')
+  );
+
+  await page.goto(BASE + '/index.html#/search?q=' + encodeURIComponent('книги'), { waitUntil: 'networkidle' });
+  await page.waitForSelector('#view-search.is-active', { timeout: 3000 });
+  await page.waitForFunction(() => document.querySelectorAll('#search-list .row').length > 0, { timeout: 5000 });
+  const searchPinned = await page.$$eval('#search-list .row', (rows) =>
+    rows.map((r) => !!r.querySelector('.best-badge'))
+  );
+  const firstPlainIdx = searchPinned.indexOf(false);
+  check(
+    'в поиске лучшие тоже идут первыми',
+    searchPinned.includes(true) &&
+      (firstPlainIdx === -1 || searchPinned.lastIndexOf(true) < firstPlainIdx),
+    searchPinned.map(Number).join('')
   );
 
   const sampleRow = {

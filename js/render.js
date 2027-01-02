@@ -26,12 +26,12 @@ export function noteText(r) {
 }
 
 
-/** Значок «Лучший в категории». */
+/** Золотая звезда-медаль у лучшего ресурса категории. */
 function bestBadge(r) {
   if (!r || !r.best) return '';
   const label = t('Лучший');
   const title = t('Лучший в категории');
-  return `<span class="best-badge" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">${icon('star', 12)}<span>${escapeHtml(label)}</span></span>`;
+  return `<span class="best-badge" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}"><span class="best-badge__icon" aria-hidden="true">${icon('star', 11)}</span><span class="best-badge__label">${escapeHtml(label)}</span></span>`;
 }
 
 /** Строка ресурса в общем списке. */
@@ -155,7 +155,7 @@ export function renderCollection(col, items) {
     ${items
       .map(
         (r) => `<li>
-      <button type="button" data-open="${escapeHtml(r.name)}">${escapeHtml(r.name)}</button>
+      <button type="button" data-open="${escapeHtml(r.name)}">${escapeHtml(r.name)}</button>${bestBadge(r)}
     </li>`
       )
       .join('')}
@@ -239,9 +239,10 @@ export function renderDocGroups(groups) {
       const id = escapeHtml(g.id);
       const desc = g.desc ? `<p class="docgroup__desc">${escapeHtml(t(g.desc))}</p>` : '';
       const items = g.items.map((r) => renderDocItem(r)).join('');
+      const pin = g.pinned ? `<span class="docgroup__pin" aria-hidden="true">${icon('star', 14)}</span>` : '';
       return `
-<section class="docgroup" id="grp-${id}">
-  <h2 class="docgroup__title">${escapeHtml(t(g.title))} <span class="docgroup__count">${g.items.length}</span></h2>
+<section class="docgroup${g.pinned ? ' docgroup--best' : ''}" id="grp-${id}">
+  <h2 class="docgroup__title">${pin}${escapeHtml(t(g.title))} <span class="docgroup__count">${g.items.length}</span></h2>
   ${desc}
   <ul class="docitems">
     ${items}

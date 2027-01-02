@@ -100,6 +100,17 @@
   --cat-tools-fg: #495057; --cat-tools-bg: #eceef1;
   --cat-downloads-fg: #c2410c; --cat-downloads-bg: #fdece2;
   --avatar-glow: rgba(19, 19, 22, .18);
+
+  /* --- золото для отмеченных лучших ресурсов --- */
+  --gold-fg: #6b4500;
+  --gold-wash: rgba(245, 185, 49, .12);
+  --gold-line: rgba(196, 138, 15, .28);
+  --gold-highlight: rgba(255, 255, 255, .7);
+  --gold-shadow: rgba(132, 86, 0, .22);
+  --gold-disc-hi: #ffeca8;
+  --gold-disc-mid: #ffd15c;
+  --gold-disc-lo: #e7a71a;
+  --gold-star: #5a3a00;
 }
 
 /* Тема.
@@ -153,6 +164,16 @@
     --cat-tools-fg: #ced4da; --cat-tools-bg: rgba(206, 212, 218, .12);
     --cat-downloads-fg: #ffa94d; --cat-downloads-bg: rgba(255, 169, 77, .14);
     --avatar-glow: rgba(255, 255, 255, .16);
+
+    --gold-fg: #ffd77a;
+    --gold-wash: rgba(255, 209, 102, .12);
+    --gold-line: rgba(255, 209, 102, .28);
+    --gold-highlight: rgba(255, 255, 255, .1);
+    --gold-shadow: rgba(0, 0, 0, .35);
+    --gold-disc-hi: #ffeca8;
+    --gold-disc-mid: #ffd15c;
+    --gold-disc-lo: #d99a1f;
+    --gold-star: #4d3200;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -200,5 +221,15 @@
     --cat-tools-fg: #ced4da; --cat-tools-bg: rgba(206, 212, 218, .12);
     --cat-downloads-fg: #ffa94d; --cat-downloads-bg: rgba(255, 169, 77, .14);
     --avatar-glow: rgba(255, 255, 255, .16);
+
+    --gold-fg: #ffd77a;
+    --gold-wash: rgba(255, 209, 102, .12);
+    --gold-line: rgba(255, 209, 102, .28);
+    --gold-highlight: rgba(255, 255, 255, .1);
+    --gold-shadow: rgba(0, 0, 0, .35);
+    --gold-disc-hi: #ffeca8;
+    --gold-disc-mid: #ffd15c;
+    --gold-disc-lo: #d99a1f;
+    --gold-star: #4d3200;
   }
 }

@@ -96,7 +96,8 @@ const SORTERS = {
 
 export function sortResources(list, mode = 'default') {
   const fn = SORTERS[mode] || SORTERS.default;
-  return [...list].sort(fn);
+  // Лучшие ресурсы закреплены сверху при любом режиме сортировки.
+  return [...list].sort((a, b) => Number(Boolean(b.best)) - Number(Boolean(a.best)) || fn(a, b));
 }
 
 /** Сколько ресурсов в каждой категории. */
