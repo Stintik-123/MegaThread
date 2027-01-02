@@ -5,6 +5,8 @@ tags: новости, ps5, джейлбрейк, консоли, прошивк�
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-11-19
+reddit_id: 1y0a4vs
+reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1y0a4vs/официальный_статус_джеллбрейка_ps5_пост_будет/
 ---
 
 ![Официальный статус джеллбрейка PS5 (Пост будет обновляться)](https://preview.redd.it/vt8ge1c4tk2i1.jpeg?auto=webp&s=e73e9b9877e3802796ed61635261f80586f34b6e)
@@ -35,4 +37,4 @@ FW 14.23: Выпущена Sony в панике в последний момен
 
 ---
 
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1y0a4vs/официальный_статус_джеллбрейка_ps5_пост_будет/): [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1y0a4vs/официальный_статус_джеллбрейка_ps5_пост_будет/). Автор — u/Stintik_Official.*
+*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1y0a4vs/официальный_статус_джеллбрейка_ps5_пост_будет/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1y0a4vs/официальный_статус_джеллбрейка_ps5_пост_будет/). Автор — u/Stintik_Official.*

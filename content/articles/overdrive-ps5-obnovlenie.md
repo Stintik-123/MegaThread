@@ -5,6 +5,8 @@ tags: новости, ps5, overdrive, лаунчеры, homebrew, r/Ru_Piracy
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-11-24
+reddit_id: 1y4ix15
+reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1y4ix15/лучший_пиратский_лаунчер_на_ps5_overdrive/
 ---
 
 ![Лучший пиратский лаунчер на PS5 - OverDrive обновился (и сделал…](https://preview.redd.it/zy6miwtzfl3i1.jpeg?auto=webp&s=36326438faefe2abeeeb619645c37f9069b0b6f8)
@@ -36,4 +38,4 @@ https://stintik-123.github.io/Overdrive
 
 ---
 
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1y4ix15/лучший_пиратский_лаунчер_на_ps5_overdrive/): [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1y4ix15/лучший_пиратский_лаунчер_на_ps5_overdrive/). Автор — u/Stintik_Official.*
+*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1y4ix15/лучший_пиратский_лаунчер_на_ps5_overdrive/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1y4ix15/лучший_пиратский_лаунчер_на_ps5_overdrive/). Автор — u/Stintik_Official.*

@@ -36,6 +36,60 @@
 .sidenav__link .sidenav__count { margin-left: auto; }
 .sidenav__count[hidden] { display: none; }
 
+
+/* ---------- Обычное поле поиска в шапке (без всплывающего окна) ---------- */
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: clamp(170px, 19vw, 250px);
+  height: 36px;
+  padding: 0 8px 0 10px;
+  background: var(--surface-2);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-ctl);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.header-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
+.header-search > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--fg-faint);
+}
+.header-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--fg);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.header-search input::placeholder { color: var(--fg-faint); }
+.header-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.header-search__kbd {
+  flex: none;
+  padding: 1px 5px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-micro);
+  color: var(--fg-faint);
+  background: var(--surface);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+}
+.hero__search .search-form { max-width: none; margin-top: 0; }
+.search-form--hero .input { background: var(--surface); }
+
 /* ---------- Поиск на странице /search/ ---------- */
 .search-form {
   display: flex;
@@ -148,6 +202,10 @@
 .tabbar__badge[hidden] { display: none; }
 
 /* ---------- Адаптив: планшет и телефон ---------- */
+@media (max-width: 1180px) {
+  .header-search__kbd { display: none; }
+}
+
 @media (max-width: 1100px) {
   /* справка по клавишам нужна только там, где есть клавиатура */
   #help-btn { display: none; }
@@ -167,7 +225,8 @@
   body.nav-open .tabbar { display: none; }
   body { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
   .nav,
-  .header__suggest { display: none; }
+  .header__suggest,
+  .header-search { display: none; }
   .nav.is-open {
     display: flex;
     flex-direction: column;
@@ -185,20 +244,6 @@
   .nav.is-open .nav__link { padding: 12px 10px; font-size: 16px; }
   .header__inner { gap: 8px; }
   .header__actions { margin-left: auto; gap: 4px; }
-  .header .searchbtn__label,
-  .header .searchbtn__kbd { display: none; }
-  /* на телефоне поиск — такая же иконка, как язык и тема, без плашки */
-  .header .searchbtn {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    justify-content: center;
-    background: none;
-    border-color: transparent;
-    border-radius: var(--radius-ctl);
-  }
-  .header .searchbtn:hover { background: var(--surface-2); color: var(--fg); border-color: transparent; }
-  .searchbtn--wide { width: 100%; justify-content: flex-start; padding: 0 14px; height: 48px; }
   .icon-btn { min-width: 40px; min-height: 40px; }
   [data-to-top],
   .to-top,
@@ -313,7 +358,6 @@
   /* совсем узкий экран: ужимаем отступы и кнопки, чтобы шапка влезала целиком */
   .header__inner { gap: 4px; padding-left: 8px; padding-right: 8px; }
   .header__actions { gap: 2px; }
-  .header .searchbtn,
   .icon-btn { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
   .brand__mark { width: 26px; height: 26px; }
   .brand__name { font-size: 15px; }
@@ -321,7 +365,6 @@
 
 @media (max-width: 320px) {
   .header__inner { gap: 2px; padding-left: 6px; padding-right: 6px; }
-  .header .searchbtn,
   .icon-btn { width: 32px; height: 32px; min-width: 32px; min-height: 32px; }
   .brand__mark { width: 24px; height: 24px; }
   .header__inner > .brand { gap: 6px; }
@@ -334,3 +377,32 @@
 }
 
 html, body { overflow-x: clip; }
+
+/* Changelog */
+.changelog { max-width: 840px; }
+.changelog .changelog-month { margin-top: var(--s6); }
+.changelog .changelog-month__title {
+  margin: 0;
+  padding-bottom: var(--s2);
+  border-bottom: var(--border) solid var(--line);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+}
+.changelog .changelog-day { margin-top: var(--s5); }
+.changelog .changelog-day__date {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--accent);
+}
+.changelog .changelog-day__list {
+  margin-top: var(--s3);
+  padding-left: var(--s5);
+  list-style: disc;
+}
+.changelog .changelog-day__list li {
+  margin-top: var(--s2);
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+.changelog .changelog-day__list li::marker { color: var(--accent); }

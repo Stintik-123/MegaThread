@@ -5,6 +5,8 @@ tags: гайд, hydralauncher, игры, репаки, лаунчеры, r/Ru_Pi
 type: guide
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-10-18
+reddit_id: 1x9blzu
+reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1x9blzu/гайд_по_установке_hydralauncher/
 ---
 
 ![Гайд по установке HydraLauncher](https://preview.redd.it/uv9womp2z9wh1.jpeg?auto=webp&s=ff05a81a023872826e3a2e10e90ff4d72109e7e3)
@@ -37,4 +39,4 @@ Byxatab, Empress, online-fix (для кооперативных игр), FitGirl
 
 ---
 
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1x9blzu/гайд_по_установке_hydralauncher/): [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1x9blzu/гайд_по_установке_hydralauncher/). Автор — u/Stintik_Official.*
+*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1x9blzu/гайд_по_установке_hydralauncher/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1x9blzu/гайд_по_установке_hydralauncher/). Автор — u/Stintik_Official.*

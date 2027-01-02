@@ -11,13 +11,13 @@ import { groupResources } from './groups.js';
 import { COLLECTIONS, collectionItems, collectionTotal } from './collections.js';
 import { parseRoute, buildHash, navigate, readFilters, writeFilters } from './router.js';
 import { t } from './i18n.js';
+import { renderChangelog } from './changelog.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 const PAGE_SIZE = 48;
 const TAGS_PREVIEW = 10;
-const PALETTE_LIMIT = 20;
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let lastView = null;
@@ -35,6 +35,7 @@ const el = {
     search: $('#view-search'),
     about: $('#view-about'),
     rules: $('#view-rules'),
+    changelog: $('#view-changelog'),
   },
   catGrid: $('#cat-grid'),
   sidebarCats: $('#sidebar-cats'),
@@ -79,11 +80,10 @@ const el = {
   sidebar: $('#sidebar'),
   nav: $('.nav'),
   offlineNotice: $('#offline-notice'),
-  palette: $('#palette'),
-  paletteInput: $('#palette-input'),
-  paletteResults: $('#palette-results'),
-  searchOpen: $('#search-open'),
-  searchOpenHero: $('#search-open-hero'),
+  headerSearchForm: $('#header-search-form'),
+  headerSearchInput: $('#header-q'),
+  heroSearchForm: $('#hero-search-form'),
+  heroSearchInput: $('#hero-q'),
 };
 
 /** Текущее состояние вида. */
@@ -194,6 +194,7 @@ function showView(name) {
     tags: '/tags/',
     about: '/about/',
     rules: '/rules/',
+    changelog: '/changelog/',
     search: '/search/',
   };
   $$('.nav__link[data-link], .tabbar__item[data-link]').forEach((a) => {
@@ -226,6 +227,7 @@ function titleFor(name) {
     case 'tags': return 'Метки — Atlas';
     case 'about': return 'О проекте — Atlas';
     case 'rules': return 'Правила — Atlas';
+    case 'changelog': return 'Changelog — Atlas';
     case 'search': return 'Поиск — Atlas';
     case 'category': return 'Категория — Atlas';
     default: return 'Atlas — пиратский сборник трекеров, раздач и зеркал';
@@ -390,52 +392,29 @@ function updateFavBadge() {
   el.favBadge.hidden = n === 0;
 }
 
-/* ============================ палитра поиска ============================ */
+/* ============================ поиск в шапке и на главной ============================ */
 
-function openPalette(query = '') {
-  if (!el.palette) return;
-  if (!el.palette.open) el.palette.showModal();
-  el.paletteInput.value = query;
-  el.paletteInput.focus();
-  el.paletteInput.select();
-  renderPalette(query);
+/** Переход на страницу результатов поиска по запросу. */
+function submitCatalogSearch(input) {
+  const q = (input && input.value ? input.value : '').trim();
+  if (document.body.classList.contains('nav-open')) closeSidebar();
+  navigate(buildHash('search', { params: q ? { q } : {} }));
+  window.scrollTo({ top: 0 });
 }
 
-function closePalette() {
-  if (el.palette && el.palette.open) el.palette.close();
-}
-
-function renderPalette(query) {
-  const q = query.trim();
-  state.hits = [];
-  state.hitIndex = -1;
-
-  if (!q) {
-    el.paletteResults.innerHTML = `<div class="palette__empty">Начните вводить запрос: кино, аниме, торренты, репаки…</div>`;
+/** Ctrl+K и «/» фокусируют поиск в шапке, а на телефоне открывают раздел поиска. */
+function focusCatalogSearch() {
+  const input = el.headerSearchInput;
+  if (input && input.offsetParent !== null) {
+    input.focus();
+    input.select();
     return;
   }
-
-  const hits = search.search(q, PALETTE_LIMIT);
-  state.hits = hits;
-  if (!hits.length) {
-    el.paletteResults.innerHTML = `<div class="palette__empty">Ничего не найдено. Попробуйте другой запрос.</div>`;
-    return;
+  if (state.view !== 'search') navigate(buildHash('search', {}));
+  if (el.searchInput) {
+    el.searchInput.focus();
+    el.searchInput.select();
   }
-  el.paletteResults.innerHTML = render.renderPaletteItems(hits.map((h) => h.res));
-  setPaletteActive(0);
-}
-
-/** Подсвечивает активный элемент в палитре. */
-function setPaletteActive(index) {
-  const list = $$('.palette__item', el.paletteResults);
-  if (!list.length) return;
-  state.hitIndex = (index + list.length) % list.length;
-  list.forEach((node, i) => {
-    const active = i === state.hitIndex;
-    node.classList.toggle('is-active', active);
-    node.setAttribute('aria-selected', String(active));
-  });
-  list[state.hitIndex].scrollIntoView({ block: 'nearest' });
 }
 
 /* ============================ карточка ресурса ============================ */
@@ -602,6 +581,11 @@ function applyRoute() {
     showView('rules');
     return;
   }
+  if (route.name === 'changelog') {
+    renderChangelog($('#changelog-list'));
+    showView('changelog');
+    return;
+  }
   if (route.name === 'resource') {
     openByHash(route.res);
   }
@@ -677,22 +661,14 @@ function closeSidebar() {
 /* ============================ события ============================ */
 
 function initEvents() {
-  // --- палитра поиска ---
-  if (el.searchOpen) el.searchOpen.addEventListener('click', () => openPalette());
-  if (el.searchOpenHero) el.searchOpenHero.addEventListener('click', () => openPalette());
-
-  el.paletteInput.addEventListener('input', () => renderPalette(el.paletteInput.value));
-
-  el.paletteResults.addEventListener('click', (e) => {
-    const item = e.target.closest('.palette__item');
-    if (!item) return;
-    closePalette();
-    openResource(item.dataset.name);
-  });
-
-  el.palette.addEventListener('click', (e) => {
-    if (e.target === el.palette) closePalette();
-  });
+  // --- поиск в шапке и на главной ---
+  for (const form of [el.headerSearchForm, el.heroSearchForm]) {
+    if (!form) continue;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitCatalogSearch(form.querySelector('input[name="q"]'));
+    });
+  }
 
   // --- поиск на странице /search/ ---
   if (el.searchForm) {
@@ -708,10 +684,6 @@ function initEvents() {
     const inField = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
 
     if (e.key === 'Escape') {
-      if (el.palette.open) {
-        closePalette();
-        return;
-      }
       if (document.body.classList.contains('nav-open')) {
         closeSidebar();
         return;
@@ -721,33 +693,11 @@ function initEvents() {
       return;
     }
 
-    if (el.palette.open) {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        setPaletteActive(state.hitIndex + 1);
-        return;
-      }
-      if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        setPaletteActive(state.hitIndex - 1);
-        return;
-      }
-      if (e.key === 'Enter') {
-        const hit = state.hits[state.hitIndex];
-        if (hit) {
-          e.preventDefault();
-          closePalette();
-          openResource(hit.res.name);
-        }
-        return;
-      }
-    }
-
     if (inField) return;
 
     if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
       e.preventDefault();
-      openPalette();
+      focusCatalogSearch();
       return;
     }
     if (e.key === '?') {
@@ -928,7 +878,7 @@ function initEvents() {
   el.toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   // --- клик по фону диалога закрывает его ---
-  for (const dialog of [el.resDialog, el.helpDialog, el.palette]) {
+  for (const dialog of [el.resDialog, el.helpDialog]) {
     if (!dialog) continue;
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
@@ -1020,7 +970,6 @@ function refreshLanguage() {
     const r = catalog.findByName(el.resDialog.dataset.resource || '');
     if (r) showResourceDialog(r);
   }
-  if (el.palette.open && el.paletteInput) renderPalette(el.paletteInput.value);
 }
 
 /* ============================ старт ============================ */

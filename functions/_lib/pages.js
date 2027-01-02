@@ -55,10 +55,78 @@ function tagsHtml(tags) {
   return `<ul class="tags">${list.map((t) => `<li class="tag">#${escHtml(t)}</li>`).join('')}</ul>`;
 }
 
+
+/** Достаёт фото и видео из markdown материала для превью в списке. */
+function extractMedia(md) {
+  const text = String(md || '');
+  const items = [];
+  const seen = new Set();
+  const add = (item) => {
+    if (!item || !item.url || seen.has(item.url)) return;
+    seen.add(item.url);
+    items.push(item);
+  };
+  const absolute = (u) => {
+    const url = String(u || '').trim();
+    if (/^https?:\/\//i.test(url)) return url;
+    if (/^\/(?!\/)/.test(url)) return SITE.url + url;
+    return '';
+  };
+
+  for (const m of text.matchAll(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+    const url = absolute(m[2]);
+    if (url) add({ type: 'image', url, alt: m[1] || '' });
+  }
+
+  const urls = text.match(/https?:\/\/[^\s<>"')\]]+/g) || [];
+  for (const raw of urls) {
+    const url = raw.replace(/[.,;:!?]+$/, '');
+    let m;
+    if ((m = url.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/))) {
+      add({ type: 'youtube', url, id: m[1], poster: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` });
+    } else if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d{6,12})/))) {
+      add({ type: 'vimeo', url, id: m[1], poster: `https://vumbnail.com/${m[1]}.jpg` });
+    } else if (/^https?:\/\/[^\s]+\.(?:mp4|webm|ogv|mov)(?:[?#][^\s]*)?$/i.test(url)) {
+      add({ type: 'video', url });
+    } else if (/^https?:\/\/[^\s]+\.(?:jpe?g|png|webp|gif|avif)(?:[?#][^\s]*)?$/i.test(url)) {
+      add({ type: 'image', url, alt: '' });
+    }
+  }
+  return items;
+}
+
+/** Блок медиа-превью для карточки материала. */
+function cardMediaHtml(row, articleUrl) {
+  const media = extractMedia(row.body_md);
+  if (!media.length) return '';
+  const single = media.length === 1 ? ' post-card__media--single' : '';
+  const cells = media.map((m, i) => {
+    const safeUrl = escHtml(m.url);
+    const safePoster = escHtml(m.poster || '');
+    const alt = escHtml(m.alt || row.title);
+    if (m.type === 'image') {
+      return `<a class="post-card__media-item" href="${articleUrl}" aria-label="Открыть материал: ${escHtml(row.title)}">
+        <img src="${safeUrl}" alt="${alt}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      </a>`;
+    }
+    if (m.type === 'video') {
+      return `<div class="post-card__media-item post-card__media-item--video">
+        <video controls preload="metadata" playsinline src="${safeUrl}"></video>
+      </div>`;
+    }
+    return `<a class="post-card__media-item post-card__media-item--embed" href="${articleUrl}" aria-label="Смотреть видео в материале: ${escHtml(row.title)}">
+      <img src="${safePoster}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      <span class="post-card__play" aria-hidden="true">▶</span>
+    </a>`;
+  }).join('');
+  return `<div class="post-card__media${single}" aria-label="Медиа материала">${cells}</div>`;
+}
+
 /** Карточка статьи для списков. */
 export function articleCardHtml(row) {
   const meta = typeMeta(row.type);
   const url = `${meta.base}${row.slug}/`;
+  const isReddit = parseTags(row.tags).some((t) => /ru_piracy/i.test(t));
   return `<article class="post-card" data-type="${escHtml(row.type)}">
     <p class="post-card__meta">
       <span class="badge">${escHtml(meta.label)}</span>
@@ -66,6 +134,8 @@ export function articleCardHtml(row) {
       <span>· ${escHtml(row.author)}</span>
       <span>· ${readingMinutes(row.body_md)} мин</span>
     </p>
+    ${isReddit ? '<p class="post-card__origin">r/Ru_Piracy · добавлено в день публикации на Reddit</p>' : ''}
+    ${cardMediaHtml(row, url)}
     <h2 class="post-card__title"><a href="${url}">${escHtml(row.title)}</a></h2>
     ${row.description ? `<p class="post-card__desc">${escHtml(row.description)}</p>` : ''}
     <p class="post-card__more"><a class="post-card__link" href="${url}">Читать ${row.type === 'guide' ? 'гайд' : 'статью'} →</a></p>
@@ -184,6 +254,7 @@ export function renderArticlePage(row) {
         <span>${minutes} ${plural(minutes, ['минута', 'минуты', 'минут'])} чтения</span>
       </p>
       ${tagsHtml(row.tags)}
+      ${parseTags(row.tags).some((t) => /ru_piracy/i.test(t)) ? '<p class="article__origin">Материал перенесён из r/Ru_Piracy и добавлен в день публикации на Reddit.</p>' : ''}
     </header>
     <div class="prose">
 ${renderMarkdown(row.body_md)}
@@ -241,7 +312,7 @@ export function renderWritePage(initialType = 'article') {
       </label>
       <label class="field field--grow">
         <span class="field__label">Автор (ник)</span>
-        <input class="input" name="author" type="text" maxlength="40" placeholder="Например: Роман" required>
+        <input class="input" name="author" type="text" maxlength="40" placeholder="Ваш никнейм" required>
       </label>
     </div>
 

@@ -5,6 +5,8 @@ tags: новости, annaarchive, книги, архивы, торренты, r
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-20
+reddit_id: 1yphcf1
+reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1yphcf1/новость_которую_вы_могли_упустить_но_которую_я/
 ---
 
 ![Новость которую вы могли упустить, но которую я должен… — изображение 1](https://preview.redd.it/x4xn3knsgq8i1.png?width=1673&format=png&auto=webp&s=dfb6291254facd1bc4d4e6a9546e04fb2c920d0a)
@@ -29,4 +31,4 @@ P.S.S: Добавляю, появился сайт которые полност
 
 ---
 
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1yphcf1/новость_которую_вы_могли_упустить_но_которую_я/): [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1yphcf1/новость_которую_вы_могли_упустить_но_которую_я/). Автор — u/Stintik_Official.*
+*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1yphcf1/новость_которую_вы_могли_упустить_но_которую_я/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1yphcf1/новость_которую_вы_могли_упустить_но_которую_я/). Автор — u/Stintik_Official.*

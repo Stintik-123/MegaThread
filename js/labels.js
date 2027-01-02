@@ -180,8 +180,7 @@ export const SHORTCUTS = [
   { keys: '⌘ / Ctrl + K', desc: 'Фокус на поиске' },
   { keys: '?', desc: 'Эта подсказка' },
   { keys: 'Esc', desc: 'Закрыть окно' },
-  { keys: '↑ ↓', desc: 'Выбор в результатах поиска' },
-  { keys: 'Enter', desc: 'Открыть выбранное' },
+  { keys: 'Enter', desc: 'Искать по запросу' },
 ];
 
 export const TAG_LABEL = (tag) => TAG_LABELS[tag] || tag;

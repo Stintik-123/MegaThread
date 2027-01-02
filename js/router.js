@@ -17,6 +17,7 @@ export function parseHash(hash = location.hash) {
   if (parts[0] === 'tags') return route('tags', params);
   if (parts[0] === 'about') return route('about', params);
   if (parts[0] === 'rules') return route('rules', params);
+  if (parts[0] === 'changelog') return route('changelog', params);
   if (parts[0] === 'search') return route('search', params);
   if (parts[0] === 'cat' && parts[1]) return route('category', params, { cat: decodeURIComponent(parts[1]) });
   if (parts[0] === 'res' && parts[1]) return route('resource', params, { res: decodeURIComponent(parts[1]) });
@@ -46,6 +47,7 @@ export function parsePath(pathname = location.pathname, search = location.search
     if (parts[0] === 'search') return route('search', params);
     if (parts[0] === 'about') return route('about', params);
     if (parts[0] === 'rules') return route('rules', params);
+    if (parts[0] === 'changelog') return route('changelog', params);
   }
   if (parts[0] === 'resource' && parts[1]) return route('resource', params, { res: parts[1] });
   return null;
@@ -79,6 +81,8 @@ export function buildRoute(name, opts = {}) {
       return '/about/';
     case 'rules':
       return '/rules/';
+    case 'changelog':
+      return '/changelog/';
     case 'resource':
       return '/resource/' + encodeURIComponent(opts.res) + '/';
     case 'search': {

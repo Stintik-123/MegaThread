@@ -89,6 +89,7 @@ export const RESOURCES = [
     "tags": ["аниме", "стриминг"],
     "os": ["any"],
     "ru": "ok",
+    "best": true,
     "note": "Сайт для онлайн-просмотра аниме с озвучкой и субтитрами: "
   },
   {
@@ -347,6 +348,7 @@ export const RESOURCES = [
     "tags": ["аниме", "стриминг"],
     "os": ["any"],
     "ru": "ok",
+    "best": true,
     "note": "Пиратский стриминг и раздачи аниме. Аниме с озвучкой, субтитрами и манга в открытом доступе."
   },
   {
@@ -1618,7 +1620,8 @@ export const RESOURCES = [
     "url": "https://wotaku.wiki/websites",
     "tags": ["аниме", "стриминг"],
     "os": ["any"],
-    "ru": "ok"
+    "ru": "ok",
+    "best": true
   },
   {
     "cat": "anime",
@@ -1696,7 +1699,8 @@ export const RESOURCES = [
     "url": "https://annas-archive.org/",
     "tags": ["книги", "бесплатно"],
     "os": ["any"],
-    "ru": "mirror"
+    "ru": "mirror",
+    "best": true
   },
   {
     "cat": "books",
@@ -2236,7 +2240,8 @@ export const RESOURCES = [
     "url": "https://libgen.li/",
     "tags": ["книги", "бесплатно"],
     "os": ["any"],
-    "ru": "mirror"
+    "ru": "mirror",
+    "best": true
   },
   {
     "cat": "books",
@@ -2709,7 +2714,8 @@ export const RESOURCES = [
     "url": "https://z-lib.gd/",
     "tags": ["книги", "бесплатно"],
     "os": ["any"],
-    "ru": "blocked"
+    "ru": "blocked",
+    "best": true
   },
   {
     "cat": "downloads",
@@ -3404,7 +3410,8 @@ export const RESOURCES = [
     "url": "https://gigapack.live/",
     "tags": ["файлообменники", "бесплатно"],
     "os": ["any"],
-    "ru": "mirror"
+    "ru": "mirror",
+    "best": true
   },
   {
     "cat": "downloads",
@@ -3413,7 +3420,8 @@ export const RESOURCES = [
     "url": "https://gofile.io/",
     "tags": ["файлообменники", "скачивание"],
     "os": ["any"],
-    "ru": "ok"
+    "ru": "ok",
+    "best": true
   },
   {
     "cat": "downloads",
@@ -3649,7 +3657,8 @@ export const RESOURCES = [
     "url": "https://www.mediafire.com/",
     "tags": ["файлообменники", "скачивание"],
     "os": ["w", "m", "l", "a", "i"],
-    "ru": "ok"
+    "ru": "ok",
+    "best": true
   },
   {
     "cat": "downloads",
@@ -4590,6 +4599,7 @@ export const RESOURCES = [
     "tags": ["игры", "скачивание", "репаки"],
     "os": ["any"],
     "ru": "ok",
+    "best": true,
     "note": "Репаки и взломанные игры. Игры, репаки и прошивки скачиваются напрямую из архива."
   },
   {
@@ -4705,6 +4715,7 @@ export const RESOURCES = [
     "tags": ["игры", "скачивание", "репаки"],
     "os": ["any"],
     "ru": "ok",
+    "best": true,
     "note": "Репаки и взломанные игры. Файлы загружаются напрямую, без ожидания и рекламы."
   },
   {
@@ -5463,6 +5474,7 @@ export const RESOURCES = [
     "tags": ["игры", "скачивание", "репаки"],
     "os": ["any"],
     "ru": "ok",
+    "best": true,
     "note": "Пиратные игры, репаки и эмуляторы. Игры, репаки и прошивки скачиваются напрямую из архива."
   },
   {
@@ -5695,6 +5707,7 @@ export const RESOURCES = [
     "tags": ["музыка", "аудио"],
     "os": ["any"],
     "ru": "ok",
+    "best": true,
     "note": "Музыкальные раздачи и аудио. Музыкальные альбомы и треки в свободном доступе."
   },
   {
@@ -5937,7 +5950,8 @@ export const RESOURCES = [
     "url": "https://flacattack.net/",
     "tags": ["музыка", "аудио"],
     "os": ["any"],
-    "ru": "ok"
+    "ru": "ok",
+    "best": true
   },
   {
     "cat": "music",
@@ -6218,7 +6232,8 @@ export const RESOURCES = [
     "url": "https://musify.club/",
     "tags": ["музыка", "аудио"],
     "os": ["any"],
-    "ru": "ok"
+    "ru": "ok",
+    "best": true
   },
   {
     "cat": "music",
@@ -7744,6 +7759,7 @@ export const RESOURCES = [
     "tags": ["стриминг", "бесплатно"],
     "os": ["any"],
     "ru": "ok",
+    "best": true,
     "note": "Онлайн-кино и сериалы. Фильмы и сериалы смотрите без подписки и регистрации."
   },
   {
@@ -8138,7 +8154,8 @@ export const RESOURCES = [
     "url": "https://www.primewire.mov/",
     "tags": ["стриминг", "бесплатно"],
     "os": ["any"],
-    "ru": "ok"
+    "ru": "ok",
+    "best": true
   },
   {
     "cat": "streaming",
@@ -8233,6 +8250,7 @@ export const RESOURCES = [
     "tags": ["стриминг", "бесплатно"],
     "os": ["any"],
     "ru": "ok",
+    "best": true,
     "note": "Онлайн-кино и сериалы без подписки. Фильмы и сериалы смотрите без подписки и регистрации."
   },
   {
@@ -8714,7 +8732,8 @@ export const RESOURCES = [
     "url": "https://www.7-zip.org/",
     "tags": ["утилиты", "клиенты", "системные"],
     "os": ["w"],
-    "ru": "ok"
+    "ru": "ok",
+    "best": true
   },
   {
     "cat": "tools",
@@ -8952,7 +8971,8 @@ export const RESOURCES = [
     "url": "https://filezilla-project.org/",
     "tags": ["утилиты", "клиенты", "системные"],
     "os": ["any"],
-    "ru": "ok"
+    "ru": "ok",
+    "best": true
   },
   {
     "cat": "tools",
@@ -9489,7 +9509,8 @@ export const RESOURCES = [
     "url": "https://www.videolan.org/vlc/",
     "tags": ["системные", "утилиты"],
     "os": ["w", "m", "l", "a", "i"],
-    "ru": "ok"
+    "ru": "ok",
+    "best": true
   },
   {
     "cat": "tools",
@@ -9534,7 +9555,8 @@ export const RESOURCES = [
     "url": "https://1337x.to/",
     "tags": ["индексы"],
     "os": ["any"],
-    "ru": "blocked"
+    "ru": "blocked",
+    "best": true
   },
   {
     "cat": "torrents",
@@ -11096,7 +11118,8 @@ export const RESOURCES = [
     "url": "https://rutor.info/",
     "tags": ["индексы", "русский"],
     "os": ["any"],
-    "ru": "blocked"
+    "ru": "blocked",
+    "best": true
   },
   {
     "cat": "torrents",
@@ -11106,6 +11129,7 @@ export const RESOURCES = [
     "tags": ["трекеры", "русский"],
     "os": ["any"],
     "ru": "mirror",
+    "best": true,
     "note": "Основной домен не открывается напрямую — работают зеркала и Telegram-канал трекера."
   },
   {

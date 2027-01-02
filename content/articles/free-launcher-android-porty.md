@@ -5,6 +5,8 @@ tags: новости, android, игры, порты, free-launcher, r/Ru_Piracy
 type: article
 author: u/Necessary_Acadia_342 · r/Ru_Piracy
 date: 2026-12-31
+reddit_id: 1yxw93y
+reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1yxw93y/free_launcher_один_apk_через_который_ставятся_и/
 ---
 
 Сделал для себя лаунчер, решил поделиться, вдруг кому пригодится.
@@ -45,10 +47,10 @@ XCOM 2 Collection
 
 Никакой рекламы, аккаунтов и Google Play. Исходники открыты.
 
-📥 Скачать: https://des1roer.github.io/free-launcher/ 💻 GitHub: https://github.com/des1roer/free-launcher
+📥 Скачать: [https://des1roer.github.io/free-launcher/](https://des1roer.github.io/free-launcher/) 💻 GitHub: [https://github.com/des1roer/free-launcher](https://github.com/des1roer/free-launcher)
 
 Если что-то не ставится или хотите добавить игру в каталог, пишите сюда или в issues.
 
 ---
 
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1yxw93y/free_launcher_один_apk_через_который_ставятся_и/): [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1yxw93y/free_launcher_один_apk_через_который_ставятся_и/). Автор — u/Necessary_Acadia_342.*
+*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1yxw93y/free_launcher_один_apk_через_который_ставятся_и/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1yxw93y/free_launcher_один_apk_через_который_ставятся_и/). Автор — u/Necessary_Acadia_342.*

@@ -161,42 +161,74 @@ function firstSentence(text, max = 200) {
   return s.length > max ? s.slice(0, max - 1).trimEnd() + '…' : s;
 }
 
+function autoTags(post, body) {
+  const hay = `${post.title || ''} ${body || ''}`.toLowerCase();
+  const tags = ['новости', 'r/Ru_Piracy'];
+  const rules = [
+    [/ps[45]|playstation|пс[45]|прошивк|джейлбрейк|консол|switch|nintendo|xbox/, 'консоли'],
+    [/android|apk|лаунчер/, 'android'],
+    [/торрент|трекер|rutracker|раздач/, 'торренты'],
+    [/игр|репак|steam|лаунчер/, 'игры'],
+    [/книг|libgen|z-library|флибуст|литератур/, 'книги'],
+    [/аниме|манг|ранобэ/, 'аниме'],
+    [/фильм|сериал|кино|онлайн/, 'кино'],
+    [/музык|flac|альбом|трек/, 'музыка'],
+    [/расширен|firefox|chrome|браузер|плагин/, 'расширения'],
+    [/взлом|хак|эксплойт/, 'взлом'],
+  ];
+  for (const [re, tag] of rules) {
+    if (re.test(hay) && !tags.includes(tag)) tags.push(tag);
+  }
+  return tags.slice(0, 7).join(', ');
+}
+
+/** Читает уже существующие статьи и запоминает slug по reddit_id. */
+async function existingRedditSlugs() {
+  const map = new Map();
+  for (const file of existing) {
+    try {
+      const raw = await readFile(path.join(outDir, `${file}.md`), 'utf8');
+      const m = raw.match(/^reddit_id:\s*(\S+)\s*$/m);
+      if (m) map.set(m[1], file);
+    } catch {}
+  }
+  return map;
+}
+
 const posts = JSON.parse(await readFile(src, 'utf8'));
 const existing = new Set((await readdir(outDir)).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, '')));
+const knownReddit = await existingRedditSlugs();
+const usedSlugs = new Set(existing);
+for (const meta of Object.values(META)) if (meta.slug) usedSlugs.delete(meta.slug);
+const metaSlugs = new Set(Object.values(META).map((m) => m.slug).filter(Boolean));
 let written = 0;
 
 for (const post of posts) {
   const meta = META[post.id];
+  let baseSlug = meta?.slug || knownReddit.get(post.id) || slugify(post.title) || `reddit-${post.id}`;
+  baseSlug = baseSlug.slice(0, 72).replace(/-+$/g, '') || `reddit-${post.id}`;
+  let slug = baseSlug;
   if (!meta) {
-    console.warn(`reddit-import: пропущен ${post.id} (${post.title}) — нет метаданных`);
-    continue;
+    if (usedSlugs.has(slug) && knownReddit.get(post.id) !== slug) slug = `${baseSlug.slice(0, 60)}-${post.id}`;
+    usedSlugs.add(slug);
   }
-  const slug = meta.slug || slugify(post.title) || `reddit-${post.id}`;
   const bodyMd = cleanRedditMd(post.selftext);
   const media = mediaBlock(post);
   const source = `https://www.reddit.com${post.permalink || `/r/Ru_Piracy/comments/${post.id}/`}`;
   const crosspost = post.url && post.url.startsWith('/r/') ? ` Оригинал: [${post.url.split('/')[2] || 'пост'}](https://www.reddit.com${post.url}).` : '';
-  const footer = `*Материал перенесён из сообщества [r/Ru_Piracy](${source}): [оригинальный пост](${source}). Автор — u/${post.author}.${crosspost}*`;
+  const footer = `*Материал перенесён из сообщества [r/Ru_Piracy](${source}) и добавлен в день публикации на Reddit: [оригинальный пост](${source}). Автор — u/${post.author}.${crosspost}*`;
 
-  const description = meta.description || firstSentence(bodyMd);
+  const description = meta?.description || firstSentence(bodyMd) || `${shortTitle(post.title, 120)} — новость из r/Ru_Piracy.`;
+  const tags = meta?.tags || autoTags(post, bodyMd);
+  const type = meta?.type || 'article';
   const parts = [media, bodyMd, '---', footer].filter(Boolean);
   const body = parts.join('\n\n');
   const date = new Date(post.created * 1000).toISOString().slice(0, 10);
+  const cleanTitle = String(post.title || '').replace(/\s+/g, ' ').trim();
 
-  const md = `---
-title: ${post.title}
-description: ${description}
-tags: ${meta.tags}
-type: ${meta.type}
-author: u/${post.author} · r/Ru_Piracy
-date: ${date}
----
-
-${body}
-`;
+  const md = `---\ntitle: ${cleanTitle}\ndescription: ${description}\ntags: ${tags}\ntype: ${type}\nauthor: u/${post.author} · r/Ru_Piracy\ndate: ${date}\nreddit_id: ${post.id}\nreddit_url: ${source}\n---\n\n${body}\n`;
   const file = path.join(outDir, `${slug}.md`);
   await writeFile(file, md, 'utf8');
-  existing.add(slug);
   written++;
   console.log(`reddit-import: ${slug}.md ← ${post.id} (${body.length} символов)`);
 }

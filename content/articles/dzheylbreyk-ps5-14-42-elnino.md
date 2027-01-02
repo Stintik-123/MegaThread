@@ -5,6 +5,8 @@ tags: новости, ps5, джейлбрейк, elnino, прошивки, r/Ru_
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-25
+reddit_id: 1yt9f81
+reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1yt9f81/у_сонигоев_сегодня_праздник_вышел_джейлбрейк_для/
 ---
 
 https://v.redd.it/ujfg5rju3p9i1/CMAF_720.mp4?source=fallback
@@ -21,4 +23,4 @@ https://v.redd.it/ujfg5rju3p9i1/CMAF_720.mp4?source=fallback
 
 ---
 
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1yt9f81/у_сонигоев_сегодня_праздник_вышел_джейлбрейк_для/): [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1yt9f81/у_сонигоев_сегодня_праздник_вышел_джейлбрейк_для/). Автор — u/Stintik_Official.*
+*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1yt9f81/у_сонигоев_сегодня_праздник_вышел_джейлбрейк_для/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1yt9f81/у_сонигоев_сегодня_праздник_вышел_джейлбрейк_для/). Автор — u/Stintik_Official.*

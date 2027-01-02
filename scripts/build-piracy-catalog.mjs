@@ -364,6 +364,22 @@ for (const c of CORE) {
 
 resources.sort((a, b) => a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name, 'ru'));
 
+/* ============================ лучшие в категории ============================ */
+// Кураторская отметка «Лучший» для списков каталога.
+const BEST_URLS = new Set([
+  'rutracker.org', 'rutor.info', '1337x.to',
+  'lookmovie.ag', 'soap2day.com', 'primewire.mov',
+  'wotaku.wiki', '9animstv.to', 'animefreak.tv',
+  'fitgirl-repacks.site', 'steamrip.com', 'dodi-repacks.site',
+  'annas-archive.org', 'libgen.li', 'z-lib.gd',
+  '24flac.net', 'flacattack.net', 'musify.club',
+  '7-zip.org', 'videolan.org', 'filezilla-project.org',
+  'gofile.io', 'mediafire.com', 'gigapack.live',
+].map(normUrl));
+for (const r of resources) {
+  if (BEST_URLS.has(normUrl(r.url))) r.best = true;
+}
+
 /* ============================ запись в data.js ============================ */
 
 const esc = (v) => JSON.stringify(v);
@@ -376,7 +392,7 @@ const catJson = CATEGORIES.map(
 const resJson = resources
   .map(
     (r) =>
-      `  {\n    "cat": ${esc(r.cat)},\n    "name": ${esc(r.name)},\n    "desc": ${esc(r.desc)},\n    "url": ${esc(r.url)},\n    "tags": [${r.tags.map(esc).join(', ')}],\n    "os": [${r.os.map(esc).join(', ')}],\n    "ru": ${esc(r.ru)}${r.note ? ',\n    "note": ' + esc(r.note) : ''}\n  }`
+      `  {\n    "cat": ${esc(r.cat)},\n    "name": ${esc(r.name)},\n    "desc": ${esc(r.desc)},\n    "url": ${esc(r.url)},\n    "tags": [${r.tags.map(esc).join(', ')}],\n    "os": [${r.os.map(esc).join(', ')}],\n    "ru": ${esc(r.ru)}${r.best ? ',\n    "best": true' : ''}${r.note ? ',\n    "note": ' + esc(r.note) : ''}\n  }`
   )
   .join(',\n');
 

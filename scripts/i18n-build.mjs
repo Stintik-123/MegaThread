@@ -81,22 +81,21 @@ function cleanTr(s) {
 }
 
 async function requestBatch(texts, tl) {
-  const body = new URLSearchParams({
-    client: 'gtx',
+  // GET + client=at: POST и client=gtx с этого адреса уводят на капчу Google.
+  const params = new URLSearchParams({
+    client: 'at',
     sl: 'ru',
     tl,
     dt: 't',
     q: texts.join('\n'),
   });
+  const endpoint = 'https://translate.googleapis.com/translate_a/single?' + params.toString();
   for (let attempt = 1; attempt <= 5; attempt++) {
     try {
-      const res = await fetch('https://translate.googleapis.com/translate_a/single', {
-        method: 'POST',
+      const res = await fetch(endpoint, {
         headers: {
-          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
           'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36',
         },
-        body,
         signal: AbortSignal.timeout(12000),
       });
       if (res.status === 429) {
@@ -172,7 +171,7 @@ function makeBatches(items) {
   };
   for (const it of items) {
     const len = it.text.length + 1;
-    if (cur.length && (cur.length >= 25 || chars + len > 1400)) flush();
+    if (cur.length && (cur.length >= 25 || chars + len > 900)) flush();
     cur.push(it);
     chars += len;
   }

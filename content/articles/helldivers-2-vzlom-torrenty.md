@@ -5,6 +5,8 @@ tags: новости, игры, helldivers 2, торренты, кооперат
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-11-04
+reddit_id: 1xnmny8
+reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1xnmny8/helldivers_2_взломали_игра_вышла_на_торрентах_с/
 ---
 
 ![Helldivers 2 взломали, игра вышла на торрентах с оффлайн…](https://preview.redd.it/7ybxcl1q7lzh1.jpeg?auto=webp&s=f4814d546b62dbe6f1e3ddb27ada009c707ccb13)
@@ -27,4 +29,4 @@ date: 2026-11-04
 
 ---
 
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1xnmny8/helldivers_2_взломали_игра_вышла_на_торрентах_с/): [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1xnmny8/helldivers_2_взломали_игра_вышла_на_торрентах_с/). Автор — u/Stintik_Official.*
+*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1xnmny8/helldivers_2_взломали_игра_вышла_на_торрентах_с/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1xnmny8/helldivers_2_взломали_игра_вышла_на_торрентах_с/). Автор — u/Stintik_Official.*

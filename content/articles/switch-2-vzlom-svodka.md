@@ -5,6 +5,8 @@ tags: новости, nintendo switch 2, взлом, консоли, kaihen, r/R
 type: article
 author: u/SecAbove · r/Ru_Piracy
 date: 2026-11-29
+reddit_id: 1y8c2ok
+reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1y8c2ok/switch_2_уже_почти_взломали_короткая_сводка_для/
 ---
 
 За последнюю неделю сцена взлома Switch 2 буквально улетела в космос: за несколько дней прошли путь от костыльной пересборки игр на ПК (nx2-relink) до полноценных загрузчиков прямо с SD-карты (nx2-flow). А на выходных в kaiHEN вообще добавили встроенный LayeredFS, и свежий nx2-flow 0.3.0 уже запускает через него дампы игр от Switch 2 и Switch 1 поверх игры-донора с родным кодом, шейдерами и автоматической подменой сохранений. При этом свежая прошивка 23.5.0 всё ещё не пробита, так что весь праздник по-прежнему только для 23.0.1 (до которой теперь умеют обновляться офлайн с прошитого первого Switch) и строго в вечном авиарежиме.
@@ -12,4 +14,4 @@ date: 2026-11-29
 
 ---
 
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1y8c2ok/switch_2_уже_почти_взломали_короткая_сводка_для/): [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1y8c2ok/switch_2_уже_почти_взломали_короткая_сводка_для/). Автор — u/SecAbove. Оригинал: [tjournal_refugees](https://www.reddit.com/r/tjournal_refugees/comments/1y64eqs/switch_2_уже_почти_взломали_короткая_сводка_для/).*
+*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1y8c2ok/switch_2_уже_почти_взломали_короткая_сводка_для/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1y8c2ok/switch_2_уже_почти_взломали_короткая_сводка_для/). Автор — u/SecAbove. Оригинал: [tjournal_refugees](https://www.reddit.com/r/tjournal_refugees/comments/1y64eqs/switch_2_уже_почти_взломали_короткая_сводка_для/).*

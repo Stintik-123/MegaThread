@@ -5,6 +5,8 @@ tags: гайд, новичкам, торренты, безопасность, п
 type: guide
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-10-26
+reddit_id: 1xg7l5c
+reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1xg7l5c/полный_гайд_на_пиратство_для_новичков/
 ---
 
 ![Полный гайд на пиратство для новичков](https://preview.redd.it/6gpg3jxhbvxh1.jpeg?auto=webp&s=162410625573d711c1f2ed741c48a2283ca613c8)
@@ -61,4 +63,4 @@ date: 2026-10-26
 
 ---
 
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1xg7l5c/полный_гайд_на_пиратство_для_новичков/): [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1xg7l5c/полный_гайд_на_пиратство_для_новичков/). Автор — u/Stintik_Official.*
+*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1xg7l5c/полный_гайд_на_пиратство_для_новичков/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1xg7l5c/полный_гайд_на_пиратство_для_новичков/). Автор — u/Stintik_Official.*

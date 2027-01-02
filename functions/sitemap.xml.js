@@ -3,6 +3,7 @@ import { SITE } from './_lib/layout.js';
 
 const STATIC_PATHS = [
   ['/', 'weekly', '1.0'],
+  ['/start/', 'monthly', '0.9'],
   ['/catalog/', 'weekly', '0.9'],
   ['/collections/', 'weekly', '0.8'],
   ['/tags/', 'weekly', '0.6'],
@@ -10,6 +11,7 @@ const STATIC_PATHS = [
   ['/blog/', 'daily', '0.9'],
   ['/guides/', 'daily', '0.9'],
   ['/write/', 'monthly', '0.5'],
+  ['/changelog/', 'monthly', '0.4'],
   ['/about/', 'monthly', '0.4'],
   ['/rules/', 'monthly', '0.3'],
 ];

@@ -5,6 +5,8 @@ tags: медиа, книги, наука, поиск, r/Ru_Piracy
 type: article
 author: u/omychpoluyebok · r/Ru_Piracy
 date: 2026-11-30
+reddit_id: 1y9f9n2
+reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1y9f9n2/книги/
 ---
 
 Сложный вопрос: где сейчас искать книги?
@@ -21,4 +23,4 @@ UPD: В общем в комментариях советчики уровня "
 
 ---
 
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1y9f9n2/книги/): [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1y9f9n2/книги/). Автор — u/omychpoluyebok.*
+*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1y9f9n2/книги/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1y9f9n2/книги/). Автор — u/omychpoluyebok.*

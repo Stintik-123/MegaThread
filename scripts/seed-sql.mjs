@@ -41,12 +41,12 @@ rows.sort((a, b) => b.stamp - a.stamp);
 
 const out = [
   '-- Сгенерировано scripts/seed-sql.mjs из content/articles/*.md',
-  '-- Повторное применение безопасно: существующие slug пропускаются.',
+  '-- Повторное применение безопасно: материалы с тем же slug обновляются.',
   '',
 ];
 for (const r of rows) {
   out.push(
-    `INSERT OR IGNORE INTO articles (slug, type, title, description, body_md, author, tags, status, created_at, updated_at, ip_hash, search_text) VALUES (${q(r.slug)}, ${q(r.type)}, ${q(r.title)}, ${q(r.description)}, ${q(r.body)}, ${q(r.author)}, ${q(r.tags)}, 'published', ${r.stamp}, ${r.stamp}, '', ${q(r.search)});`
+    `INSERT INTO articles (slug, type, title, description, body_md, author, tags, status, created_at, updated_at, ip_hash, search_text) VALUES (${q(r.slug)}, ${q(r.type)}, ${q(r.title)}, ${q(r.description)}, ${q(r.body)}, ${q(r.author)}, ${q(r.tags)}, 'published', ${r.stamp}, ${r.stamp}, '', ${q(r.search)}) ON CONFLICT(slug) DO UPDATE SET type = excluded.type, title = excluded.title, description = excluded.description, body_md = excluded.body_md, author = excluded.author, tags = excluded.tags, status = 'published', created_at = excluded.created_at, updated_at = excluded.updated_at, search_text = excluded.search_text;`
   );
 }
 out.push('');

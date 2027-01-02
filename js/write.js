@@ -73,7 +73,17 @@ if (form) {
   const urlType = new URLSearchParams(location.search).get('type');
   if (urlType === 'guide' || urlType === 'article') els.type.value = urlType;
 
+  function randomNickname() {
+    const adjectives = ['Ночной', 'Тихий', 'Быстрый', 'Рыжий', 'Дикий', 'Стальной', 'Туманный', 'Яркий', 'Хитрый', 'Вольный', 'Сонный', 'Дерзкий'];
+    const nouns = ['Енот', 'Лис', 'Кот', 'Ворон', 'Барс', 'Дракон', 'Пират', 'Странник', 'Хакер', 'Маг', 'Тигр', 'Филин'];
+    const adjective = adjectives[Math.floor(Math.random() * adjectives.length)];
+    const noun = nouns[Math.floor(Math.random() * nouns.length)];
+    const number = Math.floor(10 + Math.random() * 90);
+    return `${adjective}${noun}${number}`;
+  }
+
   restoreDraft();
+  if (!els.author.value.trim()) els.author.value = randomNickname();
   ['input', 'change'].forEach((ev) => form.addEventListener(ev, saveDraft));
 
   // --- Медиа: фото с компьютера, фото по ссылке, видео ---

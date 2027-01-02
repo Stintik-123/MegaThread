@@ -5,6 +5,8 @@ tags: новости, ps5, джейлбрейк, elnino, прошивки, r/Ru_
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-24
+reddit_id: 1yse4r6
+reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1yse4r6/срочные_новости_хакеры_смогли_взломать_прошивку/
 ---
 
 ![Срочные новости, хакеры смогли взломать прошивку PlayStation 5…](https://preview.redd.it/1z10ldi93g9i1.jpeg?auto=webp&s=3a5f07ff01934f49fb5a35c5734abf27318e66be)
@@ -21,4 +23,4 @@ date: 2026-12-24
 
 ---
 
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1yse4r6/срочные_новости_хакеры_смогли_взломать_прошивку/): [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1yse4r6/срочные_новости_хакеры_смогли_взломать_прошивку/). Автор — u/Stintik_Official.*
+*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1yse4r6/срочные_новости_хакеры_смогли_взломать_прошивку/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1yse4r6/срочные_новости_хакеры_смогли_взломать_прошивку/). Автор — u/Stintik_Official.*

@@ -25,6 +25,15 @@ export function noteText(r) {
   return t(usefulNote(r));
 }
 
+
+/** Значок «Лучший в категории». */
+function bestBadge(r) {
+  if (!r || !r.best) return '';
+  const label = t('Лучший');
+  const title = t('Лучший в категории');
+  return `<span class="best-badge" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">${icon('star', 12)}<span>${escapeHtml(label)}</span></span>`;
+}
+
 /** Строка ресурса в общем списке. */
 export function renderResource(r, { fav = false, terms = null } = {}) {
   const cat = CAT_BY_ID[r.cat];
@@ -36,7 +45,7 @@ export function renderResource(r, { fav = false, terms = null } = {}) {
   return `
 <article class="row" data-name="${escapeHtml(r.name)}">
   <div class="row__main">
-    <button class="row__name" type="button" data-open="${escapeHtml(r.name)}">${name}</button>
+    <button class="row__name" type="button" data-open="${escapeHtml(r.name)}">${name}</button>${bestBadge(r)}
     <p class="row__desc">${desc}</p>
     <div class="row__meta">
       <span class="row__cat" data-cat="${escapeHtml(r.cat)}">${escapeHtml(t(cat ? cat.title : ''))}</span>
@@ -62,7 +71,7 @@ export function renderHit(hit, terms) {
   return `
 <div class="hit" data-name="${escapeHtml(r.name)}" role="option" aria-selected="false">
   <div class="hit__text">
-    <b>${highlight(r.name, terms)}</b>
+    <b>${highlight(r.name, terms)}${bestBadge(r)}</b>
     <small>${highlight(descText(r), terms)}</small>
     <small class="hit__cat">${escapeHtml(t(cat ? cat.title : ''))}</small>
   </div>
@@ -105,7 +114,7 @@ export function renderResourceDialog(r, fav) {
 </div>
 <div class="modal__head">
   <div class="modal__headtext">
-    <h2 class="modal__title" id="res-dialog-title">${escapeHtml(r.name)}</h2>
+    <h2 class="modal__title" id="res-dialog-title">${escapeHtml(r.name)}${bestBadge(r)}</h2>
     <p class="modal__cat">${escapeHtml(t(cat ? cat.title : ''))}</p>
   </div>
   <button class="icon-btn" type="button" data-close-res aria-label="Закрыть">
@@ -253,7 +262,7 @@ function renderDocItem(r) {
   return `
     <li class="docitem" data-name="${name}">
       <div class="docitem__main">
-        <button class="docitem__name" type="button" data-open="${name}">${name}</button>
+        <button class="docitem__name" type="button" data-open="${name}">${name}</button>${bestBadge(r)}
         <span class="docitem__desc">${escapeHtml(descText(r))}</span>
       </div>
       <div class="docitem__meta">${tagHtml}</div>
@@ -281,7 +290,7 @@ export function renderPaletteItems(items) {
       return `
 <div class="palette__item" role="option" aria-selected="false" data-name="${escapeHtml(r.name)}" data-index="${i}">
   <span class="palette__item-icon">${icon(cat ? cat.icon : 'app', 18)}</span>
-  <span class="palette__item-text"><b>${escapeHtml(r.name)}</b><small>${escapeHtml(descText(r))}</small></span>
+  <span class="palette__item-text"><b>${escapeHtml(r.name)}${bestBadge(r)}</b><small>${escapeHtml(descText(r))}</small></span>
   <span class="palette__item-cat">${escapeHtml(t(cat ? cat.title : ''))}</span>
 </div>`;
     })

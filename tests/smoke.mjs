@@ -9,6 +9,8 @@ import { RESOURCES, CATEGORIES } from '../js/data.js';
 import { cleanDesc, usefulNote } from '../js/catalog-text.js';
 import { LANGS } from '../js/langs.js';
 import { onRequestGet as commentsGet } from '../functions/api/comments.js';
+import { renderListingPage, renderArticlePage, renderWritePage } from '../functions/_lib/pages.js';
+import { renderStartPage } from '../functions/_lib/start.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -95,38 +97,35 @@ try {
   const total2 = await page.$$eval('#all-list .row', (n) => n.length);
   check('после «показать ещё» стало 96', total2 === 96, String(total2));
 
-  /* ---------- 6. палитра поиска по Ctrl+K ---------- */
+  /* ---------- 6. обычный поиск в шапке и на главной ---------- */
   await page.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
+  check('в шапке на ПК есть обычное поле поиска', await page.isVisible('#header-search-form'));
+  check('всплывающей палитры поиска больше нет', (await page.$('#palette')) === null);
   await page.keyboard.press('Control+k');
-  await page.waitForSelector('#palette[open]', { timeout: 3000 });
-  check('Ctrl+K открывает палитру поиска', await page.isVisible('#palette[open]'));
-  await page.fill('#palette-input', 'впн');
-  await page.waitForSelector('#palette-results .palette__empty', { timeout: 3000 });
-  const vpnHits = await page.$$eval('#palette-results .palette__item', (nodes) => nodes.length);
-  check('поиск «впн» больше ничего не находит', vpnHits === 0, String(vpnHits));
-  await page.fill('#palette-input', 'торренты');
-  await page.waitForSelector('#palette-results .palette__item', { timeout: 3000 });
-  const hits = await page.$$eval('#palette-results .palette__item b', (nodes) =>
-    nodes.map((n) => n.textContent.trim())
-  );
-  check('поиск «торренты» что-то находит', hits.length > 0, hits.join(', '));
-
-  /* ---------- 7. Enter открывает первый результат ---------- */
+  const focusedHeader = await page.evaluate(() => document.activeElement.id);
+  check('Ctrl+K фокусирует поле поиска в шапке', focusedHeader === 'header-q', focusedHeader);
+  await page.fill('#header-q', 'впн');
   await page.keyboard.press('Enter');
-  await page.waitForSelector('#res-dialog[open]', { timeout: 3000 });
-  const dialogTitle = await page.textContent('#res-dialog .modal__title');
-  check('Enter открыл карточку найденного ресурса', Boolean(dialogTitle && dialogTitle.trim()), dialogTitle);
-  check('палитра закрылась после Enter', !(await page.isVisible('#palette[open]')));
-  await page.keyboard.press('Escape');
-  await page.waitForTimeout(250);
-  check('Escape закрыл карточку', !(await page.isVisible('#res-dialog[open]')));
+  await page.waitForSelector('#view-search.is-active', { timeout: 3000 });
+  await page.waitForSelector('#search-list .empty', { timeout: 3000 });
+  const vpnHits = await page.$$eval('#search-list .row', (nodes) => nodes.length);
+  check('поиск «впн» больше ничего не находит', vpnHits === 0, String(vpnHits));
 
-  /* ---------- 8. «/» тоже открывает палитру ---------- */
+  await page.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
+  await page.fill('#header-q', 'торренты');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('#view-search.is-active', { timeout: 3000 });
+  await page.waitForSelector('#search-list .row', { timeout: 3000 });
+  const hits = await page.$$eval('#search-list .row__name', (nodes) => nodes.map((n) => n.textContent.trim()));
+  check('поиск «торренты» что-то находит', hits.length > 0, hits.join(', '));
+  check('запрос сохранился в адресе страницы поиска', (await page.evaluate(() => location.search)).includes('q='));
+
+  await page.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
   await page.keyboard.press('/');
-  await page.waitForSelector('#palette[open]', { timeout: 3000 });
-  const focused = await page.evaluate(() => document.activeElement.id);
-  check('«/» открывает палитру и фокусирует поле', focused === 'palette-input', focused);
-  await page.keyboard.press('Escape');
+  const focusedSlash = await page.evaluate(() => document.activeElement.id);
+  check('«/» фокусирует поле поиска в шапке', focusedSlash === 'header-q', focusedSlash);
+  const heroFormVisible = await page.isVisible('#hero-search-form');
+  check('на главной есть обычная форма поиска', heroFormVisible);
 
   /* ---------- 9. избранное сохраняется между перезагрузками ---------- */
   await page.goto(BASE + '/index.html#/catalog', { waitUntil: 'networkidle' });
@@ -416,6 +415,107 @@ try {
   check('форма поиска на /search/ ищет по каталогу', searchRows > 0, String(searchRows));
   check('запрос попал в адрес', page.url().includes('q=' + encodeURIComponent('торренты')), page.url());
 
+  /* ---------- 29c. лучшие ресурсы, медиа в статьях, никнейм и changelog ---------- */
+  const bestResources = RESOURCES.filter((r) => r.best);
+  const bestPerCat = CATEGORIES.map((c) => RESOURCES.filter((r) => r.cat === c.id && r.best).length);
+  check(
+    'в каждой категории отмечены лучшие ресурсы',
+    bestResources.length === 24 && bestPerCat.every((n) => n === 3),
+    `${bestResources.length}: ${bestPerCat.join(',')}`
+  );
+  await page.goto(BASE + '/index.html#/cat/torrents', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#view-category.is-active', { timeout: 3000 });
+  const bestBadges = await page.$$eval('#cat-list .best-badge', (n) => n.map((x) => x.getAttribute('title')));
+  check(
+    'в строке раздела звёздочка с подписью «Лучший в категории»',
+    bestBadges.length === 3 && bestBadges.every((t) => t === 'Лучший в категории'),
+    JSON.stringify(bestBadges)
+  );
+
+  const sampleRow = {
+    slug: 'test-media',
+    type: 'article',
+    title: 'Тестовая статья',
+    description: 'Описание',
+    author: 'ТихийЕнот42',
+    tags: 'r/Ru_Piracy',
+    body_md: '![кадр](https://i.redd.it/test.jpg)\n\nhttps://youtu.be/dQw4w9WgXcQ\n\nhttps://example.com/clip.mp4',
+    created_at: Date.UTC(2027, 0, 2),
+    updated_at: Date.UTC(2027, 0, 2),
+  };
+  const listingHtml = renderListingPage({ type: 'article', rows: [sampleRow], page: 1, total: 1, q: '' });
+  check(
+    'в карточке статьи показываются фото и видео',
+    /post-card__media/.test(listingHtml) && /<img[^>]+i\.redd\.it\/test\.jpg/.test(listingHtml) &&
+      /post-card__play/.test(listingHtml) && /<video[^>]+example\.com\/clip\.mp4/.test(listingHtml),
+    listingHtml.slice(0, 260)
+  );
+  check(
+    'у карточки из r/Ru_Piracy есть пометка о дне публикации на Reddit',
+    /post-card__origin/.test(listingHtml) && /добавлено в день публикации на Reddit/.test(listingHtml)
+  );
+  const articleHtml = renderArticlePage(sampleRow);
+  check(
+    'на странице материала из r/Ru_Piracy указан день публикации на Reddit',
+    /article__origin/.test(articleHtml) && /добавлен в день публикации на Reddit/.test(articleHtml)
+  );
+
+  const writeHtml = renderWritePage();
+  check(
+    'в редакторе поле автора с плейсхолдером «Ваш никнейм» без имени Роман',
+    writeHtml.includes('placeholder="Ваш никнейм"') && !writeHtml.includes('Роман'),
+    ''
+  );
+  const writeSource = fs.readFileSync(path.join(ROOT, 'js', 'write.js'), 'utf8');
+  check(
+    'редактор сам подставляет случайный никнейм автора',
+    /function randomNickname\(\)/.test(writeSource) && /els\.author\.value = randomNickname\(\)/.test(writeSource)
+  );
+
+  await page.goto(BASE + '/index.html#/changelog', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#view-changelog.is-active', { timeout: 3000 });
+  const changelogState = await page.evaluate(() => ({
+    title: document.title,
+    months: [...document.querySelectorAll('#changelog-list .changelog-month')].map((m) => m.querySelector('.changelog-month__title')?.textContent.trim()),
+    days: [...document.querySelectorAll('#changelog-list .changelog-day__date')].map((d) => d.textContent.trim()),
+    items: document.querySelectorAll('#changelog-list .changelog-day__list li').length,
+    hasSidebar: Boolean(document.querySelector('#sidebar .sidenav__link[href="/changelog/"]')),
+  }));
+  check(
+    'Changelog открывается и содержит раздел «Январь 2027» с двумя днями',
+    /Changelog/.test(changelogState.title) && changelogState.months.length === 1 &&
+      changelogState.months[0] === 'Январь 2027' && changelogState.days.length === 2 &&
+      changelogState.days[0] === '2 января 2027' && changelogState.days[1] === '1 января 2027' &&
+      changelogState.items >= 20 && changelogState.hasSidebar,
+    JSON.stringify(changelogState)
+  );
+
+  /* ---------- 29d. раздел «С чего начать» ---------- */
+  const startHtml = renderStartPage();
+  const homeHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const startSections = ['basics', 'torrents', 'rutracker', 'how-to', 'where', 'content', 'safety', 'troubleshooting', 'glossary', 'faq'];
+  check(
+    'страница «С чего начать» — полный гайд с разделами, RuTracker, словарём и FAQ',
+    /<h1[^>]*>С чего начать<\/h1>/.test(startHtml) &&
+      startSections.every((id) => startHtml.includes(`id="${id}"`)) &&
+      startHtml.includes('Что такое RuTracker') &&
+      startHtml.includes('Как скачать раздачу: пошагово') &&
+      startHtml.includes('Словарь терминов') &&
+      startHtml.includes('FAQPage') &&
+      startHtml.includes('id="copy-start-link"'),
+    ''
+  );
+  check(
+    'на странице «С чего начать» есть все 8 категорий и ссылки на лучшие ресурсы',
+    CATEGORIES.every((c) => startHtml.includes(`/catalog/${c.id}/`)) &&
+      (startHtml.match(/class="start-cat__best"/g) || []).length === CATEGORIES.length &&
+      /href="\/start\/"/.test(startHtml)
+  );
+  check(
+    'ссылка «С чего начать» есть в hero, боковом меню и подвале главной',
+    (homeHtml.match(/href="\/start\/"/g) || []).length >= 3
+  );
+
   /* ---------- 30. мобильная вёрстка ---------- */
   const mobile = await context.newPage();
   await mobile.setViewportSize({ width: 390, height: 844 });
@@ -446,7 +546,7 @@ try {
   const mOverflow = await m.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check('на 360px нет горизонтального скролла', mOverflow <= 1, String(mOverflow));
   const headerActions = await m.evaluate(() =>
-    ['search-open', 'lang-toggle', 'theme-toggle'].map((id) => {
+    ['lang-toggle', 'theme-toggle'].map((id) => {
       const node = document.getElementById(id);
       if (!node) return { id, ok: false };
       const r = node.getBoundingClientRect();
@@ -454,7 +554,14 @@ try {
       return { id, ok: cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.left >= 0 && r.right <= innerWidth + 0.5 };
     })
   );
-  check('на телефоне в шапке видны поиск, язык и тема', headerActions.every((a) => a.ok), JSON.stringify(headerActions));
+  check('на телефоне в шапке видны язык и тема', headerActions.every((a) => a.ok), JSON.stringify(headerActions));
+  const mobileHeaderSearch = await m.evaluate(() => {
+    const form = document.querySelector('#header-search-form');
+    const r = form.getBoundingClientRect();
+    return getComputedStyle(form).display === 'none' || r.width === 0;
+  });
+  check('на телефоне кнопки/поля поиска в верхней части нет', mobileHeaderSearch);
+  check('на телефоне поиск есть на главной', await m.isVisible('#hero-search-form'));
   const burgerAlign = await m.evaluate(() => {
     const burger = document.querySelector('#burger');
     const spans = [...burger.querySelectorAll('span')].map((s) => s.getBoundingClientRect());
@@ -662,7 +769,7 @@ try {
     }
     if (data.lang !== code) i18nMalformed.push(`${code}: lang=${data.lang}`);
     if (Object.keys(data.map || {}).length < 600) i18nMalformed.push(`${code}: map=${Object.keys(data.map || {}).length}`);
-    if ((data.patterns || []).length !== 26) i18nMalformed.push(`${code}: patterns=${(data.patterns || []).length}`);
+    if ((data.patterns || []).length !== 28) i18nMalformed.push(`${code}: patterns=${(data.patterns || []).length}`);
     for (const src of requiredI18n) {
       const val = data.map?.[src] || data.phrases?.[src] || (code === 'uk' ? src : '');
       if (!val) i18nMissing.push(`${code}: ${src.slice(0, 35)}`);
