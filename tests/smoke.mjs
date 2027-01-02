@@ -2,6 +2,7 @@
    и проверяет поведение. Запуск: node tests/smoke.mjs */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
+import { onRequest as oldStatsRoute } from '../functions/stats/[[path]].js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listen } from '../scripts/serve.mjs';
@@ -822,6 +823,14 @@ try {
   await page.click('#lang-modal .lang-opt[data-lang-pick="ru"]');
   await page.waitForTimeout(120);
   check('выбор языка закрывает компактное окно', await page.evaluate(() => document.querySelector('#lang-modal').hidden));
+
+  /* ---------- 32b. публичной страницы статистики больше нет ---------- */
+  const oldStatsRes = oldStatsRoute({ request: new Request('https://atlas-ru.pages.dev/stats/') });
+  check(
+    'старый адрес статистики перенаправляет на главную',
+    oldStatsRes.status === 301 && oldStatsRes.headers.get('location') === 'https://atlas-ru.pages.dev/',
+    oldStatsRes.status + ' ' + oldStatsRes.headers.get('location')
+  );
 
   /* ---------- 33. гостевой книги больше нет ---------- */
   const filesWithoutGuestbook = ['index.html', 'functions/_lib/layout.js', 'functions/_lib/pages.js', 'js/comments.js', 'functions/api/comments.js', 'functions/sitemap.xml.js'];

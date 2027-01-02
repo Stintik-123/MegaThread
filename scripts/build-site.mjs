@@ -94,7 +94,7 @@ async function main() {
   //    остальная статика не тратит лимит вызовов Functions.
   const routes = {
     version: 1,
-    include: ['/api/*', '/media/*', '/blog', '/blog/*', '/guides', '/guides/*', '/rss.xml', '/sitemap.xml'],
+    include: ['/api/*', '/media/*', '/blog', '/blog/*', '/guides', '/guides/*', '/stats', '/stats/*', '/rss.xml', '/sitemap.xml'],
     exclude: [],
   };
   await writeFile(path.join(dist, '_routes.json'), JSON.stringify(routes, null, 2) + '\n', 'utf8');
