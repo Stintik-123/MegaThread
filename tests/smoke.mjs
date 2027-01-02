@@ -11,9 +11,7 @@ import { LANGS } from '../js/langs.js';
 import { onRequestGet as commentsGet } from '../functions/api/comments.js';
 import { renderListingPage, renderArticlePage, renderWritePage } from '../functions/_lib/pages.js';
 import { renderStartPage } from '../functions/_lib/start.js';
-import { renderStatsPage } from '../functions/_lib/stats.js';
 import { usefulTags } from '../js/catalog.js';
-import { cleanAnalyticsPath } from '../functions/_lib/analytics.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -571,18 +569,7 @@ try {
     JSON.stringify(changelogState)
   );
 
-  /* ---------- 29c2. статья только новость, статистика, полные фото ---------- */
-  const statsHtml = renderStatsPage();
-  check(
-    'страница статистики собирается со счётчиками, графиком и скриптом',
-    /id="stats-grid"/.test(statsHtml) && /id="stats-chart"/.test(statsHtml) && /id="stats-pages"/.test(statsHtml) && /\.\/js\/stats\.js|\/js\/stats\.js/.test(statsHtml) && /analytics\.js/.test(statsHtml),
-    statsHtml.slice(0, 180)
-  );
-  check(
-    'путь статистики очищается от query и хвостов',
-    cleanAnalyticsPath('/catalog/torrents/?utm=1#x') === '/catalog/torrents/' && cleanAnalyticsPath('/') === '/' && cleanAnalyticsPath('/api/stats') === '/',
-    cleanAnalyticsPath('/catalog/torrents/?utm=1#x')
-  );
+  /* ---------- 29c2. статья только новость, полные фото ---------- */
   const pagesCss = fs.readFileSync(path.join(ROOT, 'css', 'pages.css'), 'utf8');
   check(
     'фото в списке новостей не обрезаются (contain и без жёсткого aspect-ratio)',

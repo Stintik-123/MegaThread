@@ -220,7 +220,6 @@ ${body}
       <a href="/write/">Написать</a>
       <a href="/about/">О проекте</a>
       <a href="/rules/">Правила</a>
-      <a href="/stats/">Статистика</a>
       <a href="https://github.com/Stintik-123/MegaThread" target="_blank" rel="noopener noreferrer">Исходный код</a>
     </nav>
   </div>
@@ -231,7 +230,7 @@ ${body}
 
 <nav class="tabbar" aria-label="Нижнее меню"><a class="tabbar__item${active === '/' ? ' is-active' : ''}" href="/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="tabbar__label">Главная</span></a><a class="tabbar__item${active === '/catalog/' ? ' is-active' : ''}" href="/catalog/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="tabbar__label">Каталог</span></a><a class="tabbar__item${active === '/search/' ? ' is-active' : ''}" href="/search/" data-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tabbar__label">Поиск</span></a><a class="tabbar__item${active === '/blog/' ? ' is-active' : ''}" href="/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5L19 8v11.5H5z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 7.5h3.5"/></svg><span class="tabbar__label">Новости</span></a><button class="tabbar__item${moreActive ? ' is-active' : ''}" id="tab-more" type="button" aria-label="Ещё разделы"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span class="tabbar__label">Ещё</span></button></nav><script>(function(){var m=document.getElementById("tab-more");if(m)m.addEventListener("click",function(){var b=document.getElementById("burger");if(b)b.click();});})();</script>
 ${THEME_TOGGLE_SCRIPT}
-${(() => { const all = scripts.includes('/js/i18n.js') ? [...scripts] : ['/js/i18n.js', ...scripts]; if (!all.includes('/js/analytics.js')) all.push('/js/analytics.js'); return all.map((src) => `<script type="module" src="${escHtml(src)}"></script>`).join('\n'); })()}
+${(() => { const all = scripts.includes('/js/i18n.js') ? [...scripts] : ['/js/i18n.js', ...scripts]; return all.map((src) => `<script type="module" src="${escHtml(src)}"></script>`).join('\n'); })()}
 </body>
 </html>
 `;
