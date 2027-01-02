@@ -10,6 +10,7 @@ import * as render from './render.js';
 import { groupResources } from './groups.js';
 import { COLLECTIONS, collectionItems, collectionTotal } from './collections.js';
 import { parseRoute, buildHash, navigate, readFilters, writeFilters } from './router.js';
+import { t } from './i18n.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -236,7 +237,7 @@ function titleFor(name) {
 function renderHeroMeta() {
   const tagCount = catalog.allTags().length;
   if (el.heroMeta) {
-    el.heroMeta.textContent = `${RESOURCES.length} ссылок · ${CATEGORIES.length} разделов · ${tagCount} меток`;
+    el.heroMeta.textContent = t(`${RESOURCES.length} ссылок · ${CATEGORIES.length} разделов · ${tagCount} меток`);
   }
 }
 
@@ -270,7 +271,7 @@ function renderRecent() {
       (r) => `
 <button class="recent__item" type="button" data-open="${r.name.replace(/"/g, '&quot;')}">
     <span class="recent__name">${r.name}</span>
-    <span class="recent__desc">${r.desc}</span>
+    <span class="recent__desc">${render.descText(r)}</span>
   </button>`
     )
     .join('')}
@@ -351,10 +352,10 @@ function renderCategory(catId) {
     navigate('/');
     return;
   }
-  document.title = `${cat.title} — Atlas`;
+  document.title = `${t(cat.title)} — Atlas`;
   state.catId = catId;
-  el.catTitle.textContent = cat.title;
-  el.catDesc.textContent = cat.desc;
+  el.catTitle.textContent = t(cat.title);
+  el.catDesc.textContent = t(cat.desc);
   if (el.catIcon) el.catIcon.innerHTML = icon(cat.icon, 22);
 
   const list = catalog.sortResources(
@@ -440,6 +441,7 @@ function setPaletteActive(index) {
 /* ============================ карточка ресурса ============================ */
 
 function showResourceDialog(r) {
+  el.resDialog.dataset.resource = r.name;
   el.resDialogBody.innerHTML = render.renderResourceDialog(r, store.isFavorite(r.name));
   const shot = $('[data-shot]', el.resDialogBody);
   if (shot) {
@@ -508,8 +510,12 @@ function searchPageItems(params) {
   if (q) {
     const terms = search.expand(q);
     list = list.filter((r) => {
-      const hay = search.normalize(`${r.name} ${r.desc} ${r.tags.join(' ')} ${r.url}`);
-      return terms.some((t) => hay.includes(t));
+      const cat = CAT_BY_ID[r.cat];
+      const tags = r.tags.map((tag) => `${TAG_LABELS[tag] || tag} ${t(TAG_LABELS[tag] || tag)}`).join(' ');
+      const catText = cat ? `${cat.title} ${t(cat.title)}` : '';
+      const desc = `${r.desc} ${render.descText(r)}`;
+      const hay = search.normalize(`${r.name} ${desc} ${catText} ${tags} ${r.url}`);
+      return terms.some((term) => hay.includes(term));
     });
   }
   return list;
@@ -524,25 +530,25 @@ function renderSearchPage(params) {
   if (el.searchInput) el.searchInput.value = q;
 
   if (!q && !tag && !cat && !os) {
-    el.searchTitle.textContent = 'Поиск';
+    el.searchTitle.textContent = t('Поиск');
     el.searchCount.textContent = '';
-    el.searchList.innerHTML = render.renderEmpty('Введите запрос', 'Например: VPN, аниме, торренты, книги.');
+    el.searchList.innerHTML = render.renderEmpty(t('Введите запрос'), t('Например: VPN, аниме, торренты, книги.'));
     return;
   }
 
   const list = catalog.sortResources(searchPageItems(params), store.getState().sort);
 
-  let title = 'Поиск';
-  if (q) title = 'Результаты: ' + q;
-  else if (tag) title = 'Метка: ' + (TAG_LABELS[tag] || tag);
-  else if (cat) title = 'Раздел: ' + (CAT_BY_ID[cat] ? CAT_BY_ID[cat].title : cat);
-  else title = 'Поиск';
+  let title = t('Поиск');
+  if (q) title = `${t('Результаты:')} ${q}`;
+  else if (tag) title = `${t('Метка:')} ${t(TAG_LABELS[tag] || tag)}`;
+  else if (cat) title = `${t('Раздел:')} ${t(CAT_BY_ID[cat] ? CAT_BY_ID[cat].title : cat)}`;
+  else title = t('Поиск');
 
   el.searchTitle.textContent = title;
   el.searchCount.textContent = list.length + ' ' + plural(list.length, 'ресурс', 'ресурса', 'ресурсов');
   el.searchList.innerHTML = list.length
     ? list.map((r) => render.renderResource(r, { fav: store.isFavorite(r.name) })).join('')
-    : render.renderEmpty('Ничего не найдено', 'Попробуйте другой запрос или сбросьте фильтры.');
+    : render.renderEmpty(t('Ничего не найдено'), t('Попробуйте другой запрос или сбросьте фильтры.'));
 }
 
 /* ============================ роутинг ============================ */
@@ -614,9 +620,9 @@ function toMarkdown(list) {
   for (const cat of CATEGORIES) {
     const items = byCat.get(cat.id);
     if (!items || !items.length) continue;
-    out += `\n## ${cat.title}\n\n`;
+    out += `\n## ${t(cat.title)}\n\n`;
     for (const r of items) {
-      out += `- [${r.name}](${r.url}) — ${r.desc}\n`;
+      out += `- [${r.name}](${r.url}) — ${render.descText(r)}\n`;
     }
   }
   return out;
@@ -968,9 +974,7 @@ function refreshLists() {
   else if (state.view === 'category') renderCategory(state.catId);
   else if (state.view === 'favorites') renderFavorites();
   if (!el.resDialog.open) return;
-  const title = $('.modal__title', el.resDialogBody);
-  if (!title) return;
-  const r = catalog.findByName(title.textContent);
+  const r = catalog.findByName(el.resDialog.dataset.resource || '');
   if (r) showResourceDialog(r);
 }
 
@@ -987,6 +991,36 @@ function initPwa() {
   window.addEventListener('online', () => {
     if (el.offlineNotice) el.offlineNotice.hidden = true;
   });
+}
+
+/** Перерисовывает зависящие от языка данные после переключения языка. */
+function refreshLanguage() {
+  search.refreshCorpus();
+  renderHeroMeta();
+  renderCategories();
+  renderSidebar();
+  renderCollections();
+  renderTags();
+  updateFavBadge();
+  renderRecent();
+  lastCatalogKey = '';
+  if (state.view === 'catalog') renderAll(true);
+  else if (state.view === 'category') renderCategory(state.catId);
+  else if (state.view === 'favorites') renderFavorites();
+  else if (state.view === 'collections') renderCollections();
+  else if (state.view === 'tags') renderTags();
+  else if (state.view === 'search') {
+    const route = parseRoute();
+    renderSearchPage(route.params);
+  }
+  if (el.helpDialog.open) {
+    el.helpBody.innerHTML = render.renderShortcuts(SHORTCUTS);
+  }
+  if (el.resDialog.open) {
+    const r = catalog.findByName(el.resDialog.dataset.resource || '');
+    if (r) showResourceDialog(r);
+  }
+  if (el.palette.open && el.paletteInput) renderPalette(el.paletteInput.value);
 }
 
 /* ============================ старт ============================ */
@@ -1009,6 +1043,7 @@ function init() {
     updateFavBadge();
   });
 
+  window.addEventListener('megathread:langchange', refreshLanguage);
   document.documentElement.classList.add('is-ready');
 }
 

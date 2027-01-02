@@ -4,129 +4,33 @@ import { icon } from './icons.js';
 import { TAG_LABELS, OS_LABELS } from './labels.js';
 import { CAT_BY_ID } from './data.js';
 import { escapeHtml, highlight, hostOf } from './search.js';
+import { cleanDesc, usefulNote } from './catalog-text.js';
+import { t } from './i18n.js';
 
 export function tagLabel(tag) {
-  return TAG_LABELS[tag] || tag;
+  return t(TAG_LABELS[tag] || tag);
 }
 
 export function osLabel(os) {
-  return OS_LABELS[os] || os;
+  return t(OS_LABELS[os] || os);
 }
 
-/**
- * Возвращает note, только если оно реально добавляет что-то к описанию.
- * Данные чистятся скриптом scripts/clean-catalog-text.mjs, это страховка рендера:
- * не показываем примечание, повторяющее desc дословно или почти дословно.
- */
-function usefulNote(r) {
-  if (!r.note) return '';
-  const words = (s) =>
-    new Set(
-      String(s)
-        .toLowerCase()
-        .replace(/ё/g, 'е')
-        .match(/[a-zа-я0-9]+/g)
-        ?.filter((w) => w.length > 2) || []
-    );
-  const d = words(r.desc);
-  const n = words(r.note);
-  let inter = 0;
-  for (const w of n) if (d.has(w)) inter++;
-  const similar = d.size > 0 && n.size > 0 && inter / Math.min(d.size, n.size) >= 0.75;
-  const dn = String(r.desc).toLowerCase();
-  const nn = String(r.note).toLowerCase().trim();
-  if (similar || nn === dn || nn.startsWith(dn) || dn.startsWith(nn)) return '';
-  return r.note;
+/** Переведённое описание ресурса без шаблонных хвостов. */
+export function descText(r) {
+  return t(cleanDesc(r.desc, r.cat, r.tags || []));
 }
 
-/**
- * Чистит отображение описания: срезает приклеенные хвосты-квалификаторы
- * («…: с автопереходом, фильмы») и шаблонный филлер второго предложения.
- * Полная чистка данных — scripts/clean-catalog-text.mjs; это страховка рендера.
- */
-const DESC_CAT_WORDS = {
-  torrents: ['торрент', 'трекер', 'раздач', 'магнет', 'magnet', 'индекс'],
-  streaming: ['фильм', 'сериал', 'кино', 'онлайн', 'смотреть', 'стриминг', 'подписк'],
-  anime: ['аниме', 'манга', 'комикс', 'озвучк', 'субтитр', 'додзинси'],
-  games: ['игр', 'репак', 'ром', 'rom', 'эмулятор', 'взлом', 'кряк', 'прошив'],
-  books: ['книг', 'аудиокниг', 'стать', 'журнал', 'библиотек', 'литератур', 'комикс'],
-  music: ['музык', 'альбом', 'трек', 'аудио', 'рип', 'лосслесс', 'lossless'],
-  bypass: ['vpn', 'впн', 'обход', 'блокиров', 'прокси', 'proxy', 'аноним', 'dpi', 'приват'],
-  tools: ['утилит', 'клиент', 'загрузчик', 'инструмент', 'плеер', 'архиватор', 'программ', 'приложен'],
-  downloads: ['файлообменник', 'файлообмен', 'прямые ссылки', 'загрузк', 'обмен файл'],
-};
-const DESC_BARE = new Set(['фильмы', 'сериалы', 'игры', 'книги', 'музыка', 'аниме', 'манга', 'комиксы', 'торренты', 'ромы', 'статьи', 'журналы', 'альбомы', 'приложение', 'приложения']);
-const DESC_QUAL = ['автопереход', 'hd-качеств', 'вшитыми субтитр', 'видеотека', 'прямые ссылки', 'расширение браузера', 'новеллы', 'usenet', 'scene-раздач'];
-
-/** Та же нормализация, что в scripts/clean-catalog-text.mjs: дефис — это пробел. */
-function descNorm(s) {
-  return String(s || '')
-    .toLowerCase()
-    .replace(/ё/g, 'е')
-    .replace(/[-–—]/g, ' ')
-    .replace(/[^a-zа-я0-9\s]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-const DESC_FILLER = [
-  'торренты и magnet раздачи в одном месте',
-  'фильмы и сериалы смотрите без подписки и регистрации',
-  'аниме с озвучкой субтитрами и манга в открытом доступе',
-  'игры репаки и прошивки скачиваются напрямую из архива',
-  'книги и аудиокниги доступны для скачивания без регистрации',
-  'музыкальные альбомы и треки в свободном доступе',
-  'помогает обходить блокировки и оставаться анонимным',
-  'файлы загружаются напрямую без ожидания и рекламы',
-  'ресурс из пиратской подборки доступен по прямой ссылке',
-].map(descNorm);
-
-function descTokenRedundant(token, cat, tags) {
-  let t = token.toLowerCase().trim().replace(/^с\s+/u, '').replace(/[.\s]+$/, '');
-  if (!t || DESC_BARE.has(t)) return true;
-  for (const tag of tags) {
-    const tg = String(tag).toLowerCase();
-    if (t === tg || t.startsWith(tg) || tg.startsWith(t)) return true;
-  }
-  for (const w of DESC_QUAL) if (t.includes(w) || w.includes(t)) return true;
-  return (DESC_CAT_WORDS[cat] || []).some((w) => t.includes(w) || w.includes(t));
-}
-
-function cleanDesc(desc, cat, tags) {
-  let d = String(desc || '');
-  const k = descNorm(d);
-  const filler = DESC_FILLER.find((f) => k.includes(f));
-  if (filler) {
-    const pattern = filler
-      .split(' ')
-      .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-      .join('[^a-zA-ZА-Яа-яЁё0-9]+');
-    const next = d.replace(new RegExp('\\s*' + pattern + '[.\\s]*$', 'i'), '').replace(/[\s,;—–:-]+$/, '');
-    if (next.length >= 12 && next !== d) {
-      d = next.endsWith('.') ? next : next + '.';
-    }
-  }
-  const i = d.lastIndexOf(': ');
-  if (i > 14) {
-    const suffix = d.slice(i + 2).replace(/[.\s]+$/, '');
-    if (suffix && !/[.!?]/.test(suffix)) {
-      const tokens = suffix.split(',');
-      const kept = tokens.filter((t) => !descTokenRedundant(t, cat, tags));
-      if (kept.length < tokens.length) {
-        d = kept.length
-          ? d.slice(0, i).trim() + ': ' + kept.map((s) => s.trim()).join(', ')
-          : d.slice(0, i).replace(/[\s,;—–:-]+$/, '');
-      }
-    }
-  }
-  return d;
+/** Переведённое примечание ресурса, если оно не дублирует описание. */
+export function noteText(r) {
+  return t(usefulNote(r));
 }
 
 /** Строка ресурса в общем списке. */
 export function renderResource(r, { fav = false, terms = null } = {}) {
   const cat = CAT_BY_ID[r.cat];
   const name = terms ? highlight(r.name, terms) : escapeHtml(r.name);
-  const descText = cleanDesc(r.desc, r.cat, r.tags);
-  const desc = terms ? highlight(descText, terms) : escapeHtml(descText);
+  const text = descText(r);
+  const desc = terms ? highlight(text, terms) : escapeHtml(text);
   const osText = r.os.map(osLabel).join(', ');
 
   return `
@@ -135,7 +39,7 @@ export function renderResource(r, { fav = false, terms = null } = {}) {
     <button class="row__name" type="button" data-open="${escapeHtml(r.name)}">${name}</button>
     <p class="row__desc">${desc}</p>
     <div class="row__meta">
-      <span class="row__cat" data-cat="${escapeHtml(r.cat)}">${escapeHtml(cat ? cat.title : '')}</span>
+      <span class="row__cat" data-cat="${escapeHtml(r.cat)}">${escapeHtml(t(cat ? cat.title : ''))}</span>
       <span class="row__os">${escapeHtml(osText)}</span>
     </div>
   </div>
@@ -159,8 +63,8 @@ export function renderHit(hit, terms) {
 <div class="hit" data-name="${escapeHtml(r.name)}" role="option" aria-selected="false">
   <div class="hit__text">
     <b>${highlight(r.name, terms)}</b>
-    <small>${highlight(cleanDesc(r.desc, r.cat, r.tags), terms)}</small>
-    <small class="hit__cat">${escapeHtml(cat ? cat.title : '')}</small>
+    <small>${highlight(descText(r), terms)}</small>
+    <small class="hit__cat">${escapeHtml(t(cat ? cat.title : ''))}</small>
   </div>
 </div>`;
 }
@@ -192,7 +96,7 @@ export function renderResourceDialog(r, fav) {
   const cat = CAT_BY_ID[r.cat];
   const osText = r.os.map(osLabel).join(', ');
   const shot = '/previews/' + previewFile(r.url);
-  const note = usefulNote(r);
+  const note = noteText(r);
 
   return `
 <div class="modal__shot">
@@ -202,13 +106,13 @@ export function renderResourceDialog(r, fav) {
 <div class="modal__head">
   <div class="modal__headtext">
     <h2 class="modal__title" id="res-dialog-title">${escapeHtml(r.name)}</h2>
-    <p class="modal__cat">${escapeHtml(cat ? cat.title : '')}</p>
+    <p class="modal__cat">${escapeHtml(t(cat ? cat.title : ''))}</p>
   </div>
   <button class="icon-btn" type="button" data-close-res aria-label="Закрыть">
     ${icon('x', 15)}
   </button>
 </div>
-<p class="modal__desc">${escapeHtml(cleanDesc(r.desc, r.cat, r.tags))}</p>
+<p class="modal__desc">${escapeHtml(descText(r))}</p>
 <div class="modal__meta">
   ${r.tags.map((t) => `<span class="tag">${escapeHtml(tagLabel(t))}</span>`).join('')}
   <span class="tag tag--os">${escapeHtml(osText)}</span>
@@ -235,8 +139,8 @@ export function renderCollection(col, items) {
   return `
 <article class="colcard" data-collection="${escapeHtml(col.id)}">
   <div class="colcard__head">
-    <h3>${escapeHtml(col.title)}</h3>
-    <p>${escapeHtml(col.desc)}</p>
+    <h3>${escapeHtml(t(col.title))}</h3>
+    <p>${escapeHtml(t(col.desc))}</p>
   </div>
   <ul class="colcard__list">
     ${items
@@ -269,7 +173,7 @@ export function renderTagCloud(tags) {
 export function renderShortcuts(list) {
   return `
 <dl class="shortcuts">
-  ${list.map((s) => `<div class="shortcuts__row"><dt>${escapeHtml(s.keys)}</dt><dd>${escapeHtml(s.desc)}</dd></div>`).join('')}
+  ${list.map((s) => `<div class="shortcuts__row"><dt>${escapeHtml(s.keys)}</dt><dd>${escapeHtml(t(s.desc))}</dd></div>`).join('')}
 </dl>`;
 }
 
@@ -297,7 +201,7 @@ export function renderSidebarCats(cats, counts, activeCat = null) {
     .map(
       (cat) => `<a class="sidenav__link${cat.id === activeCat ? ' is-active' : ''}" href="/catalog/${escapeHtml(cat.id)}/" data-link>
   <span class="sidenav__icon">${icon(cat.icon, 18)}</span>
-  <span class="sidenav__text">${escapeHtml(cat.title)}</span>
+  <span class="sidenav__text">${escapeHtml(t(cat.title))}</span>
   <span class="sidenav__count">${countOf(counts, cat.id)}</span>
 </a>`
     )
@@ -310,8 +214,8 @@ export function renderCatCard(cat, count) {
   return `
 <a class="catcard catcard--${escapeHtml(cat.id)}" href="/catalog/${escapeHtml(cat.id)}/" data-link${countTitle}>
   <span class="catcard__icon">${icon(cat.icon, 22)}</span>
-  <b class="catcard__title">${escapeHtml(cat.title)}</b>
-  <span class="catcard__desc">${escapeHtml(cat.desc)}</span>
+  <b class="catcard__title">${escapeHtml(t(cat.title))}</b>
+  <span class="catcard__desc">${escapeHtml(t(cat.desc))}</span>
 </a>`;
 }
 
@@ -324,11 +228,11 @@ export function renderDocGroups(groups) {
     .filter((g) => g && g.items && g.items.length)
     .map((g) => {
       const id = escapeHtml(g.id);
-      const desc = g.desc ? `<p class="docgroup__desc">${escapeHtml(g.desc)}</p>` : '';
+      const desc = g.desc ? `<p class="docgroup__desc">${escapeHtml(t(g.desc))}</p>` : '';
       const items = g.items.map((r) => renderDocItem(r)).join('');
       return `
 <section class="docgroup" id="grp-${id}">
-  <h2 class="docgroup__title">${escapeHtml(g.title)} <span class="docgroup__count">${g.items.length}</span></h2>
+  <h2 class="docgroup__title">${escapeHtml(t(g.title))} <span class="docgroup__count">${g.items.length}</span></h2>
   ${desc}
   <ul class="docitems">
     ${items}
@@ -344,13 +248,13 @@ function renderDocItem(r) {
   // Метки берём только те, для которых есть человекочитаемая подпись.
   const tags = (r.tags || []).filter((t) => TAG_LABELS[t]).slice(0, 3);
   const tagHtml = tags.map((t) => `<span class="tag">${escapeHtml(tagLabel(t))}</span>`).join('');
-  const note = usefulNote(r);
+  const note = noteText(r);
 
   return `
     <li class="docitem" data-name="${name}">
       <div class="docitem__main">
         <button class="docitem__name" type="button" data-open="${name}">${name}</button>
-        <span class="docitem__desc">${escapeHtml(cleanDesc(r.desc, r.cat, r.tags || []))}</span>
+        <span class="docitem__desc">${escapeHtml(descText(r))}</span>
       </div>
       <div class="docitem__meta">${tagHtml}</div>
       <div class="docitem__actions">
@@ -377,8 +281,8 @@ export function renderPaletteItems(items) {
       return `
 <div class="palette__item" role="option" aria-selected="false" data-name="${escapeHtml(r.name)}" data-index="${i}">
   <span class="palette__item-icon">${icon(cat ? cat.icon : 'app', 18)}</span>
-  <span class="palette__item-text"><b>${escapeHtml(r.name)}</b><small>${escapeHtml(cleanDesc(r.desc, r.cat, r.tags))}</small></span>
-  <span class="palette__item-cat">${escapeHtml(cat ? cat.title : '')}</span>
+  <span class="palette__item-text"><b>${escapeHtml(r.name)}</b><small>${escapeHtml(descText(r))}</small></span>
+  <span class="palette__item-cat">${escapeHtml(t(cat ? cat.title : ''))}</span>
 </div>`;
     })
     .join('');

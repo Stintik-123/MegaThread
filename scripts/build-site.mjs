@@ -75,7 +75,7 @@ async function main() {
 /previews/*
   Cache-Control: public, max-age=86400
 /i18n/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /sw.js
   Cache-Control: no-cache
   Service-Worker-Allowed: /
@@ -106,7 +106,7 @@ Sitemap: ${SITE.url}/sitemap.xml
   await writeFile(path.join(dist, 'robots.txt'), robots, 'utf8');
 
   // 8. Контроль: все ли обязательные файлы на месте
-  const required = ['index.html', '404.html', 'write/index.html', '_redirects', '_headers', '_routes.json', 'robots.txt', 'js/comments.js', 'js/write.js', 'js/i18n.js', 'js/langs.js', 'css/pages.css', 'i18n/en.json', 'favicon.ico'];
+  const required = ['index.html', '404.html', 'write/index.html', '_redirects', '_headers', '_routes.json', 'robots.txt', 'js/comments.js', 'js/write.js', 'js/i18n.js', 'js/langs.js', 'js/catalog-text.js', 'css/pages.css', 'i18n/en.json', 'favicon.ico'];
   for (const f of required) {
     const s = await stat(path.join(dist, f)).catch(() => null);
     if (!s) throw new Error(`build-site: не найден ${f}`);

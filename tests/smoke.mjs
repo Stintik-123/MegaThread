@@ -6,6 +6,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listen } from '../scripts/serve.mjs';
 import { RESOURCES, CATEGORIES } from '../js/data.js';
+import { cleanDesc, usefulNote } from '../js/catalog-text.js';
+import { LANGS } from '../js/langs.js';
 import { onRequestGet as commentsGet } from '../functions/api/comments.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -621,6 +623,172 @@ try {
   check('старые адреса гостевой книги перенаправляются на главную', gbRedirectsOk, gbRedirectsOk ? '' : 'нет редиректов /guestbook и /guestbook/');
   const gbApi = await commentsGet({ request: new Request('http://localhost/api/comments?page=guestbook'), env: {} });
   check('API комментариев отклоняет page=guestbook', gbApi.status === 400, String(gbApi.status));
+
+  /* ---------- 34. переводы: словари и мобильная английская версия ---------- */
+  const CYR_RU = /[А-Яа-яЁё]/;
+  const i18nCodes = LANGS.filter((l) => l.code !== 'ru').map((l) => l.code);
+  const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const heroSrc = (/<p class="hero__sentence">([\s\S]*?)<\/p>/.exec(indexHtml)?.[1] || '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const requiredI18n = [...new Set([
+    heroSrc,
+    ...CATEGORIES.flatMap((c) => [c.title, c.desc]),
+    ...RESOURCES.flatMap((r) => [cleanDesc(r.desc, r.cat, r.tags || []), usefulNote(r)]).filter(Boolean),
+  ])];
+  const i18nMalformed = [];
+  const i18nMissing = [];
+  const i18nCyrLeft = [];
+  for (const code of i18nCodes) {
+    let data;
+    try {
+      data = JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n', `${code}.json`), 'utf8'));
+    } catch (err) {
+      i18nMalformed.push(`${code}: ${err.message}`);
+      continue;
+    }
+    if (data.lang !== code) i18nMalformed.push(`${code}: lang=${data.lang}`);
+    if (Object.keys(data.map || {}).length < 650) i18nMalformed.push(`${code}: map=${Object.keys(data.map || {}).length}`);
+    if ((data.patterns || []).length !== 26) i18nMalformed.push(`${code}: patterns=${(data.patterns || []).length}`);
+    for (const src of requiredI18n) {
+      const val = data.map?.[src] || data.phrases?.[src] || (code === 'uk' ? src : '');
+      if (!val) i18nMissing.push(`${code}: ${src.slice(0, 35)}`);
+      else if (code !== 'uk' && CYR_RU.test(val)) i18nCyrLeft.push(`${code}: ${val.slice(0, 35)}`);
+    }
+    if (code !== 'uk') {
+      for (const val of Object.values(data.map || {})) {
+        if (CYR_RU.test(val)) i18nCyrLeft.push(`${code}: ${String(val).slice(0, 35)}`);
+      }
+    }
+  }
+  check(
+    'словари всех 28 языков содержат переводы hero и всего каталога',
+    i18nCodes.length === 28 && i18nMalformed.length === 0 && i18nMissing.length === 0,
+    [...i18nMalformed, ...i18nMissing].slice(0, 6).join(' | ')
+  );
+  check('в переводах нет русских остатков', i18nCyrLeft.length === 0, i18nCyrLeft.slice(0, 6).join(' | '));
+
+  const i18nCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US' });
+  const enPage = await i18nCtx.newPage();
+  const i18nErrors = [];
+  enPage.on('console', (msg) => { if (msg.type() === 'error') i18nErrors.push(msg.text()); });
+  enPage.on('pageerror', (err) => i18nErrors.push('pageerror: ' + err.message));
+
+  await enPage.goto(BASE + '/index.html?lang=en#/catalog', { waitUntil: 'networkidle' });
+  await enPage.waitForFunction(
+    () => {
+      const d = document.querySelector('#all-list .row__desc');
+      return Boolean(d && !/[А-Яа-яЁё]/.test(d.textContent));
+    },
+    { timeout: 5000 }
+  );
+  const enHome = await enPage.evaluate(() => ({
+    hero: document.querySelector('.hero__sentence')?.textContent.trim() || '',
+    meta: document.querySelector('#hero-meta')?.textContent.trim() || '',
+    catTitle: document.querySelector('.catcard__title')?.textContent.trim() || '',
+    catDesc: document.querySelector('.catcard__desc')?.textContent.trim() || '',
+    rowDescs: [...document.querySelectorAll('#all-list .row__desc')].slice(0, 12).map((n) => n.textContent.trim()),
+    rowCats: [...document.querySelectorAll('#all-list .row__cat')].slice(0, 12).map((n) => n.textContent.trim()),
+    overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  }));
+  check(
+    'на английском переведены описание под hero и счётчики',
+    /Pirate collection/.test(enHome.hero) && !CYR_RU.test(enHome.hero) && /links/.test(enHome.meta) && !CYR_RU.test(enHome.meta),
+    JSON.stringify({ hero: enHome.hero.slice(0, 60), meta: enHome.meta })
+  );
+  check(
+    'на английском переведены карточки разделов и описания каталога',
+    enHome.catTitle && enHome.catDesc && !CYR_RU.test(enHome.catTitle + enHome.catDesc) &&
+      enHome.rowDescs.length >= 12 && enHome.rowDescs.every((d) => d && !CYR_RU.test(d)) &&
+      enHome.rowCats.every((c) => c && !CYR_RU.test(c)),
+    JSON.stringify({ catTitle: enHome.catTitle, firstDesc: enHome.rowDescs[0] })
+  );
+  check('английская версия на телефоне без горизонтального скролла', enHome.overflow <= 1, String(enHome.overflow));
+
+  await enPage.goto(BASE + '/index.html?lang=en#/cat/torrents', { waitUntil: 'networkidle' });
+  await enPage.waitForSelector('#view-category.is-active', { timeout: 3000 });
+  await enPage.waitForFunction(
+    () => {
+      const title = document.querySelector('#cat-title');
+      return Boolean(title && !/[А-Яа-яЁё]/.test(title.textContent) && document.querySelector('#cat-list .docitem__desc'));
+    },
+    { timeout: 5000 }
+  );
+  const enCategory = await enPage.evaluate(() => ({
+    title: document.querySelector('#cat-title')?.textContent.trim() || '',
+    desc: document.querySelector('#cat-desc')?.textContent.trim() || '',
+    groupTitle: document.querySelector('#cat-list .docgroup__title')?.textContent.trim() || '',
+    groupDesc: document.querySelector('#cat-list .docgroup__desc')?.textContent.trim() || '',
+    itemDescs: [...document.querySelectorAll('#cat-list .docitem__desc')].slice(0, 12).map((n) => n.textContent.trim()),
+  }));
+  check(
+    'на английском переведены страница раздела, группы и описания ресурсов',
+    enCategory.title && enCategory.desc && enCategory.groupTitle && enCategory.groupDesc &&
+      !CYR_RU.test([enCategory.title, enCategory.desc, enCategory.groupTitle, enCategory.groupDesc].join(' ')) &&
+      enCategory.itemDescs.length >= 12 && enCategory.itemDescs.every((d) => d && !CYR_RU.test(d)),
+    JSON.stringify(enCategory).slice(0, 220)
+  );
+
+  await enPage.goto(BASE + '/index.html?lang=en#/search?q=books', { waitUntil: 'networkidle' });
+  await enPage.waitForSelector('#view-search.is-active', { timeout: 3000 });
+  await enPage.waitForFunction(() => document.querySelectorAll('#search-list .row').length > 0, { timeout: 5000 });
+  const enSearch = await enPage.evaluate(() => ({
+    title: document.querySelector('#search-title')?.textContent.trim() || '',
+    rows: document.querySelectorAll('#search-list .row').length,
+    descs: [...document.querySelectorAll('#search-list .row__desc')].slice(0, 6).map((n) => n.textContent.trim()),
+  }));
+  check(
+    'английский поиск находит ресурсы по переведённым описаниям',
+    enSearch.rows > 0 && /^Results: books$/.test(enSearch.title) &&
+      enSearch.descs.length > 0 && enSearch.descs.every((d) => d && !CYR_RU.test(d)),
+    JSON.stringify({ title: enSearch.title, rows: enSearch.rows, first: enSearch.descs[0] })
+  );
+
+  await enPage.goto(BASE + '/index.html?lang=en#/catalog', { waitUntil: 'networkidle' });
+  await enPage.waitForFunction(
+    () => {
+      const d = document.querySelector('#all-list .row__desc');
+      return Boolean(d && !/[А-Яа-яЁё]/.test(d.textContent));
+    },
+    { timeout: 5000 }
+  );
+  const beforeSwitch = await enPage.evaluate(() => ({
+    desc: document.querySelector('#all-list .row__desc')?.textContent.trim() || '',
+    meta: document.querySelector('#hero-meta')?.textContent.trim() || '',
+  }));
+  await enPage.click('#lang-toggle');
+  await enPage.waitForSelector('#lang-modal:not([hidden])', { timeout: 3000 });
+  await enPage.click('#lang-modal [data-lang-pick="de"]');
+  await enPage.waitForFunction(
+    (oldDesc) => {
+      const row = document.querySelector('#all-list .row__desc');
+      const hero = document.querySelector('.hero__sentence');
+      return document.documentElement.lang === 'de' && row && row.textContent.trim() !== oldDesc &&
+        !/[А-Яа-яЁё]/.test(row.textContent) && hero && /Piratensammlung/.test(hero.textContent);
+    },
+    beforeSwitch.desc,
+    { timeout: 5000 }
+  );
+  const deState = await enPage.evaluate(() => ({
+    lang: document.documentElement.lang,
+    hero: document.querySelector('.hero__sentence')?.textContent.trim() || '',
+    meta: document.querySelector('#hero-meta')?.textContent.trim() || '',
+    desc: document.querySelector('#all-list .row__desc')?.textContent.trim() || '',
+    catDesc: document.querySelector('.catcard__desc')?.textContent.trim() || '',
+    overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  }));
+  check(
+    'переключение языка обновляет hero, счётчики и описания каталога без перезагрузки',
+    deState.lang === 'de' && /Piratensammlung/.test(deState.hero) && !CYR_RU.test(deState.hero) &&
+      deState.meta !== beforeSwitch.meta && !CYR_RU.test(deState.meta) &&
+      deState.desc !== beforeSwitch.desc && !CYR_RU.test(deState.desc) && !CYR_RU.test(deState.catDesc) &&
+      deState.overflow <= 1,
+    JSON.stringify(deState).slice(0, 260)
+  );
+  const i18nRealErrors = i18nErrors.filter((e) => !/favicon|manifest|sw\.js/i.test(e));
+  check('на английской версии консоль без ошибок', i18nRealErrors.length === 0, i18nRealErrors.join(' | '));
+  await i18nCtx.close();
 
 } catch (err) {
   failures++;

@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { collectStrings, UI_FILES, normText } from './i18n-extract.mjs';
 import { LANGS, googleCode } from '../js/langs.js';
+import { cleanDesc, usefulNote } from '../js/catalog-text.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'i18n');
@@ -211,6 +212,13 @@ async function main() {
   for (const c of dataMod.CATEGORIES || []) {
     if (c.title) extra.push(c.title);
     if (c.desc) extra.push(c.desc);
+  }
+  // Описания и примечания ресурсов каталога тоже видны в интерфейсе.
+  for (const r of dataMod.RESOURCES || []) {
+    const desc = cleanDesc(r.desc, r.cat, r.tags || []);
+    if (desc) extra.push(desc);
+    const note = usefulNote(r);
+    if (note) extra.push(note);
   }
 
   const strings = await collectStrings(ROOT, UI_FILES, extra);

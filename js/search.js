@@ -2,6 +2,8 @@
 
 import { RESOURCES, CAT_BY_ID } from './data.js';
 import { SYNONYMS, TAG_LABELS } from './labels.js';
+import { cleanDesc } from './catalog-text.js';
+import { t } from './i18n.js';
 
 const STOP = new Set([
   'и', 'в', 'на', 'с', 'для', 'по', 'из', 'к', 'о', 'об', 'у', 'а', 'то', 'же',
@@ -12,7 +14,7 @@ export function normalize(str) {
   return String(str || '')
     .toLowerCase()
     .replace(/ё/g, 'е')
-    .replace(/[^a-zа-я0-9+#.\s-]/gi, ' ')
+    .replace(/[^\p{L}\p{N}+#.\s-]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -40,17 +42,26 @@ export function expand(query) {
 function buildCorpus() {
   return RESOURCES.map((r) => {
     const cat = CAT_BY_ID[r.cat];
-    const tagText = r.tags.map((t) => TAG_LABELS[t] || t).join(' ');
+    const rawDesc = cleanDesc(r.desc, r.cat, r.tags || []);
+    const desc = t(rawDesc);
+    const rawCat = cat ? cat.title : '';
+    const catTitle = t(rawCat);
+    const tagText = r.tags.map((tag) => {
+      const raw = TAG_LABELS[tag] || tag;
+      return `${raw} ${t(raw)}`;
+    }).join(' ');
+    const descText = rawDesc === desc ? desc : `${rawDesc} ${desc}`;
+    const catText = rawCat === catTitle ? catTitle : `${rawCat} ${catTitle}`;
     // описание категории в корпус не берём: иначе «vpn» находит весь раздел «Приватность»
     const haystack = normalize(
-      `${r.name} ${r.desc} ${cat ? cat.title : ''} ${tagText} ${r.url}`
+      `${r.name} ${descText} ${catText} ${tagText} ${r.url}`
     );
     return {
       res: r,
       name: normalize(r.name),
-      desc: normalize(r.desc),
+      desc: normalize(descText),
       tags: normalize(tagText),
-      cat: cat ? normalize(cat.title) : '',
+      cat: normalize(catText),
       host: normalize(hostOf(r.url)),
       haystack,
     };
@@ -65,7 +76,17 @@ export function hostOf(url) {
   }
 }
 
-const CORPUS = buildCorpus();
+let corpus = null;
+
+function getCorpus() {
+  if (!corpus) corpus = buildCorpus();
+  return corpus;
+}
+
+/** Пересобирает поисковый корпус после смены языка интерфейса. */
+export function refreshCorpus() {
+  corpus = null;
+}
 
 /**
  * Ищет по корпусу. Возвращает массив { res, score, fields }.
@@ -76,7 +97,7 @@ export function search(query, limit = 30) {
   if (!terms.length) return [];
 
   const hits = [];
-  for (const entry of CORPUS) {
+  for (const entry of getCorpus()) {
     let score = 0;
     const matched = new Set();
     for (const t of terms) {
@@ -110,7 +131,7 @@ function wordHit(text, term) {
   if (i < 0) return false;
   const before = i === 0 ? ' ' : text[i - 1];
   const after = i + term.length >= text.length ? ' ' : text[i + term.length];
-  return !/[a-zа-я0-9]/.test(before) && !/[a-zа-я0-9]/.test(after);
+  return !/[\p{L}\p{N}]/u.test(before) && !/[\p{L}\p{N}]/u.test(after);
 }
 
 /**
