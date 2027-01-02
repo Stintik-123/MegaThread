@@ -11,7 +11,7 @@ export const TYPE_META = {
     label: 'Новость',
     listTitle: 'Новости',
     listLead:
-      'Новости пиратства, трекеров, раздач и зеркал. Гайды и разборы переехали в отдельный раздел «Гайды».',
+      'Новости пиратства, трекеров, раздач и зеркал — только авторские материалы Atlas.',
     writeLabel: 'Написать новость',
     writeCta: 'Предложить свою новость',
   },
@@ -126,7 +126,6 @@ function cardMediaHtml(row, articleUrl) {
 export function articleCardHtml(row) {
   const meta = typeMeta(row.type);
   const url = `${meta.base}${row.slug}/`;
-  const isReddit = parseTags(row.tags).some((t) => /ru_piracy/i.test(t));
   return `<article class="post-card" data-type="${escHtml(row.type)}">
     <p class="post-card__meta">
       <span class="badge">${escHtml(meta.label)}</span>
@@ -134,11 +133,10 @@ export function articleCardHtml(row) {
       <span>· ${escHtml(row.author)}</span>
       <span>· ${readingMinutes(row.body_md)} мин</span>
     </p>
-    ${isReddit ? '<p class="post-card__origin">r/Ru_Piracy · добавлено в день публикации на Reddit</p>' : ''}
     ${cardMediaHtml(row, url)}
     <h2 class="post-card__title"><a href="${url}">${escHtml(row.title)}</a></h2>
     ${row.description ? `<p class="post-card__desc">${escHtml(row.description)}</p>` : ''}
-    <p class="post-card__more"><a class="post-card__link" href="${url}">Читать ${row.type === 'guide' ? 'гайд' : 'статью'} →</a></p>
+    <p class="post-card__more"><a class="post-card__link" href="${url}">Читать ${row.type === 'guide' ? 'гайд' : 'новость'} →</a></p>
   </article>`;
 }
 
@@ -254,7 +252,6 @@ export function renderArticlePage(row) {
         <span>${minutes} ${plural(minutes, ['минута', 'минуты', 'минут'])} чтения</span>
       </p>
       ${tagsHtml(row.tags)}
-      ${parseTags(row.tags).some((t) => /ru_piracy/i.test(t)) ? '<p class="article__origin">Материал перенесён из r/Ru_Piracy и добавлен в день публикации на Reddit.</p>' : ''}
     </header>
     <div class="prose">
 ${renderMarkdown(row.body_md)}
@@ -288,13 +285,13 @@ ${renderMarkdown(row.body_md)}
   });
 }
 
-/** Страница «Написать статью / гайд» — открытая публикация без ключа. */
+/** Страница «Написать новость» — открытая публикация без ключа. */
 export function renderWritePage(initialType = 'article') {
-  const t = TYPE_META[initialType] ? initialType : 'article';
+  const t = 'article';
   const body = `<header class="page-head page-head--compact">
     <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> <span aria-hidden="true">/</span> <span>Написать</span></nav>
-    <h1 class="page-head__title">Написать новость или гайд</h1>
-    <p class="page-head__lead">Публикация открытая: регистрация и админ-ключ не нужны. Материал сразу появится в блоге и попадёт в поисковики. Пишите по-русски, оформляйте заголовки и списки — редактор понимает Markdown.</p>
+    <h1 class="page-head__title">Написать новость</h1>
+    <p class="page-head__lead">Публикация открытая: регистрация и админ-ключ не нужны. Новость сразу появится в разделе «Новости» и попадёт в поисковики. Пишите по-русски, оформляйте заголовки и списки — редактор понимает Markdown.</p>
   </header>
 
   <div class="notice">
@@ -307,7 +304,6 @@ export function renderWritePage(initialType = 'article') {
         <span class="field__label">Раздел</span>
         <select class="input" name="type" id="article-type">
           <option value="article"${t === 'article' ? ' selected' : ''}>Новость в блог (/blog/)</option>
-          <option value="guide"${t === 'guide' ? ' selected' : ''}>Гайд (/guides/)</option>
         </select>
       </label>
       <label class="field field--grow">
@@ -359,8 +355,8 @@ export function renderWritePage(initialType = 'article') {
   </form>`;
 
   return pageShell({
-    title: 'Написать новость или гайд — Atlas',
-    description: 'Напишите новость или гайд для Atlas без регистрации: публикация открытая, материалы индексируются поисковиками.',
+    title: 'Написать новость — Atlas',
+    description: 'Напишите новость для Atlas без регистрации: публикация открытая, материалы индексируются поисковиками.',
     canonicalPath: '/write/',
     active: '/write/',
     body,

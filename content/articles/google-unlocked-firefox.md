@@ -24,7 +24,3 @@ reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1yb4aqe/google_unlocked_
 https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/
 
 Сразу должен уточнить, выпустить расширение в магазин Chrome стоит 5$ + оно возвращает ровно то с чем гугл борется, так что его там скорее всего НИКОГДА не будет, всё что вы увидите это фейк, не ведитесь
-
----
-
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1yb4aqe/google_unlocked_вышел_как_официальное_расширение/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1yb4aqe/google_unlocked_вышел_как_официальное_расширение/). Автор — u/Stintik_Official.*

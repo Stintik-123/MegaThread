@@ -186,7 +186,6 @@ ${THEME_EARLY}
       ${navLink('/catalog/', 'Каталог', active)}
       ${navLink('/collections/', 'Подборки', active)}
       ${navLink('/blog/', 'Новости', active)}
-      ${navLink('/guides/', 'Гайды', active)}
     </nav>
     <div class="header__actions">
       <a class="btn btn--quiet btn--sm header__write" href="/write/">Написать</a>
@@ -215,7 +214,6 @@ ${body}
       <a href="/start/">С чего начать</a>
       <a href="/catalog/">Весь каталог</a>
       <a href="/blog/">Новости</a>
-      <a href="/guides/">Гайды</a>
       <a href="/changelog/">Список изменений</a>
       <a href="/write/">Написать</a>
       <a href="/about/">О проекте</a>

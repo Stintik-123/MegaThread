@@ -26,7 +26,3 @@ reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1xnmny8/helldivers_2_в�
 3. В игре, находясь на корабле, нажмите Shift+Tab и пригласите друзей к себе
 
 На этом у меня всё, всем удачи побыть космодесантниками и нести демократию в этот мир (желательно не менее 200 тонн)
-
----
-
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1xnmny8/helldivers_2_взломали_игра_вышла_на_торрентах_с/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1xnmny8/helldivers_2_взломали_игра_вышла_на_торрентах_с/). Автор — u/Stintik_Official.*

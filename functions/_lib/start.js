@@ -169,8 +169,6 @@ export function renderStartPage() {
     </ul>
     <div class="start-links">
       <a class="btn btn--primary" href="/catalog/torrents/">Торренты в каталоге</a>
-      <a class="btn btn--quiet" href="/guides/kak-skachat-razdachu/">Гайд: как скачать раздачу</a>
-      <a class="btn btn--quiet" href="/guides/kak-ustroeny-torrenty/">Как устроены торренты</a>
     </div>
   </section>
 
@@ -180,9 +178,8 @@ export function renderStartPage() {
     <p>RuTracker — не «онлайн-кинотеатр» и не файлообменник: без торрент-клиента скачать с него ничего не получится. Для входа и скачивания на трекере может требоваться регистрация, а доступность сайта зависит от провайдера и региона. Atlas не связан с RuTracker, не выдаёт аккаунты и не обходит ограничения — в каталоге есть ссылка на трекер и на другие площадки на случай, если он не открывается.</p>
     <p>Как начать пользоваться: откройте карточку RuTracker в <a href="/catalog/torrents/">разделе «Торренты»</a>, перейдите на сайт, при необходимости зарегистрируйтесь по правилам трекера, найдите раздачу через поиск, прочитайте описание и скачайте <code>.torrent</code> или скопируйте magnet-ссылку. Если сайт не открывается, не ищите первый попавшийся адрес из поиска — сверяйтесь с каталогом и проверяйте домен, чтобы не попасть на фишинговую копию.</p>
     <div class="start-links">
-      <a class="btn btn--primary" href="/blog/chto-takoe-rutreker-i-dlya-chego-on-nuzhen/">Подробнее о RuTracker</a>
-      <a class="btn btn--quiet" href="/catalog/torrents/">Все трекеры и индексы</a>
-      <a class="btn btn--quiet" href="/guides/polnyy-gayd-na-piratstvo-dlya-novichkov/">Полный гайд для новичков</a>
+      <a class="btn btn--primary" href="/catalog/torrents/">Все трекеры и индексы</a>
+      <a class="btn btn--quiet" href="#how-to">Как скачать раздачу</a>
     </div>
   </section>
 
@@ -197,7 +194,7 @@ export function renderStartPage() {
       <li><b>Оставьте раздачу в клиенте на несколько дней.</b> Когда файл скачан, клиент продолжает отдавать его другим. Это называется сидированием: так раздача не умирает, а вам проще поддерживать рейтинг на частных трекерах.</li>
       <li><b>Проверьте файл перед запуском.</b> Видео и музыка должны быть видео и музыкой, а не <code>.exe</code>; архивы распакуйте 7-Zip, видео откройте в VLC, а подозрительные установщики проверьте антивирусом.</li>
     </ol>
-    <p>Если раздача не встаёт на 0 % или скорость внезапно упала, загляните в раздел <a href="#troubleshooting">«Если что-то не работает»</a> ниже. Подробная версия с советами — в <a href="/guides/kak-skachat-razdachu/">гайде по скачиванию раздач</a>.</p>
+    <p>Если раздача не встаёт на 0 % или скорость внезапно упала, загляните в раздел <a href="#troubleshooting">«Если что-то не работает»</a> ниже.</p>
   </section>
 
   <section class="start-section" id="where">
@@ -251,10 +248,6 @@ ${categoryCards()}
       <li>Не вводите пароли от своих аккаунтов на подозрительных копиях знакомых сайтов — зеркала часто подделывают.</li>
       <li>Делайте резервные копии важных документов и сохраняйте точки восстановления перед установкой сомнительных программ.</li>
     </ul>
-    <div class="start-links">
-      <a class="btn btn--primary" href="/guides/bezopasnost-pri-skachivanii/">Безопасность при скачивании</a>
-      <a class="btn btn--quiet" href="/guides/kak-otlichit-zerkalo-ot-poddelki/">Как отличить зеркало от подделки</a>
-    </div>
   </section>
 
   <section class="start-section" id="troubleshooting">
@@ -323,10 +316,10 @@ ${faqHtml()}
 
   <section class="start-cta">
     <h2>Готовы копать глубже?</h2>
-    <p>В каталоге — ${RESOURCES.length} ресурсов и ${RESOURCES.filter((r) => r.best).length} лучших сайтов, а в блоге и гайдах — инструкции по торрентам, зеркалам и безопасности.</p>
+    <p>В каталоге — ${RESOURCES.length} ресурсов и ${RESOURCES.filter((r) => r.best).length} лучших сайтов, а в разделе «Новости» — свежие материалы Atlas.</p>
     <div class="start-links">
       <a class="btn btn--primary" href="/catalog/">Открыть каталог</a>
-      <a class="btn btn--quiet" href="/guides/">Все гайды</a>
+      <a class="btn btn--quiet" href="/blog/">Новости</a>
       <a class="btn btn--quiet" href="/collections/">Подборки</a>
       <a class="btn btn--quiet" href="/write/">Предложить статью</a>
     </div>

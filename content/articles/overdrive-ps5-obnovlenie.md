@@ -35,7 +35,3 @@ reddit_url: https://www.reddit.com/r/Ru_Piracy/comments/1y4ix15/лучший_п�
 
 Сайт:
 https://stintik-123.github.io/Overdrive
-
----
-
-*Материал перенесён из сообщества [r/Ru_Piracy](https://www.reddit.com/r/Ru_Piracy/comments/1y4ix15/лучший_пиратский_лаунчер_на_ps5_overdrive/) и добавлен в день публикации на Reddit: [оригинальный пост](https://www.reddit.com/r/Ru_Piracy/comments/1y4ix15/лучший_пиратский_лаунчер_на_ps5_overdrive/). Автор — u/Stintik_Official.*

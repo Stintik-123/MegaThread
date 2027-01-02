@@ -1,4 +1,4 @@
-// Динамический sitemap: статические разделы + все опубликованные статьи и гайды.
+// Динамический sitemap: статические разделы + все опубликованные новости.
 import { SITE } from './_lib/layout.js';
 
 const STATIC_PATHS = [
@@ -9,7 +9,6 @@ const STATIC_PATHS = [
   ['/tags/', 'weekly', '0.6'],
   ['/search/', 'monthly', '0.5'],
   ['/blog/', 'daily', '0.9'],
-  ['/guides/', 'daily', '0.9'],
   ['/write/', 'monthly', '0.5'],
   ['/changelog/', 'monthly', '0.4'],
   ['/about/', 'monthly', '0.4'],
@@ -20,7 +19,7 @@ export async function onRequestGet({ env }) {
   let articles = [];
   try {
     const res = await env.DB.prepare(
-      "SELECT slug, type, updated_at, created_at FROM articles WHERE status = 'published' ORDER BY created_at DESC LIMIT 2000"
+      "SELECT slug, type, updated_at, created_at FROM articles WHERE type = 'article' AND status = 'published' ORDER BY created_at DESC LIMIT 2000"
     ).all();
     articles = res.results || [];
   } catch (e) {
@@ -33,7 +32,7 @@ export async function onRequestGet({ env }) {
     urls.push(`  <url><loc>${SITE.url}${path}</loc><lastmod>${today}</lastmod><changefreq>${freq}</changefreq><priority>${prio}</priority></url>`);
   }
   for (const a of articles) {
-    const path = `${a.type === 'guide' ? '/guides/' : '/blog/'}${a.slug}/`;
+    const path = `/blog/${a.slug}/`;
     const mod = new Date(a.updated_at || a.created_at).toISOString().slice(0, 10);
     urls.push(`  <url><loc>${SITE.url}${path}</loc><lastmod>${mod}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`);
   }

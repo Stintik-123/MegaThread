@@ -1,6 +1,6 @@
 // Сборка сайта для Cloudflare Pages: dist/ = статика SPA + статические
 // контентные страницы + служебные файлы (_redirects, _headers, _routes.json,
-// robots.txt, 404.html). Статьи и списки блога/гайдов рендерятся Functions из D1.
+// robots.txt, 404.html). Новости и список блога рендерятся Functions из D1.
 
 import { cp, mkdir, writeFile, rm, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';

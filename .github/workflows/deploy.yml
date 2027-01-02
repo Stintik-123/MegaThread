@@ -41,6 +41,13 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: d1 execute megathread-db --remote --file=migrations/2027-01-02-remove-stale-status-article.sql
 
+      - name: Remove foreign posts and guides from D1
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: d1 execute megathread-db --remote --file=migrations/2027-01-02-clean-news-content.sql
+
       - name: Sync articles to D1
         uses: cloudflare/wrangler-action@v3
         with:

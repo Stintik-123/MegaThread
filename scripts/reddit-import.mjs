@@ -215,13 +215,11 @@ for (const post of posts) {
   const bodyMd = cleanRedditMd(post.selftext);
   const media = mediaBlock(post);
   const source = `https://www.reddit.com${post.permalink || `/r/Ru_Piracy/comments/${post.id}/`}`;
-  const crosspost = post.url && post.url.startsWith('/r/') ? ` Оригинал: [${post.url.split('/')[2] || 'пост'}](https://www.reddit.com${post.url}).` : '';
-  const footer = `*Материал перенесён из сообщества [r/Ru_Piracy](${source}) и добавлен в день публикации на Reddit: [оригинальный пост](${source}). Автор — u/${post.author}.${crosspost}*`;
 
   const description = meta?.description || firstSentence(bodyMd) || `${shortTitle(post.title, 120)} — новость из r/Ru_Piracy.`;
   const tags = meta?.tags || autoTags(post, bodyMd);
   const type = meta?.type || 'article';
-  const parts = [media, bodyMd, '---', footer].filter(Boolean);
+  const parts = [media, bodyMd].filter(Boolean);
   const body = parts.join('\n\n');
   const date = new Date(post.created * 1000).toISOString().slice(0, 10);
   const cleanTitle = String(post.title || '').replace(/\s+/g, ' ').trim();

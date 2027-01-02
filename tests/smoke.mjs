@@ -529,15 +529,15 @@ try {
     listingHtml.slice(0, 260)
   );
   check(
-    'у карточки из r/Ru_Piracy есть пометка о дне публикации на Reddit',
-    /post-card__origin/.test(listingHtml) && /добавлено в день публикации на Reddit/.test(listingHtml)
+    'в карточке новости нет пометки о переносе из Reddit',
+    !/post-card__origin/.test(listingHtml) && !/добавлено в день публикации на Reddit/.test(listingHtml)
   );
   const listingCard = /<a class="post-card__cover"[\s\S]*?<\/a>/.exec(listingHtml)?.[0] || listingHtml;
   check('в списке новостей фото выводится целиком, без обрезки', /post-card__media-item/.test(listingHtml) && /<img/.test(listingHtml));
   const articleHtml = renderArticlePage(sampleRow);
   check(
-    'на странице материала из r/Ru_Piracy указан день публикации на Reddit',
-    /article__origin/.test(articleHtml) && /добавлен в день публикации на Reddit/.test(articleHtml)
+    'на странице новости нет пометки о переносе из Reddit',
+    !/article__origin/.test(articleHtml) && !/добавлен в день публикации на Reddit/.test(articleHtml)
   );
 
   const writeHtml = renderWritePage();
@@ -577,10 +577,30 @@ try {
     /\.post-card__media-item img\s*\{[^}]*object-fit:\s*contain/.test(pagesCss) && !/\.post-card__media-item\s*\{[^}]*aspect-ratio/.test(pagesCss),
     (/\.post-card__media-item\s*\{[^}]*\}/.exec(pagesCss) || [''])[0].slice(0, 200)
   );
-  const movedGuides = ['bezopasnost-pri-skachivanii', 'gde-iskat-knigi', 'kak-otlichit-zerkalo-ot-poddelki', 'kak-ustroeny-torrenty', 'skachivanie-s-mangalib-libs'];
   const seedSql = fs.readFileSync(path.join(ROOT, 'seed.sql'), 'utf8');
-  const guidesMoved = movedGuides.every((slug) => new RegExp(`'${slug}'[^\\n]*guide|guide[^\\n]*'${slug}'`).test(seedSql));
-  check('разборы и гайды вынесены из новостей в гайды', guidesMoved && /type = excluded\.type/.test(seedSql), '');
+  const articleFiles = fs.readdirSync(path.join(ROOT, 'content', 'articles')).filter((f) => f.endsWith('.md'));
+  const articleMds = articleFiles.map((f) => fs.readFileSync(path.join(ROOT, 'content', 'articles', f), 'utf8'));
+  check(
+    'в «Новостях» остались только 27 собственных постов автора, без гайдов',
+    articleFiles.length === 27 &&
+      articleMds.every((md) => /^type: article$/m.test(md) && /^author:.*Stintik_Official/m.test(md)) &&
+      !articleMds.some((md) => /^type: guide$/m.test(md)),
+    String(articleFiles.length)
+  );
+  check(
+    'приписки о переносе из Reddit убраны из материалов, seed.sql и рендера',
+    !/Материал перенесён|добавлен в день публикации|article__origin|post-card__origin/i.test(articleMds.join('\n') + seedSql + listingHtml + articleHtml),
+    ''
+  );
+  check(
+    'seed.sql содержит 27 новостей и обновляет тип при повторной синхронизации',
+    (seedSql.match(/INSERT INTO articles/g) || []).length === 27 && /type = excluded\.type/.test(seedSql),
+    String((seedSql.match(/INSERT INTO articles/g) || []).length)
+  );
+  check(
+    'в меню и на главной нет ссылок на удалённый раздел «Гайды»',
+    !/href="\/guides\/"/.test(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')) && !/href="\/guides\/"/.test(fs.readFileSync(path.join(ROOT, 'functions', '_lib', 'layout.js'), 'utf8'))
+  );
 
   /* ---------- 29d. раздел «С чего начать» ---------- */
   const startHtml = renderStartPage();

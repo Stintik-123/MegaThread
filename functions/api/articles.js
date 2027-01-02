@@ -109,7 +109,8 @@ export async function onRequestPost({ request, env }) {
     return fail(429, 'Слишком быстро. Проверьте текст и отправьте ещё раз.');
   }
 
-  const type = ALLOWED_TYPES.has(data.type) ? data.type : 'article';
+  if (data.type === 'guide') return fail(400, 'Гайды временно отключены — опубликуйте новость.');
+  const type = 'article';
   const title = cleanText(data.title, 140).replace(/\s+/g, ' ');
   const author = cleanText(data.author, 40).replace(/\s+/g, ' ') || 'Аноним';
   const body = cleanText(data.body, 60000);
