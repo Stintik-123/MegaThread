@@ -128,7 +128,6 @@ export function articleCardHtml(row) {
   const url = `${meta.base}${row.slug}/`;
   return `<article class="post-card" data-type="${escHtml(row.type)}">
     <p class="post-card__meta">
-      <span class="badge">${escHtml(meta.label)}</span>
       <time datetime="${new Date(row.created_at).toISOString()}">${escHtml(formatDateRu(row.created_at))}</time>
       <span>· ${escHtml(row.author)}</span>
       <span>· ${readingMinutes(row.body_md)} мин</span>
@@ -241,7 +240,6 @@ export function renderArticlePage(row) {
 
   <article class="article" data-type="${escHtml(row.type)}">
     <header class="article__head">
-      <span class="badge">${escHtml(meta.label)}</span>
       <h1 class="article__title">${escHtml(row.title)}</h1>
       ${row.description ? `<p class="article__lead">${escHtml(row.description)}</p>` : ''}
       <p class="article__meta">

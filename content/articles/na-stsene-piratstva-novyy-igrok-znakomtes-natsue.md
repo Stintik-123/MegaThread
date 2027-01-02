@@ -1,7 +1,7 @@
 ---
 title: На сцене пиратства новый игрок - знакомьтесь, Natsue
 description: На сцене пиратства новый игрок - знакомьтесь, Natsue — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy, игры
+tags: r/Ru_Piracy, игры
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-15

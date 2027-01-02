@@ -1,7 +1,7 @@
 ---
 title: Helldivers 2 взломали, игра вышла на торрентах с оффлайн взломом и возможностью играть с друзьями
 description: Helldivers 2 вышла на торрентах с офлайн-режимом и кооперативом: как устроен взлом и как играть с друзьями через HellForge и Goldberg.
-tags: новости, игры, helldivers 2, торренты, кооператив, r/Ru_Piracy
+tags: игры, helldivers 2, торренты, кооператив, r/Ru_Piracy
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-11-04

@@ -1,7 +1,7 @@
 ---
 title: Google Unlocked вышел как официальное расширение Firefox
 description: Google Unlocked вышел официальным расширением Firefox: что оно делает, где скачать и почему его не будет в магазине Chrome.
-tags: новости, расширения, firefox, google-unlocked, поиск, r/Ru_Piracy
+tags: расширения, firefox, google-unlocked, поиск, r/Ru_Piracy
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-02

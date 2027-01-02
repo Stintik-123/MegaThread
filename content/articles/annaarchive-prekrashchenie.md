@@ -1,7 +1,7 @@
 ---
 title: Новость которую вы могли упустить, но которую я должен рассказать AnnaArchive прекратил своё существование.....
 description: AnnaArchive закрылся: почему проект остановился, сколько данных потеряно и как энтузиасты ещё могут спасти архив с помощью торрентов.
-tags: новости, annaarchive, книги, архивы, торренты, r/Ru_Piracy
+tags: annaarchive, книги, архивы, торренты, r/Ru_Piracy
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-20

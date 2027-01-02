@@ -1,7 +1,7 @@
 ---
 title: У сонигоев сегодня праздник: вышел джейлбрейк для PS5 на абсолютно ВСЕ прошивки, включая свежую 14.42
 description: ElNino Autoloader: джейлбрейк PS5 на прошивках 14.00–14.42, запуск прямо с главного экрана консоли и без постоянного подключения к ПК.
-tags: новости, ps5, джейлбрейк, elnino, прошивки, r/Ru_Piracy
+tags: ps5, джейлбрейк, elnino, прошивки, r/Ru_Piracy
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-25

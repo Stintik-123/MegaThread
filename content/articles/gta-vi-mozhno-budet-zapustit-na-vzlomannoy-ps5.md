@@ -1,7 +1,7 @@
 ---
 title: GTA VI можно будет запустить на взломанной PS5
 description: GTA VI можно будет запустить на взломанной PS5 — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy, консоли, взлом
+tags: r/Ru_Piracy, консоли, взлом
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-11-09

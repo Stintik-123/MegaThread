@@ -1,7 +1,7 @@
 ---
 title: «Мстители: Судный день» слили в сеть в FullHD-качестве
 description: «Мстители: Судный день» слили в сеть в FullHD-качестве — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy
+tags: r/Ru_Piracy
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2027-01-01

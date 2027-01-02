@@ -1,7 +1,7 @@
 ---
 title: Лучший пиратский лаунчер на PS5 - OverDrive обновился (и сделал это я)
 description: OverDrive v1.1.2 для PS5: трейлеры игр, отзывы пользователей и Steam, кастомные темы и обновлённый главный экран — что нового в лаунчере.
-tags: новости, ps5, overdrive, лаунчеры, homebrew, r/Ru_Piracy
+tags: ps5, overdrive, лаунчеры, homebrew, r/Ru_Piracy
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-11-24

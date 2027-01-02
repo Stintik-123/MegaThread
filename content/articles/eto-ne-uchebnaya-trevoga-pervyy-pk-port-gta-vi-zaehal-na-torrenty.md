@@ -1,7 +1,7 @@
 ---
 title: ЭТО НЕ УЧЕБНАЯ ТРЕВОГА: Первый ПК-порт GTA VI заехал на торренты
 description: ЭТО НЕ УЧЕБНАЯ ТРЕВОГА: Первый ПК-порт GTA VI заехал на торренты — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy, торренты
+tags: r/Ru_Piracy, торренты
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-11-26

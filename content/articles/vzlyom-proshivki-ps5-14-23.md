@@ -1,7 +1,7 @@
 ---
 title: Срочные новости, хакеры смогли взломать прошивку PlayStation 5 - 14.23 и уже работают над взломом 14.42
 description: Хакеры взломали прошивки PS5 14.22 и 14.23: как работает ElNino, когда адаптируют Kstuff и чего ждать владельцам 14.42.
-tags: новости, ps5, джейлбрейк, elnino, прошивки, r/Ru_Piracy
+tags: ps5, джейлбрейк, elnino, прошивки, r/Ru_Piracy
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-24

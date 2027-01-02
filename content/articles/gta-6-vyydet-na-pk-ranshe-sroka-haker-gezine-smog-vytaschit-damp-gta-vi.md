@@ -1,7 +1,7 @@
 ---
 title: GTA 6 ВЫЙДЕТ НА ПК РАНЬШЕ СРОКА — хакер Gezine смог вытащить дамп GTA VI с PS5 на прошивке 14.22
 description: GTA 6 ВЫЙДЕТ НА ПК РАНЬШЕ СРОКА — хакер Gezine смог вытащить дамп GTA VI с PS5 на прошивке 14.22 — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy, консоли, взлом
+tags: r/Ru_Piracy, консоли, взлом
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-11-16

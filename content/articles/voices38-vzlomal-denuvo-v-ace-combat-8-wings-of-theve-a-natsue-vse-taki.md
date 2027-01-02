@@ -1,7 +1,7 @@
 ---
 title: Voices38 взломал Denuvo в Ace Combat 8: Wings of Theve, а Natsue всё таки показал себя и обошел Denuvo ещё в двух играх
 description: Voices38 взломал Denuvo в Ace Combat 8: Wings of Theve, а Natsue всё таки показал себя и обошел Denuvo ещё в двух играх — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy, игры, взлом
+tags: r/Ru_Piracy, игры, взлом
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-19

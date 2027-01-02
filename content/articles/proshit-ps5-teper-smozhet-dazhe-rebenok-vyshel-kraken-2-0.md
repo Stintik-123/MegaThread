@@ -1,7 +1,7 @@
 ---
 title: Прошить PS5 теперь сможет даже ребёнок, вышел Kraken 2.0
 description: Прошить PS5 теперь сможет даже ребёнок, вышел Kraken 2.0 — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy, консоли
+tags: r/Ru_Piracy, консоли
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-29

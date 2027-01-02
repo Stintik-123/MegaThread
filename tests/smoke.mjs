@@ -539,6 +539,10 @@ try {
     'на странице новости нет пометки о переносе из Reddit',
     !/article__origin/.test(articleHtml) && !/добавлен в день публикации на Reddit/.test(articleHtml)
   );
+  check(
+    'в карточках и на странице новости нет метки «Новость»',
+    !/<span class="badge">Новость<\/span>/.test(listingHtml + articleHtml)
+  );
 
   const writeHtml = renderWritePage();
   check(
@@ -581,8 +585,8 @@ try {
   const articleFiles = fs.readdirSync(path.join(ROOT, 'content', 'articles')).filter((f) => f.endsWith('.md'));
   const articleMds = articleFiles.map((f) => fs.readFileSync(path.join(ROOT, 'content', 'articles', f), 'utf8'));
   check(
-    'в «Новостях» остались только 27 собственных постов автора, без гайдов',
-    articleFiles.length === 27 &&
+    'в «Новостях» остались только 26 собственных постов автора, без гайдов и «Так и живём»',
+    articleFiles.length === 26 && !articleFiles.includes('tak-i-zhivem.md') &&
       articleMds.every((md) => /^type: article$/m.test(md) && /^author:.*Stintik_Official/m.test(md)) &&
       !articleMds.some((md) => /^type: guide$/m.test(md)),
     String(articleFiles.length)
@@ -593,8 +597,8 @@ try {
     ''
   );
   check(
-    'seed.sql содержит 27 новостей и обновляет тип при повторной синхронизации',
-    (seedSql.match(/INSERT INTO articles/g) || []).length === 27 && /type = excluded\.type/.test(seedSql),
+    'seed.sql содержит 26 новостей, без «Так и живём», и обновляет тип при синхронизации',
+    (seedSql.match(/INSERT INTO articles/g) || []).length === 26 && !/'tak-i-zhivem'/.test(seedSql) && /type = excluded\.type/.test(seedSql),
     String((seedSql.match(/INSERT INTO articles/g) || []).length)
   );
   check(

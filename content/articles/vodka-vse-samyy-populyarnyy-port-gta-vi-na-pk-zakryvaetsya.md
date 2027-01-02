@@ -1,7 +1,7 @@
 ---
 title: VODKA всё: самый популярный порт GTA VI на ПК закрывается
 description: VODKA всё: самый популярный порт GTA VI на ПК закрывается — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy
+tags: r/Ru_Piracy
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-24

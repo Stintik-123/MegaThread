@@ -1,7 +1,7 @@
 ---
 title: Порт VODKA снова удалён, сайт разработчика заблокировали, а посты в X удалили
 description: Порт VODKA снова удалён, сайт разработчика заблокировали, а посты в X удалили — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy
+tags: r/Ru_Piracy
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-24

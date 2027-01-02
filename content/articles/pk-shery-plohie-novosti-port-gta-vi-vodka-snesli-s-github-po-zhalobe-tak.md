@@ -1,7 +1,7 @@
 ---
 title: ПК-шеры, плохие новости: порт GTA VI «VODKA» снесли с GitHub по жалобе Take-Two
 description: ПК-шеры, плохие новости: порт GTA VI «VODKA» снесли с GitHub по жалобе Take-Two — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy
+tags: r/Ru_Piracy
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-22

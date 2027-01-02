@@ -1,7 +1,7 @@
 ---
 title: Билд GTA VI для PS5 слили на торренты, это не учебная тревога
 description: Билд GTA VI для PS5 слили на торренты, это не учебная тревога — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy, консоли, торренты
+tags: r/Ru_Piracy, консоли, торренты
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-11-26

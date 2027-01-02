@@ -1,5 +1,5 @@
--- Удаляет чужие материалы и все гайды из раздела «Новости»:
--- в «Новостях» остаются только собственные посты автора Stintik_Official.
+-- Удаляет чужие материалы, все гайды и пост «Так и живём»:
+-- в «Новостях» остаются только собственные новости автора Stintik_Official.
 -- Запуск на D1: wrangler d1 execute megathread-db --remote --file=migrations/2027-01-02-clean-news-content.sql
 
 DELETE FROM comments WHERE page IN (
@@ -108,7 +108,9 @@ DELETE FROM comments WHERE page IN (
   'blog/welib-limit-bypass-method',
   'guides/welib-limit-bypass-method',
   'blog/ya-nischiy',
-  'guides/ya-nischiy'
+  'guides/ya-nischiy',
+  'blog/tak-i-zhivem',
+  'guides/tak-i-zhivem'
 );
 DELETE FROM articles WHERE slug IN (
   'bezopasnost-pri-skachivanii',
@@ -163,5 +165,6 @@ DELETE FROM articles WHERE slug IN (
   'vopros-naschet-gta-vi',
   'vyshel-li-dzh3ylbr3yk-dlya-ps-4-14-05',
   'welib-limit-bypass-method',
-  'ya-nischiy'
+  'ya-nischiy',
+  'tak-i-zhivem'
 );

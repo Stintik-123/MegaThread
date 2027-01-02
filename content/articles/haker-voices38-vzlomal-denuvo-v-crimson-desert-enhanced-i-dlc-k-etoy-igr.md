@@ -1,7 +1,7 @@
 ---
 title: Хакер voices38 взломал Denuvo в Crimson Desert Enhanced и DLC к этой игре под названием Charting the Unknown
 description: Хакер voices38 взломал Denuvo в Crimson Desert Enhanced и DLC к этой игре под названием Charting the Unknown — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy, игры, взлом
+tags: r/Ru_Piracy, игры, взлом
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-26

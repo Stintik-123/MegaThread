@@ -1,7 +1,7 @@
 ---
 title: r/Ru_Piracy поздравляет всех с новым 2027 годом
 description: r/Ru_Piracy поздравляет всех с новым 2027 годом — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy
+tags: r/Ru_Piracy
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-31

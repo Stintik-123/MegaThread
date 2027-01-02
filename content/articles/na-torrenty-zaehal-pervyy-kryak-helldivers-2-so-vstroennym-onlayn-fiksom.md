@@ -1,7 +1,7 @@
 ---
 title: На торренты заехал первый кряк Helldivers 2 со встроенным онлайн-фиксом
 description: На торренты заехал первый кряк Helldivers 2 со встроенным онлайн-фиксом — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy, торренты, кино
+tags: r/Ru_Piracy, торренты, кино
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-12-27

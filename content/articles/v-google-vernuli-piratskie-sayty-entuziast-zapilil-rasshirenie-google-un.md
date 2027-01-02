@@ -1,7 +1,7 @@
 ---
 title: В Google вернули пиратские сайты — энтузиаст запилил расширение Google Unlocked, которое восстанавливает поисковую выдачу, скрытую из-за жалоб правообладателей
 description: В Google вернули пиратские сайты — энтузиаст запилил расширение Google Unlocked, которое восстанавливает поисковую… — новость из r/Ru_Piracy.
-tags: новости, r/Ru_Piracy, расширения
+tags: r/Ru_Piracy, расширения
 type: article
 author: u/Stintik_Official · r/Ru_Piracy
 date: 2026-11-28
