@@ -20,7 +20,6 @@ export const CORE = [
   { cat: 'tools', name: 'MediaInfo', url: 'https://mediaarea.net/en/MediaInfo', desc: 'Показывает метаданные файла: кодек, битрейт, дорожки, субтитры', tags: ['утилиты', 'системные'], ru: 'ok' },
   { cat: 'tools', name: 'uBlock Origin', url: 'https://ublock.org/', desc: 'Расширение блокирует рекламу и вредоносные скрипты', tags: ['расширения', 'браузеры'], ru: 'ok' },
   { cat: 'books', name: 'LibGen', url: 'https://libgen.is/', desc: 'Библиотека: книги, статьи, стандарты, аудиокниги', tags: ['книги', 'зеркала'], ru: 'mirror', note: 'Домены LibGen меняются каждые несколько недель — актуальный ищите в поиске.' },
-  { cat: 'books', name: "Anna's Archive", url: 'https://annas-archive.org/', desc: 'Крупнейший каталог книг и статей с быстрым поиском', tags: ['книги', 'бесплатно'], ru: 'ok' },
   { cat: 'books', name: 'Z-Library', url: 'https://z-lib.gd/', desc: 'Библиотека книг с поиском по ISBN и названию', tags: ['книги', 'зеркала'], ru: 'blocked', note: 'Домены часто меняются; часть зеркал требует аккаунт.' },
   { cat: 'books', name: 'Б-ОК / Bookzz', url: 'https://b-ok.org/', desc: 'Библиотека книг на нескольких языках, поиск по автору', tags: ['книги'], ru: 'ok' },
   { cat: 'anime', name: 'Nyaa', url: 'https://nyaa.si/', desc: 'Индекс аниме и восточных сериалов, часто в lossless', tags: ['торренты', 'аниме'], ru: 'ok' },

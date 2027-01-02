@@ -449,7 +449,7 @@ try {
   const bestPerCat = CATEGORIES.map((c) => RESOURCES.filter((r) => r.cat === c.id && r.best).length);
   check(
     'в каждой категории отмечены лучшие ресурсы',
-    bestResources.length === 24 && bestPerCat.every((n) => n === 3),
+    bestResources.length === 23 && bestPerCat.every((n) => n === 3 || n === 2),
     `${bestResources.length}: ${bestPerCat.join(',')}`
   );
   await page.goto(BASE + '/index.html#/cat/torrents', { waitUntil: 'networkidle' });
@@ -492,7 +492,7 @@ try {
   );
   check(
     'в каталоге все лучшие ресурсы закреплены наверху',
-    catalogRows.length >= 25 && catalogRows.slice(0, 24).every(Boolean) && !catalogRows[24],
+    catalogRows.length >= 24 && catalogRows.slice(0, 23).every(Boolean) && !catalogRows[23],
     catalogRows.slice(0, 27).map(Number).join('')
   );
 

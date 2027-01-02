@@ -27,12 +27,6 @@ const FIXES = {
     cat: 'books',
     tags: ['книги', 'бесплатно'],
   },
-  'https://software.annas-archive.gl/AnnaArchivist/annas-archive': {
-    name: 'Anna’s Archive (self-hosted)',
-    desc: 'Скрипты локального развёртывания Anna’s Archive для тех, кому нужен свой зеркальный инстанс.',
-    cat: 'tools',
-    tags: ['инструменты', 'книги'],
-  },
   'https://www.bookfrom.net/': {
     name: 'BookFrom.net',
     desc: 'Библиотека электронных книг, статей и журналов: книги.',

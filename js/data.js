@@ -1,5 +1,5 @@
 // Пиратский каталог Atlas. Единственный источник правды по составу.
-// 8 категорий, 1229 ресурсов.
+// 8 категорий, 1227 ресурсов.
 // Собран из FMHY, мегатреда Reddit и открытых пиратских списков.
 
 export const CATEGORIES = [
@@ -1691,16 +1691,6 @@ export const RESOURCES = [
     "os": ["any"],
     "ru": "limited",
     "note": "Отвечает не всегда — домен может не открываться."
-  },
-  {
-    "cat": "books",
-    "name": "Anna's Archive",
-    "desc": "Крупнейший каталог книг и статей с быстрым поиском",
-    "url": "https://annas-archive.org/",
-    "tags": ["книги", "бесплатно"],
-    "os": ["any"],
-    "ru": "mirror",
-    "best": true
   },
   {
     "cat": "books",
@@ -8752,16 +8742,6 @@ export const RESOURCES = [
     "tags": ["утилиты", "клиенты", "системные"],
     "os": ["any"],
     "ru": "ok"
-  },
-  {
-    "cat": "tools",
-    "name": "Anna’s Archive (self-hosted)",
-    "desc": "Скрипты локального развёртывания Anna’s Archive — свой инстанс вместо зеркала.",
-    "url": "https://software.annas-archive.gl/AnnaArchivist/annas-archive",
-    "tags": ["утилиты", "клиенты", "системные"],
-    "os": ["any"],
-    "ru": "mirror",
-    "note": "Библиотека электронных книг, статей и журналов: комиксы и манга, книги"
   },
   {
     "cat": "tools",

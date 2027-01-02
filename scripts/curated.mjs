@@ -16,11 +16,6 @@ export const RESOURCE_FIXES = {
     desc: 'Библиотека электронных книг, статей и журналов: комиксы, манга, книги.',
     cat: 'books',
   },
-  'https://software.annas-archive.gl/AnnaArchivist/annas-archive': {
-    name: 'Anna’s Archive (self-hosted)',
-    desc: 'Скрипты локального развёртывания Anna’s Archive — свой инстанс вместо зеркала.',
-    cat: 'tools',
-  },
   'https://www.bookfrom.net/': {
     name: 'BookFrom.net',
     desc: 'Библиотека электронных книг, статей и журналов: книги.',
@@ -74,7 +69,6 @@ export const STATUS_OVERRIDES = {
   "https://allostream.biz": 'mirror',
   "https://angaseeonline.net": 'mirror',
   "https://anicine.sbs/": 'mirror',
-  "https://annas-archive.org/": 'mirror',
   "https://anonym.to/https://archive.org/download/No-Intro-Collection_2016-01-03_Fixed": 'mirror',
   "https://aostv.app/": 'mirror',
   "https://atwitst.moe": 'mirror',
