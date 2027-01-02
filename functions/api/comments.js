@@ -1,19 +1,18 @@
-// API комментариев: гостевая книга, статьи и гайды.
-// GET    /api/comments?page=guestbook
+// API комментариев к статьям и гайдам.
+// GET    /api/comments?page=blog/<slug>
 // POST   /api/comments { page, author, body }
 // DELETE /api/comments?id=...  (заголовок x-admin-key) — для модерации
 
 import { json, fail, hashIp, isAdmin, isTooFast, cleanText } from '../_lib/http.js';
 
-const PAGE_RE = /^(guestbook|(blog|guides)\/[a-z0-9][a-z0-9-]{0,90})$/;
+const PAGE_RE = /^((blog|guides)\/[a-z0-9][a-z0-9-]{0,90})$/;
 
 function normalizePage(raw) {
-  const page = String(raw || 'guestbook').trim().replace(/\/+$/, '');
+  const page = String(raw || '').trim().replace(/\/+$/, '');
   return PAGE_RE.test(page) ? page : null;
 }
 
 async function pageExists(env, page) {
-  if (page === 'guestbook') return true;
   const [kind, slug] = page.split('/');
   const type = kind === 'guides' ? 'guide' : 'article';
   const row = await env.DB.prepare(

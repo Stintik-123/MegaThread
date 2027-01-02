@@ -1,5 +1,5 @@
-// Серверный рендер публичных страниц: списки статей/гайдов, статья, гайд,
-// гостевая книга и страница «Написать». Используется в Functions и сборке.
+// Серверный рендер публичных страниц: списки статей/гайдов, статья, гайд
+// и страница «Написать». Используется в Functions и сборке.
 
 import { renderMarkdown, readingMinutes } from './markdown.js';
 import { pageShell, escHtml, formatDateRu, SITE, notFoundPage } from './layout.js';
@@ -294,29 +294,6 @@ export function renderWritePage(initialType = 'article') {
     active: '/write/',
     body,
     scripts: ['/js/write.js'],
-  });
-}
-
-/** Гостевая книга. */
-export function renderGuestbookPage() {
-  const body = `<header class="page-head page-head--compact">
-    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> <span aria-hidden="true">/</span> <span>Гостевая</span></nav>
-    <h1 class="page-head__title">Гостевая книга</h1>
-    <p class="page-head__lead">Оставьте отзыв, предложите трекер или задайте вопрос. Без регистрации: имя и текст, всё как есть.</p>
-  </header>
-  <section class="comments" data-comments="guestbook" aria-label="Гостевая книга">
-    <div class="comments__root" data-comments-root>
-      <p class="comments__loading">Загружаем записи…</p>
-    </div>
-  </section>`;
-
-  return pageShell({
-    title: 'Гостевая книга — Atlas',
-    description: 'Отзывы, вопросы и предложения по каталогу Atlas. Пишите без регистрации.',
-    canonicalPath: '/guestbook/',
-    active: '/guestbook/',
-    body,
-    scripts: ['/js/comments.js'],
   });
 }
 

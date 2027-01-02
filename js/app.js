@@ -17,6 +17,11 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const PAGE_SIZE = 48;
 const TAGS_PREVIEW = 10;
 const PALETTE_LIMIT = 20;
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+let lastView = null;
+let viewAnimation = null;
+let lastCatalogKey = '';
 
 const el = {
   views: {
@@ -140,9 +145,45 @@ function initTheme() {
 
 /* ============================ виды ============================ */
 
+/** Мгновенно поднимает страницу наверх: CSS scroll-behavior: smooth здесь только мешает. */
+function jumpToTop() {
+  try {
+    // 'instant' явно отменяет плавную прокрутку из CSS и не даёт старому экрану «уезжать» под новым.
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    return;
+  } catch (e) {
+    // старые браузеры не знают behavior: 'instant'
+  }
+  const root = document.documentElement;
+  const prev = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+  void root.offsetHeight;
+  window.scrollTo(0, 0);
+  root.style.scrollBehavior = prev;
+}
+
+/** Лёгкое появление нового экрана: только transform и opacity, без layout и blur. */
+function animateViewIn(node) {
+  if (!node || REDUCED_MOTION.matches || typeof node.animate !== 'function') return;
+  if (viewAnimation) viewAnimation.cancel();
+  viewAnimation = node.animate(
+    [
+      { opacity: 0, transform: 'translate3d(0, 6px, 0)' },
+      { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+    ],
+    { duration: 170, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+  );
+  viewAnimation.onfinish = () => { viewAnimation = null; };
+}
+
 function showView(name) {
+  const switching = lastView !== null && lastView !== name;
+  let activeNode = null;
   for (const [key, node] of Object.entries(el.views)) {
-    if (node) node.classList.toggle('is-active', key === name);
+    if (!node) continue;
+    const active = key === name;
+    node.classList.toggle('is-active', active);
+    if (active) activeNode = node;
   }
   const hrefFor = {
     home: '/',
@@ -168,6 +209,12 @@ function showView(name) {
   state.view = name;
   document.title = titleFor(name);
   closeSidebar(false);
+
+  if (switching) {
+    jumpToTop();
+    animateViewIn(activeNode);
+  }
+  lastView = name;
 }
 
 function titleFor(name) {
@@ -232,7 +279,22 @@ function renderRecent() {
 
 /* ============================ весь каталог ============================ */
 
-function renderAll() {
+function catalogRenderKey() {
+  const st = store.getState();
+  return [
+    state.filters.tags.join(','),
+    state.filters.os.join(','),
+    st.sort,
+    state.allShown,
+    state.tagsExpanded.all ? 1 : 0,
+    st.favorites.join('\u0001'),
+  ].join('|');
+}
+
+function renderAll(force = false) {
+  const key = catalogRenderKey();
+  if (!force && key === lastCatalogKey) return;
+  lastCatalogKey = key;
   const list = catalog.sortResources(
     catalog.filterResources({ tags: state.filters.tags, os: state.filters.os }),
     store.getState().sort
@@ -491,13 +553,13 @@ function applyRoute() {
   if (route.name === 'home') {
     state.filters = readFilters(route.params);
     showView('home');
-    renderAll();
     return;
   }
   if (route.name === 'catalog') {
     state.filters = readFilters(route.params);
-    showView('catalog');
+    // Сначала собираем список, потом показываем экран: анимация стартует уже с готовым DOM.
     renderAll();
+    showView('catalog');
     return;
   }
   if (route.name === 'favorites') {
@@ -695,8 +757,13 @@ function initEvents() {
     const spaLink = e.target.closest('a[data-link][href^="/"]');
     if (spaLink && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       e.preventDefault();
+      const viewBefore = state.view;
       navigate(spaLink.getAttribute('href'));
-      window.scrollTo({ top: 0 });
+      // При смене раздела новый экран уже мгновенно поднят наверх в showView().
+      // Если нажали на вкладку текущего раздела — плавно возвращаемся к началу.
+      if (state.view === viewBefore && window.scrollY > 0) {
+        window.scrollTo({ top: 0, behavior: REDUCED_MOTION.matches ? 'auto' : 'smooth' });
+      }
       closeSidebar(false);
       return;
     }
@@ -897,7 +964,7 @@ function openHelp() {
 function refreshLists() {
   updateFavBadge();
   renderRecent();
-  if (state.view === 'home' || state.view === 'catalog') renderAll();
+  if (state.view === 'catalog') renderAll();
   else if (state.view === 'category') renderCategory(state.catId);
   else if (state.view === 'favorites') renderFavorites();
   if (!el.resDialog.open) return;
@@ -936,7 +1003,6 @@ function init() {
   renderTags();
   updateFavBadge();
   renderRecent();
-  renderAll();
   applyRoute();
 
   store.subscribe(() => {

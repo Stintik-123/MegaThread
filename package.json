@@ -1,7 +1,7 @@
 {
   "name": "megathread",
   "private": true,
-  "description": "Atlas — пиратский сборник трекеров, раздач, зеркал и инструментов. SPA-каталог + блог, гайды и гостевая книга на Cloudflare Pages (Functions + D1).",
+  "description": "Atlas — пиратский сборник трекеров, раздач, зеркал и инструментов. SPA-каталог + блог и гайды на Cloudflare Pages (Functions + D1).",
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs",

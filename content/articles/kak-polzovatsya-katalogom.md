@@ -26,7 +26,7 @@ date: 2026-01-02
 
 ## Шаг 5. Предложите свой ресурс
 
-Нашли что-то полезное, чего нет в каталоге? Напишите в [гостевую книгу](/guestbook/) или создайте issue в [GitHub](https://github.com/Stintik-123/MegaThread).
+Нашли что-то полезное, чего нет в каталоге? Создайте issue в [GitHub](https://github.com/Stintik-123/MegaThread/issues).
 
 ## Горячие клавиши
 

@@ -1,8 +1,14 @@
 ﻿/* Автотесты Atlas: поднимает сервер, открывает сайт в headless Chromium
    и проверяет поведение. Запуск: node tests/smoke.mjs */
 import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { listen } from '../scripts/serve.mjs';
 import { RESOURCES, CATEGORIES } from '../js/data.js';
+import { onRequestGet as commentsGet } from '../functions/api/comments.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /* Ожидания берём из самого каталога — тесты не расходятся с данными. */
 const TOTAL = RESOURCES.length;
@@ -409,6 +415,191 @@ try {
   await mobile.waitForTimeout(350);
   check('сайдбар открывается по кнопке меню', await mobile.evaluate(() => document.body.classList.contains('nav-open')));
   await mobile.close();
+
+  /* ---------- 31. мобильный Atlas: 360px, нижние вкладки, язык ---------- */
+  const mobileCtx = await browser.newContext({
+    viewport: { width: 360, height: 780 },
+    locale: 'ru-RU',
+    isMobile: true,
+    hasTouch: true,
+  });
+  const m = await mobileCtx.newPage();
+  const mobileErrors = [];
+  m.on('console', (msg) => { if (msg.type() === 'error') mobileErrors.push(msg.text()); });
+  m.on('pageerror', (err) => mobileErrors.push('pageerror: ' + err.message));
+  await m.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
+
+  const mOverflow = await m.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  check('на 360px нет горизонтального скролла', mOverflow <= 1, String(mOverflow));
+  const headerActions = await m.evaluate(() =>
+    ['search-open', 'lang-toggle', 'theme-toggle'].map((id) => {
+      const node = document.getElementById(id);
+      if (!node) return { id, ok: false };
+      const r = node.getBoundingClientRect();
+      const cs = getComputedStyle(node);
+      return { id, ok: cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.left >= 0 && r.right <= innerWidth + 0.5 };
+    })
+  );
+  check('на телефоне в шапке видны поиск, язык и тема', headerActions.every((a) => a.ok), JSON.stringify(headerActions));
+
+  const initialAnims = await m.evaluate(() => document.querySelector('#view-home').getAnimations().length);
+  check('при первой загрузке экран не дёргается анимацией', initialAnims === 0, String(initialAnims));
+
+  await m.evaluate(() => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 600);
+    document.documentElement.style.scrollBehavior = '';
+  });
+  await m.click('.tabbar__item[href="/catalog/"]');
+  await m.waitForSelector('#view-catalog.is-active', { timeout: 3000 });
+  const switchInfo = await m.evaluate(async () => {
+    const node = document.querySelector('#view-catalog');
+    const anim = node.getAnimations()[0] || null;
+    const info = anim
+      ? {
+          duration: anim.effect.getTiming().duration,
+          keyframes: anim.effect.getKeyframes().map((k) => ({ opacity: k.opacity, transform: k.transform })),
+        }
+      : null;
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    return {
+      anim: info,
+      scrollY: window.scrollY,
+      activeTabs: [...document.querySelectorAll('.tabbar__item.is-active')].map((a) => a.getAttribute('href')),
+    };
+  });
+  check(
+    'переключение вкладки показывает новый экран лёгкой анимацией',
+    Boolean(switchInfo.anim) && switchInfo.anim.duration <= 250 &&
+      switchInfo.anim.keyframes.some((k) => String(k.transform || '').includes('translate3d')) &&
+      switchInfo.anim.keyframes.every((k) => !k.filter && k.opacity !== undefined),
+    JSON.stringify(switchInfo.anim)
+  );
+  check('переключение вкладки не оставляет старую прокрутку', switchInfo.scrollY === 0, String(switchInfo.scrollY));
+  check('активная нижняя вкладка переключается сразу', switchInfo.activeTabs.length === 1 && switchInfo.activeTabs[0] === '/catalog/', switchInfo.activeTabs.join(','));
+
+  const nowRows = await m.$$eval('#all-list .row', (n) => n.length);
+  check('каталог по-прежнему показывает первые 48 строк', nowRows === 48, String(nowRows));
+
+  await m.evaluate(() => {
+    window.__catalogListChanges = 0;
+    const list = document.querySelector('#all-list');
+    new MutationObserver((muts) => {
+      for (const mut of muts) window.__catalogListChanges += mut.addedNodes.length + mut.removedNodes.length;
+    }).observe(list, { childList: true });
+  });
+  await m.evaluate(() => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 700);
+    document.documentElement.style.scrollBehavior = '';
+  });
+  await m.click('.tabbar__item[href="/"]');
+  await m.waitForSelector('#view-home.is-active', { timeout: 3000 });
+  const homeSwitch = await m.evaluate(async () => {
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    return { scrollY: window.scrollY, anims: document.querySelector('#view-home').getAnimations().length };
+  });
+  check('возврат на главную тоже плавный и с начала страницы', homeSwitch.scrollY === 0 && homeSwitch.anims >= 1, JSON.stringify(homeSwitch));
+
+  await m.click('.tabbar__item[href="/catalog/"]');
+  await m.waitForSelector('#view-catalog.is-active', { timeout: 3000 });
+  await m.waitForTimeout(60);
+  const catalogReturn = await m.evaluate(() => ({ changes: window.__catalogListChanges, rows: document.querySelectorAll('#all-list .row').length, scrollY: window.scrollY }));
+  check('повторный вход в каталог не перерисовывает список', catalogReturn.changes === 0 && catalogReturn.rows === 48, JSON.stringify(catalogReturn));
+  check('повторный вход в каталог открывается с начала', catalogReturn.scrollY === 0, String(catalogReturn.scrollY));
+
+  await m.emulateMedia({ reducedMotion: 'reduce' });
+  await m.click('.tabbar__item[href="/"]');
+  await m.waitForSelector('#view-home.is-active', { timeout: 3000 });
+  await m.click('.tabbar__item[href="/catalog/"]');
+  await m.waitForSelector('#view-catalog.is-active', { timeout: 3000 });
+  const reducedAnims = await m.evaluate(() => document.querySelector('#view-catalog').getAnimations().length);
+  check('при prefers-reduced-motion переключение без анимации', reducedAnims === 0, String(reducedAnims));
+  await m.emulateMedia({ reducedMotion: 'no-preference' });
+
+  await m.click('#lang-toggle');
+  await m.waitForSelector('#lang-modal:not([hidden])', { timeout: 3000 });
+  const mobileLang = await m.evaluate(() => {
+    const modal = document.querySelector('#lang-modal');
+    const card = modal.querySelector('.lang-modal__card').getBoundingClientRect();
+    const title = modal.querySelector('.lang-modal__title');
+    const sub = modal.querySelector('.lang-modal__sub');
+    const tr = title.getBoundingClientRect();
+    const sr = sub.getBoundingClientRect();
+    const grid = modal.querySelector('.lang-grid').getBoundingClientRect();
+    return {
+      popover: modal.classList.contains('lang-modal--popover'),
+      ariaModal: modal.getAttribute('aria-modal'),
+      bodyLock: document.body.classList.contains('lang-modal-open'),
+      subText: sub.textContent.trim(),
+      subNext: title.nextElementSibling === sub,
+      gap: Math.round(sr.top - tr.bottom),
+      gridBelow: grid.top >= sr.bottom,
+      cardInside: card.left >= 0 && card.right <= innerWidth + 0.5 && card.top >= 0 && card.bottom <= innerHeight + 0.5,
+      oldFoot: modal.querySelectorAll('.lang-modal__foot').length,
+    };
+  });
+  check('на телефоне подпись Interface language стоит сразу под заголовком', mobileLang.subNext && mobileLang.subText === 'Interface language' && mobileLang.gap >= 0 && mobileLang.gap <= 12 && mobileLang.gridBelow, JSON.stringify(mobileLang));
+  check('на телефоне язык открывается модальным окном с блокировкой фона', !mobileLang.popover && mobileLang.ariaModal === 'true' && mobileLang.bodyLock && mobileLang.cardInside, JSON.stringify(mobileLang));
+  check('старая нижняя подпись языка убрана', mobileLang.oldFoot === 0, String(mobileLang.oldFoot));
+  await m.click('#lang-modal .lang-modal__close');
+  await m.waitForTimeout(60);
+  const mobileClosed = await m.evaluate(() => ({ hidden: document.querySelector('#lang-modal').hidden, lock: document.body.classList.contains('lang-modal-open') }));
+  check('мобильное окно языка закрывается и снимает блокировку', mobileClosed.hidden && !mobileClosed.lock, JSON.stringify(mobileClosed));
+
+  const mobileRealErrors = mobileErrors.filter((e) => !/favicon|manifest|sw\.js/i.test(e));
+  check('на мобильном консоль без ошибок', mobileRealErrors.length === 0, mobileRealErrors.join(' | '));
+  await mobileCtx.close();
+
+  /* ---------- 32. язык на ПК: компактное окно у кнопки ---------- */
+  await page.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
+  await page.click('#lang-toggle');
+  await page.waitForSelector('#lang-modal:not([hidden])', { timeout: 3000 });
+  const desktopLang = await page.evaluate(() => {
+    const modal = document.querySelector('#lang-modal');
+    const card = modal.querySelector('.lang-modal__card').getBoundingClientRect();
+    const title = modal.querySelector('.lang-modal__title');
+    const sub = modal.querySelector('.lang-modal__sub');
+    const tr = title.getBoundingClientRect();
+    const sr = sub.getBoundingClientRect();
+    const backdrop = getComputedStyle(modal.querySelector('.lang-modal__backdrop')).backgroundColor;
+    const note = getComputedStyle(modal.querySelector('.lang-modal__note')).display;
+    return {
+      popover: modal.classList.contains('lang-modal--popover'),
+      ariaModal: modal.getAttribute('aria-modal'),
+      bodyLock: document.body.classList.contains('lang-modal-open'),
+      card: { x: Math.round(card.x), y: Math.round(card.y), w: Math.round(card.width), h: Math.round(card.height), bottom: Math.round(card.bottom), right: Math.round(card.right) },
+      gap: Math.round(sr.top - tr.bottom),
+      subText: sub.textContent.trim(),
+      backdrop,
+      note,
+      vw: innerWidth,
+      vh: innerHeight,
+    };
+  });
+  check('на ПК язык открывается компактным окном, а не большим модалом', desktopLang.popover && desktopLang.ariaModal === 'false' && !desktopLang.bodyLock && desktopLang.card.w <= 360 && desktopLang.card.h <= 400, JSON.stringify(desktopLang));
+  check('компактное окно языка прижато к правому краю шапки', desktopLang.card.x > desktopLang.vw * 0.55 && desktopLang.card.y < 130 && desktopLang.card.right <= desktopLang.vw && desktopLang.card.bottom < desktopLang.vh * 0.62, JSON.stringify(desktopLang.card));
+  check('на ПК окно языка без затемнения экрана и без длинной подсказки', (desktopLang.backdrop === 'rgba(0, 0, 0, 0)' || desktopLang.backdrop === 'transparent') && desktopLang.note === 'none', desktopLang.backdrop + ' / ' + desktopLang.note);
+  check('на ПК подпись Interface language тоже под заголовком', desktopLang.subText === 'Interface language' && desktopLang.gap >= 0 && desktopLang.gap <= 12, String(desktopLang.gap));
+  await page.mouse.click(80, 500);
+  await page.waitForTimeout(60);
+  check('компактное окно языка закрывается кликом снаружи', await page.evaluate(() => document.querySelector('#lang-modal').hidden));
+  await page.click('#lang-toggle');
+  await page.waitForSelector('#lang-modal:not([hidden])', { timeout: 3000 });
+  await page.click('#lang-modal .lang-opt[data-lang-pick="ru"]');
+  await page.waitForTimeout(120);
+  check('выбор языка закрывает компактное окно', await page.evaluate(() => document.querySelector('#lang-modal').hidden));
+
+  /* ---------- 33. гостевой книги больше нет ---------- */
+  const filesWithoutGuestbook = ['index.html', 'functions/_lib/layout.js', 'functions/_lib/pages.js', 'js/comments.js', 'functions/api/comments.js', 'functions/sitemap.xml.js'];
+  const guestbookLeft = filesWithoutGuestbook.filter((file) => /guestbook|гостев/i.test(fs.readFileSync(path.join(ROOT, file), 'utf8')));
+  check('гостевая книга убрана из разметки, страниц и API', guestbookLeft.length === 0, guestbookLeft.join(', '));
+  const buildSrc = fs.readFileSync(path.join(ROOT, 'scripts', 'build-site.mjs'), 'utf8');
+  check('сборка больше не создаёт гостевую книгу', !/renderGuestbookPage|guestbook\/index\.html/.test(buildSrc));
+  const gbRedirectsOk = /['"]\/guestbook \/ 301['"]/.test(buildSrc) && /['"]\/guestbook\/ \/ 301['"]/.test(buildSrc);
+  check('старые адреса гостевой книги перенаправляются на главную', gbRedirectsOk, gbRedirectsOk ? '' : 'нет редиректов /guestbook и /guestbook/');
+  const gbApi = await commentsGet({ request: new Request('http://localhost/api/comments?page=guestbook'), env: {} });
+  check('API комментариев отклоняет page=guestbook', gbApi.status === 400, String(gbApi.status));
 
 } catch (err) {
   failures++;

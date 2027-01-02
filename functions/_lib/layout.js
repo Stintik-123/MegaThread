@@ -164,9 +164,9 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=2">
 <link rel="icon" href="/icons/site-avatar.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/site-avatar-180.png?v=2">
-<link rel="stylesheet" href="/css/style.css?v=26">
+<link rel="stylesheet" href="/css/style.css?v=28">
 <link rel="stylesheet" href="/css/pages.css?v=24">
-<link rel="stylesheet" href="/css/atlas.css?v=4">
+<link rel="stylesheet" href="/css/atlas.css?v=5">
 ${extraHead}
 ${THEME_EARLY}
 </head>
@@ -215,7 +215,6 @@ ${body}
       <a href="/catalog/">Весь каталог</a>
       <a href="/blog/">Статьи</a>
       <a href="/guides/">Гайды</a>
-      <a href="/guestbook/">Гостевая</a>
       <a href="/write/">Написать статью</a>
       <a href="/about/">О проекте</a>
       <a href="/rules/">Правила</a>

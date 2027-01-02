@@ -23,7 +23,7 @@ export function parseHash(hash = location.hash) {
   return route('home', params);
 }
 
-/** Разбирает настоящий путь. Возвращает null, если путь не belongs SPA-оболочке (блог, гостевая). */
+/** Разбирает настоящий путь. Возвращает null, если путь не belongs SPA-оболочке (блог, гайды, редактор). */
 export function parsePath(pathname = location.pathname, search = location.search) {
   const params = new URLSearchParams(search);
   const clean = pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '');

@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, notFoundPage } from '../functions/_lib/layout.js';
-import { renderGuestbookPage, renderWritePage } from '../functions/_lib/pages.js';
+import { renderWritePage } from '../functions/_lib/pages.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -26,10 +26,7 @@ async function main() {
     }
   }
 
-  // 2. Статические контентные страницы (гостевая и редактор)
-  await mkdir(path.join(dist, 'guestbook'), { recursive: true });
-  await writeFile(path.join(dist, 'guestbook', 'index.html'), renderGuestbookPage(), 'utf8');
-
+  // 2. Статическая страница редактора (гостевой книги больше нет)
   await mkdir(path.join(dist, 'write'), { recursive: true });
   await writeFile(path.join(dist, 'write', 'index.html'), renderWritePage(), 'utf8');
 
@@ -50,7 +47,9 @@ async function main() {
   redirects.push('/resource/* / 200');
   redirects.push('/blog /blog/ 301');
   redirects.push('/guides /guides/ 301');
-  redirects.push('/guestbook /guestbook/ 301');
+  // старые ссылки на гостевую книгу ведут на главную
+  redirects.push('/guestbook / 301');
+  redirects.push('/guestbook/ / 301');
   redirects.push('/write /write/ 301');
   redirects.push('/rss /rss.xml 301');
   redirects.push('/sitemap /sitemap.xml 301');
@@ -107,7 +106,7 @@ Sitemap: ${SITE.url}/sitemap.xml
   await writeFile(path.join(dist, 'robots.txt'), robots, 'utf8');
 
   // 8. Контроль: все ли обязательные файлы на месте
-  const required = ['index.html', '404.html', 'guestbook/index.html', 'write/index.html', '_redirects', '_headers', '_routes.json', 'robots.txt', 'js/comments.js', 'js/write.js', 'js/i18n.js', 'js/langs.js', 'css/pages.css', 'i18n/en.json', 'favicon.ico'];
+  const required = ['index.html', '404.html', 'write/index.html', '_redirects', '_headers', '_routes.json', 'robots.txt', 'js/comments.js', 'js/write.js', 'js/i18n.js', 'js/langs.js', 'css/pages.css', 'i18n/en.json', 'favicon.ico'];
   for (const f of required) {
     const s = await stat(path.join(dist, f)).catch(() => null);
     if (!s) throw new Error(`build-site: не найден ${f}`);

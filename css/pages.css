@@ -1,4 +1,4 @@
-/* Atlas — контентные страницы: блог, гайды, статья, гостевая книга, редактор.
+/* Atlas — контентные страницы: блог, гайды, статья, редактор.
    Подключается только статическими страницами и SSR-страницами (не SPA-каталогом).
    Все цвета, отступы и радиусы — из tokens.css/style.css. */
 
@@ -205,7 +205,7 @@
 .prose th { background: var(--surface-2); color: var(--fg); font-weight: 600; }
 .prose td { color: var(--fg-muted); }
 
-/* ---------- комментарии и гостевая ---------- */
+/* ---------- комментарии ---------- */
 
 .comments { margin-top: var(--s8); padding-top: var(--s6); border-top: var(--border) solid var(--line); }
 .page-head + .comments { margin-top: 0; padding-top: 0; border-top: 0; }

@@ -394,14 +394,16 @@ function buildModal() {
     <div class="lang-modal__backdrop" data-lang-close></div>
     <div class="lang-modal__card" role="document">
       <div class="lang-modal__head">
-        <h2 class="lang-modal__title" id="lang-modal-title">Язык интерфейса</h2>
+        <div class="lang-modal__heading">
+          <h2 class="lang-modal__title" id="lang-modal-title">Язык интерфейса</h2>
+          <p class="lang-modal__sub" data-no-i18n>Interface language</p>
+        </div>
         <button type="button" class="icon-btn lang-modal__close" data-lang-close aria-label="Закрыть" title="Закрыть">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
       <p class="lang-modal__note">Выберите язык — он сохранится в браузере и применится сразу. Статьи и комментарии остаются на языке автора.</p>
       <div class="lang-grid" id="lang-grid" data-no-i18n>${opts}</div>
-      <p class="lang-modal__foot" data-no-i18n>Interface language</p>
     </div>`;
   document.body.appendChild(modal);
 
@@ -421,11 +423,21 @@ function buildModal() {
   return modal;
 }
 
+const DESKTOP_MQ = window.matchMedia('(min-width: 721px)');
+
+function syncModalMode(modal) {
+  const popover = DESKTOP_MQ.matches;
+  modal.classList.toggle('lang-modal--popover', popover);
+  modal.setAttribute('aria-modal', popover ? 'false' : 'true');
+  return popover;
+}
+
 function openModal() {
   const modal = buildModal();
+  const popover = syncModalMode(modal);
   modal.hidden = false;
   updateLangUi();
-  document.body.classList.add('lang-modal-open');
+  document.body.classList.toggle('lang-modal-open', !popover);
   const active = modal.querySelector('.lang-opt.is-active');
   if (active) active.focus({ preventScroll: true });
 }
@@ -434,6 +446,7 @@ function closeModal() {
   const modal = document.getElementById('lang-modal');
   if (!modal || modal.hidden) return;
   modal.hidden = true;
+  modal.classList.remove('lang-modal--popover');
   document.body.classList.remove('lang-modal-open');
   const btn = document.getElementById('lang-toggle');
   if (btn) btn.focus({ preventScroll: true });
@@ -450,6 +463,14 @@ function setupUi() {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeModal();
     });
+    const onModeChange = () => {
+      const modal = document.getElementById('lang-modal');
+      if (!modal || modal.hidden) return;
+      const popover = syncModalMode(modal);
+      document.body.classList.toggle('lang-modal-open', !popover);
+    };
+    if (DESKTOP_MQ.addEventListener) DESKTOP_MQ.addEventListener('change', onModeChange);
+    else if (DESKTOP_MQ.addListener) DESKTOP_MQ.addListener(onModeChange);
   }
 }
 

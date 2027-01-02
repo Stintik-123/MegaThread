@@ -79,6 +79,7 @@
 }
 .tabbar__item {
   position: relative;
+  isolation: isolate;
   flex: 1 1 0;
   min-width: 0;
   min-height: 52px;
@@ -97,9 +98,26 @@
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur) var(--ease);
+}
+/* Лёгкая подсветка активной вкладки: только opacity и transform. */
+.tabbar__item::before {
+  content: '';
+  position: absolute;
+  inset: 3px 7px;
+  z-index: 0;
+  border-radius: 11px;
+  background: var(--accent-wash);
+  opacity: 0;
+  transform: scale(.92);
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 .tabbar__item svg {
+  position: relative;
+  z-index: 1;
   width: 24px;
   height: 24px;
   fill: none;
@@ -109,8 +127,9 @@
   stroke-linejoin: round;
 }
 .tabbar__item.is-active { color: var(--fg); }
+.tabbar__item.is-active::before { opacity: 1; transform: none; }
 .tabbar__item.is-active svg { stroke-width: 2.2; }
-.tabbar__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tabbar__label { position: relative; z-index: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .tabbar__badge {
   position: absolute;
   top: 3px;
@@ -137,6 +156,12 @@
 }
 
 @media (max-width: 900px) {
+  /* На слабых телефонах blur шапки съедает кадры при переключении вкладок. */
+  .header {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
   .tabbar { display: flex; }
   /* под открытым меню нижние вкладки не мешают: меню занимает всю высоту */
   body.nav-open .tabbar { display: none; }

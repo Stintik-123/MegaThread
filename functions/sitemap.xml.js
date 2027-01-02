@@ -9,7 +9,6 @@ const STATIC_PATHS = [
   ['/search/', 'monthly', '0.5'],
   ['/blog/', 'daily', '0.9'],
   ['/guides/', 'daily', '0.9'],
-  ['/guestbook/', 'weekly', '0.6'],
   ['/write/', 'monthly', '0.5'],
   ['/about/', 'monthly', '0.4'],
   ['/rules/', 'monthly', '0.3'],

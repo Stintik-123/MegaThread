@@ -1,5 +1,5 @@
-// Виджет комментариев: гостевая книга, статьи, гайды.
-// Разметка: <section data-comments="guestbook|blog/<slug>|guides/<slug>">
+// Виджет комментариев к статьям и гайдам.
+// Разметка: <section data-comments="blog/<slug>|guides/<slug>">
 // Внутри — контейнер [data-comments-root]. Скрипт сам рисует форму и список.
 
 const formLoadedAt = Date.now();
@@ -44,9 +44,9 @@ function commentHtml(c) {
   </article>`;
 }
 
-function formHtml(isGuestbook) {
+function formHtml() {
   return `<form class="comment-form" novalidate>
-    <p class="comment-form__title">${isGuestbook ? 'Оставить запись' : 'Оставить комментарий'}</p>
+    <p class="comment-form__title">Оставить комментарий</p>
     <div class="comment-form__grid">
       <label class="field">
         <span class="field__label">Имя</span>
@@ -58,7 +58,7 @@ function formHtml(isGuestbook) {
     </div>
     <label class="field">
       <span class="field__label">Текст</span>
-      <textarea class="input textarea" name="body" rows="3" maxlength="3000" placeholder="${isGuestbook ? 'Отзыв, вопрос или предложение…' : 'Ваш комментарий…'}" required></textarea>
+      <textarea class="input textarea" name="body" rows="3" maxlength="3000" placeholder="Ваш комментарий…" required></textarea>
     </label>
     <div class="comment-form__actions">
       <button class="btn btn--primary" type="submit">Отправить</button>
@@ -72,8 +72,7 @@ async function initWidget(section) {
   const root = section.querySelector('[data-comments-root]');
   if (!page || !root) return;
 
-  const isGuestbook = page === 'guestbook';
-  root.innerHTML = `${formHtml(isGuestbook)}<div class="comments__list" data-comments-list><p class="comments__loading">Загружаем…</p></div>`;
+  root.innerHTML = `${formHtml()}<div class="comments__list" data-comments-list><p class="comments__loading">Загружаем…</p></div>`;
 
   const form = root.querySelector('form');
   const list = root.querySelector('[data-comments-list]');
@@ -87,7 +86,7 @@ async function initWidget(section) {
 
   function renderList(comments) {
     if (!comments.length) {
-      list.innerHTML = `<p class="comments__empty">${isGuestbook ? 'Записей пока нет — будьте первым.' : 'Комментариев пока нет — начните обсуждение.'}</p>`;
+      list.innerHTML = `<p class="comments__empty">Комментариев пока нет — начните обсуждение.</p>`;
       return;
     }
     list.innerHTML = comments.map(commentHtml).join('');
