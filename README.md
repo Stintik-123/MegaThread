@@ -12,7 +12,7 @@
 
 У каждого ресурса есть честная метка доступности: открывается, работает с оговорками, заблокирован или требует зеркала. Каталог не делает вид, что заблокированный сервис откроется.
 
-Сайт живёт на **Cloudflare Pages** (Functions + D1): [megathread-ru.pages.dev](https://megathread-ru.pages.dev/). Каталог — SPA на чистом HTML/CSS/JS без фреймворков и внешних зависимостей в рантайме: работает офлайн, ставится как PWA, читается без JavaScript. Плюс серверные разделы: **блог**, **гайды**, **гостевая книга** и **редактор** с открытой публикацией — статьи и комментарии хранятся в D1 (SQLite), страницы статей и списков рендерятся на сервере и индексируются поисковиками.
+Сайт живёт на **Cloudflare Pages** (Functions + D1): [atlas-ru.pages.dev](https://atlas-ru.pages.dev/). Каталог — SPA на чистом HTML/CSS/JS без фреймворков и внешних зависимостей в рантайме: работает офлайн, ставится как PWA, читается без JavaScript. Плюс серверные разделы: **блог**, **гайды**, **гостевая книга** и **редактор** с открытой публикацией — статьи и комментарии хранятся в D1 (SQLite), страницы статей и списков рендерятся на сервере и индексируются поисковиками.
 
 ## Что умеет
 
@@ -222,8 +222,8 @@ node scripts/cleanup-previews.mjs
 
 Сайт работает на **Cloudflare Pages** + **Pages Functions** + **D1** (бесплатные тарифы):
 
-- прод: https://megathread-ru.pages.dev/
-- проект Pages: `megathread-ru`, база D1: `megathread-db` (привязка `DB` в `wrangler.toml`)
+- прод: https://atlas-ru.pages.dev/
+- проект Pages: `atlas-ru`, база D1: `megathread-db` (привязка `DB` в `wrangler.toml`)
 - автодеплой: `.github/workflows/deploy.yml` — push в `main` → `npm run build` → `wrangler pages deploy dist`
 - секреты репозитория: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
 
@@ -246,19 +246,19 @@ wrangler d1 execute megathread-db --remote --file=seed.sql     # стартов�
 
 ### Модерация
 
-Секрет Pages `ADMIN_KEY` (задаётся `wrangler pages secret put ADMIN_KEY --project-name megathread-ru`). Удаление — запросом с заголовком `x-admin-key`:
+Секрет Pages `ADMIN_KEY` (задаётся `wrangler pages secret put ADMIN_KEY --project-name atlas-ru`). Удаление — запросом с заголовком `x-admin-key`:
 
 ```bash
-curl -X DELETE "https://megathread-ru.pages.dev/api/articles?slug=<slug>" -H "x-admin-key: <ADMIN_KEY>"
-curl -X DELETE "https://megathread-ru.pages.dev/api/comments?id=<id>" -H "x-admin-key: <ADMIN_KEY>"
-curl -X DELETE "https://megathread-ru.pages.dev/api/comments?page=blog/<slug>" -H "x-admin-key: <ADMIN_KEY>"
+curl -X DELETE "https://atlas-ru.pages.dev/api/articles?slug=<slug>" -H "x-admin-key: <ADMIN_KEY>"
+curl -X DELETE "https://atlas-ru.pages.dev/api/comments?id=<id>" -H "x-admin-key: <ADMIN_KEY>"
+curl -X DELETE "https://atlas-ru.pages.dev/api/comments?page=blog/<slug>" -H "x-admin-key: <ADMIN_KEY>"
 ```
 
 Удаление статьи заодно удаляет её комментарии. Для точечных правок можно ходить в базу: `wrangler d1 execute megathread-db --remote --command "UPDATE articles SET status='hidden' WHERE slug='…'"` — скрытые материалы (и их комментарии) не показываются и не индексируются.
 
 ### Старый адрес
 
-GitHub Pages (`stintik-123.github.io/MegaThread`) переключён на ветку `gh-pages` с лёгкой страницей-редиректом: она переносит посетителя на `megathread-ru.pages.dev`, сохраняя старые хэш-маршруты (`#/cat/torrents` и т.п.).
+GitHub Pages (`stintik-123.github.io/MegaThread`) переключён на ветку `gh-pages` с лёгкой страницей-редиректом: она переносит посетителя на `atlas-ru.pages.dev`, сохраняя старые хэш-маршруты (`#/cat/torrents` и т.п.).
 
 Сервис-воркер кэширует статику по списку из `sw.js` — после релиза подними версию кэша (`CACHE = 'megathread-v21'`), чтобы клиенты получили свежие файлы.
 

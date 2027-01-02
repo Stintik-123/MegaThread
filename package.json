@@ -16,7 +16,7 @@
     "build:site": "node scripts/build-site.mjs",
     "seed:sql": "node scripts/seed-sql.mjs",
     "dev:pages": "npm run build && wrangler pages dev dist --port 8788 --ip 127.0.0.1",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name=megathread-ru --branch=main"
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=atlas-ru --branch=main"
   },
   "devDependencies": {
     "playwright": "^1.57.0"

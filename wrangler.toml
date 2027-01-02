@@ -1,6 +1,6 @@
 # Cloudflare Pages + Functions + D1 для Atlas.
-# Деплой: npm run build && wrangler pages deploy dist --project-name=megathread-ru --branch=main
-name = "megathread-ru"
+# Деплой: npm run build && wrangler pages deploy dist --project-name=atlas-ru --branch=main
+name = "atlas-ru"
 compatibility_date = "2026-01-01"
 pages_build_output_dir = "dist"
 

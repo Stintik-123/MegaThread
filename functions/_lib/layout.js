@@ -4,7 +4,7 @@
 
 export const SITE = {
   name: 'Atlas',
-  url: 'https://megathread-ru.pages.dev',
+  url: 'https://atlas-ru.pages.dev',
   title: 'Atlas — пиратский сборник трекеров, раздач и зеркал',
   description:
     'Трекеры, раздачи, онлайн-кино, аниме, игры, книги, музыка и обход блокировок в одном каталоге.',
