@@ -174,7 +174,7 @@ html[data-theme='dark'] .icon-moon { display: block; }
   html:not([data-theme='light']) .icon-moon { display: block; }
 }
 
-.burger { display: none; flex-direction: column; gap: 4px; }
+.burger { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
 .burger span {
   display: block;
   width: 18px;
@@ -1357,13 +1357,6 @@ mark {
   color: var(--fg-faint);
 }
 .lang-modal__close { flex: none; }
-.lang-modal__note {
-  flex: none;
-  margin: 0 0 var(--s4);
-  color: var(--fg-muted);
-  font-size: var(--fs-small);
-  line-height: var(--lh-body);
-}
 .lang-grid {
   flex: 1 1 auto;
   min-height: 0;
@@ -1424,7 +1417,6 @@ body.lang-modal-open { overflow: hidden; }
     box-shadow: var(--shadow-3);
     pointer-events: auto;
   }
-  .lang-modal__note { display: none; }
   .lang-modal__head { margin-bottom: var(--s3); }
   .lang-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

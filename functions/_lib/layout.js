@@ -164,9 +164,9 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=2">
 <link rel="icon" href="/icons/site-avatar.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/site-avatar-180.png?v=2">
-<link rel="stylesheet" href="/css/style.css?v=28">
+<link rel="stylesheet" href="/css/style.css?v=29">
 <link rel="stylesheet" href="/css/pages.css?v=24">
-<link rel="stylesheet" href="/css/atlas.css?v=5">
+<link rel="stylesheet" href="/css/atlas.css?v=6">
 ${extraHead}
 ${THEME_EARLY}
 </head>

@@ -441,6 +441,25 @@ try {
     })
   );
   check('на телефоне в шапке видны поиск, язык и тема', headerActions.every((a) => a.ok), JSON.stringify(headerActions));
+  const burgerAlign = await m.evaluate(() => {
+    const burger = document.querySelector('#burger');
+    const spans = [...burger.querySelectorAll('span')].map((s) => s.getBoundingClientRect());
+    const br = burger.getBoundingClientRect();
+    const mark = document.querySelector('.brand__mark').getBoundingClientRect();
+    return {
+      burgerCenter: (br.top + br.bottom) / 2,
+      linesCenter: (Math.min(...spans.map((r) => r.top)) + Math.max(...spans.map((r) => r.bottom))) / 2,
+      markCenter: (mark.top + mark.bottom) / 2,
+      justify: getComputedStyle(burger).justifyContent,
+    };
+  });
+  check(
+    'кнопка меню выровнена по центру с аватаркой',
+    burgerAlign.justify === 'center' &&
+      Math.abs(burgerAlign.linesCenter - burgerAlign.markCenter) <= 0.6 &&
+      Math.abs(burgerAlign.burgerCenter - burgerAlign.markCenter) <= 0.6,
+    JSON.stringify(burgerAlign)
+  );
 
   const initialAnims = await m.evaluate(() => document.querySelector('#view-home').getAnimations().length);
   check('при первой загрузке экран не дёргается анимацией', initialAnims === 0, String(initialAnims));
@@ -537,11 +556,13 @@ try {
       gridBelow: grid.top >= sr.bottom,
       cardInside: card.left >= 0 && card.right <= innerWidth + 0.5 && card.top >= 0 && card.bottom <= innerHeight + 0.5,
       oldFoot: modal.querySelectorAll('.lang-modal__foot').length,
+      noteCount: modal.querySelectorAll('.lang-modal__note').length,
+      hasDescription: /сохранится|выберите язык|статьи и комментарии/i.test(modal.textContent),
     };
   });
   check('на телефоне подпись Interface language стоит сразу под заголовком', mobileLang.subNext && mobileLang.subText === 'Interface language' && mobileLang.gap >= 0 && mobileLang.gap <= 12 && mobileLang.gridBelow, JSON.stringify(mobileLang));
   check('на телефоне язык открывается модальным окном с блокировкой фона', !mobileLang.popover && mobileLang.ariaModal === 'true' && mobileLang.bodyLock && mobileLang.cardInside, JSON.stringify(mobileLang));
-  check('старая нижняя подпись языка убрана', mobileLang.oldFoot === 0, String(mobileLang.oldFoot));
+  check('описание и старая нижняя подпись языка убраны', mobileLang.oldFoot === 0 && mobileLang.noteCount === 0 && !mobileLang.hasDescription, JSON.stringify(mobileLang));
   await m.click('#lang-modal .lang-modal__close');
   await m.waitForTimeout(60);
   const mobileClosed = await m.evaluate(() => ({ hidden: document.querySelector('#lang-modal').hidden, lock: document.body.classList.contains('lang-modal-open') }));
@@ -563,7 +584,6 @@ try {
     const tr = title.getBoundingClientRect();
     const sr = sub.getBoundingClientRect();
     const backdrop = getComputedStyle(modal.querySelector('.lang-modal__backdrop')).backgroundColor;
-    const note = getComputedStyle(modal.querySelector('.lang-modal__note')).display;
     return {
       popover: modal.classList.contains('lang-modal--popover'),
       ariaModal: modal.getAttribute('aria-modal'),
@@ -572,14 +592,15 @@ try {
       gap: Math.round(sr.top - tr.bottom),
       subText: sub.textContent.trim(),
       backdrop,
-      note,
+      noteCount: modal.querySelectorAll('.lang-modal__note').length,
+      hasDescription: /сохранится|выберите язык|статьи и комментарии/i.test(modal.textContent),
       vw: innerWidth,
       vh: innerHeight,
     };
   });
   check('на ПК язык открывается компактным окном, а не большим модалом', desktopLang.popover && desktopLang.ariaModal === 'false' && !desktopLang.bodyLock && desktopLang.card.w <= 360 && desktopLang.card.h <= 400, JSON.stringify(desktopLang));
   check('компактное окно языка прижато к правому краю шапки', desktopLang.card.x > desktopLang.vw * 0.55 && desktopLang.card.y < 130 && desktopLang.card.right <= desktopLang.vw && desktopLang.card.bottom < desktopLang.vh * 0.62, JSON.stringify(desktopLang.card));
-  check('на ПК окно языка без затемнения экрана и без длинной подсказки', (desktopLang.backdrop === 'rgba(0, 0, 0, 0)' || desktopLang.backdrop === 'transparent') && desktopLang.note === 'none', desktopLang.backdrop + ' / ' + desktopLang.note);
+  check('на ПК окно языка без затемнения экрана и без описания', (desktopLang.backdrop === 'rgba(0, 0, 0, 0)' || desktopLang.backdrop === 'transparent') && desktopLang.noteCount === 0 && !desktopLang.hasDescription, JSON.stringify({ backdrop: desktopLang.backdrop, noteCount: desktopLang.noteCount, desc: desktopLang.hasDescription }));
   check('на ПК подпись Interface language тоже под заголовком', desktopLang.subText === 'Interface language' && desktopLang.gap >= 0 && desktopLang.gap <= 12, String(desktopLang.gap));
   await page.mouse.click(80, 500);
   await page.waitForTimeout(60);

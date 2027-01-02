@@ -130,7 +130,7 @@
 │   ├── publish-repo.mjs    # описание, темы и Pages на GitHub
 │   └── shots.mjs           # снимает скриншоты для визуальной проверки
 ├── tests/
-│   └── smoke.mjs           # 105 проверок в headless Chromium
+│   └── smoke.mjs           # 106 проверок в headless Chromium
 ├── sw.js                   # офлайн-кэш
 ├── manifest.json           # PWA-манифест
 └── icons/                  # SVG-иконки и OG-обложка
