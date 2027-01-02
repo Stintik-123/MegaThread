@@ -33,12 +33,12 @@ export async function onRequestGet({ request, env }) {
   } catch (e) {
     return new Response(
       pageShell({
-        title: 'Статьи — Atlas',
-        description: 'Статьи Atlas временно недоступны.',
+        title: 'Новости — Atlas',
+        description: 'Новости Atlas временно недоступны.',
         canonicalPath: '/blog/',
         noindex: true,
         active: '/blog/',
-        body: '<div class="empty-state"><h1>Статьи временно недоступны</h1><p>База данных не отвечает. Загляните чуть позже.</p><p><a class="btn btn--primary" href="/">В каталог</a></p></div>',
+        body: '<div class="empty-state"><h1>Новости временно недоступны</h1><p>База данных не отвечает. Загляните чуть позже.</p><p><a class="btn btn--primary" href="/">В каталог</a></p></div>',
       }),
       { status: 500, headers: { 'content-type': 'text/html; charset=utf-8' } }
     );

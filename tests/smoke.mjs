@@ -11,6 +11,9 @@ import { LANGS } from '../js/langs.js';
 import { onRequestGet as commentsGet } from '../functions/api/comments.js';
 import { renderListingPage, renderArticlePage, renderWritePage } from '../functions/_lib/pages.js';
 import { renderStartPage } from '../functions/_lib/start.js';
+import { renderStatsPage } from '../functions/_lib/stats.js';
+import { usefulTags } from '../js/catalog.js';
+import { cleanAnalyticsPath } from '../functions/_lib/analytics.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -19,6 +22,7 @@ const TOTAL = RESOURCES.length;
 const CAT_COUNT = CATEGORIES.length;
 const FIRST_CAT = CATEGORIES[0];
 const TAGS = new Set(RESOURCES.flatMap((r) => r.tags || []));
+const USEFUL = usefulTags();
 
 const results = [];
 let failures = 0;
@@ -74,7 +78,9 @@ try {
   const sideCounts = await page.$$eval('#sidebar-cats .sidenav__count', (n) => n.length);
   check('у разделов в сайдбаре есть счётчики', sideCounts === CAT_COUNT, String(sideCounts));
   const navLinks = await page.$$eval('.nav .nav__link', (n) => n.map((x) => x.getAttribute('href')));
-  check('в шапке есть раздел «Статьи» (/blog/)', navLinks.includes('/blog/'), navLinks.join(' '));
+  check('в шапке есть раздел «Новости» (/blog/)', navLinks.includes('/blog/'), navLinks.join(' '));
+  const homeHeroText = (await page.textContent('.hero__sentence')) || '';
+  check('на главной нет фразы «без рекламы и аккаунтов»', !/без рекламы|без аккаунтов/i.test(homeHeroText) && !/без рекламы|без аккаунтов/i.test(await page.content()), homeHeroText);
   check('в шапке нет «Избранного»', !navLinks.some((h) => /favorites/.test(h || '')), navLinks.join(' '));
   const sideFav = await page.$$eval('#sidebar .sidenav__link[href="/favorites/"]', (n) => n.length);
   check('«Избранное» переехало в боковое меню', sideFav === 1, String(sideFav));
@@ -214,21 +220,25 @@ try {
     JSON.stringify(animeRows)
   );
 
-  /* ---------- 16. платформенный фильтр ---------- */
+  /* ---------- 16. платформенный фильтр убран, пустые панели скрыты ---------- */
   await page.goto(BASE + '/index.html#/catalog', { waitUntil: 'networkidle' });
   await page.waitForSelector('#view-catalog.is-active', { timeout: 3000 });
   const osChips = await page.$$eval('#all-os .chip', (n) => n.length);
-  check('панель платформ отрисована', osChips === 6, String(osChips));
-  await page.click('#all-os .chip:has-text("Windows")');
-  await page.waitForTimeout(300);
-  const winRows = await page.$$eval('#all-list .row', (n) => n.length);
-  check('фильтр «Windows» сузил выдачу', winRows > 0 && winRows < TOTAL, String(winRows));
-  const osInRows = await page.$$eval('#all-list .row__os', (n) => n.map((x) => x.textContent.trim()));
-  check(
-    'в выдаче только Windows-совместимые',
-    osInRows.length > 0 && osInRows.every((t) => /Windows/.test(t) || /любая/i.test(t)),
-    osInRows.slice(0, 4).join(' | ')
-  );
+  const osHidden = await page.evaluate(() => {
+    const el = document.querySelector('#all-os');
+    return !el || el.hidden || getComputedStyle(el).display === 'none';
+  });
+  check('платформенного фильтра нет в интерфейсе', osChips === 0 && osHidden, `${osChips} / ${osHidden}`);
+
+  await page.goto(BASE + '/index.html#/cat/torrents', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#view-category.is-active', { timeout: 3000 });
+  const catToolbarHidden = await page.evaluate(() => {
+    const bar = document.querySelector('#view-category .toolbar');
+    const tagWrap = document.querySelector('#view-category .tags');
+    return { toolbar: !bar || bar.hidden || getComputedStyle(bar).display === 'none', tags: !tagWrap || tagWrap.hidden || tagWrap.children.length === 0 };
+  });
+  check('в разделе с бесполезными метками панель фильтров скрыта', catToolbarHidden.toolbar && catToolbarHidden.tags, JSON.stringify(catToolbarHidden));
+  check('тега «русский» нет в данных каталога', !TAGS.has('русский'), [...TAGS].filter((t) => /рус/i.test(t)).join(', '));
 
   /* ---------- 17. панель меток свёрнута и раскрывается ---------- */
   await page.goto(BASE + '/index.html#/catalog', { waitUntil: 'networkidle' });
@@ -239,7 +249,9 @@ try {
   await page.click('#all-tags .chip--more');
   await page.waitForTimeout(250);
   const expandedChips = await page.$$eval('#all-tags .chip:not(.chip--more)', (n) => n.length);
-  check('метки раскрываются полностью', expandedChips >= TAGS.size, `${expandedChips} vs ${TAGS.size}`);
+  const chipIds = await page.$$eval('#all-tags .chip:not(.chip--more)', (n) => n.map((x) => x.getAttribute('data-value')));
+  const usefulIds = USEFUL.map((t) => t.id);
+  check('метки раскрываются полностью и без бесполезных', expandedChips === USEFUL.length && expandedChips === 16 && usefulIds.every((t) => chipIds.includes(t)) && !chipIds.includes('русский'), `${expandedChips} vs ${USEFUL.length}: ${chipIds.join(', ')}`);
 
   /* ---------- 18. горячие клавиши ---------- */
   await page.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
@@ -316,7 +328,7 @@ try {
   await page.goto(BASE + '/index.html#/tags', { waitUntil: 'networkidle' });
   await page.waitForSelector('#view-tags.is-active', { timeout: 3000 });
   const cloudItems = await page.$$eval('.tagcloud__item', (n) => n.length);
-  check('облако меток отрисовано', cloudItems >= TAGS.size, `${cloudItems} vs ${TAGS.size}`);
+  check('облако меток отрисовано без бесполезных меток', cloudItems === USEFUL.length && cloudItems === 16, `${cloudItems} vs ${USEFUL.length}`);
   await page.click('.tagcloud__item');
   await page.waitForSelector('#view-search.is-active', { timeout: 3000 });
   const tagResults = await page.$$eval('#search-list .row', (n) => n.length);
@@ -433,7 +445,7 @@ try {
   check('форма поиска на /search/ ищет по каталогу', searchRows > 0, String(searchRows));
   check('запрос попал в адрес', page.url().includes('q=' + encodeURIComponent('торренты')), page.url());
 
-  /* ---------- 29c. лучшие ресурсы, медиа в статьях, никнейм и changelog ---------- */
+  /* ---------- 29c. лучшие ресурсы, медиа в новостях, никнейм и список изменений ---------- */
   const bestResources = RESOURCES.filter((r) => r.best);
   const bestPerCat = CATEGORIES.map((c) => RESOURCES.filter((r) => r.cat === c.id && r.best).length);
   check(
@@ -444,6 +456,13 @@ try {
   await page.goto(BASE + '/index.html#/cat/torrents', { waitUntil: 'networkidle' });
   await page.waitForSelector('#view-category.is-active', { timeout: 3000 });
   const bestBadges = await page.$$eval('#cat-list .best-badge', (n) => n.map((x) => x.getAttribute('title')));
+  const bestStar = await page.evaluate(() => {
+    const b = document.querySelector('#cat-list .best-badge');
+    const svg = b?.querySelector('svg');
+    const cs = b ? getComputedStyle(b) : null;
+    return { exists: Boolean(b), svg: Boolean(svg), text: (b?.textContent || '').trim(), bg: cs?.backgroundColor || '', border: cs?.borderStyle || '' };
+  });
+  check('значок лучшего — простая жёлтая звезда без плашки', bestStar.exists && bestStar.svg && bestStar.text === '' && (bestStar.bg === 'rgba(0, 0, 0, 0)' || bestStar.bg === 'transparent') && bestStar.border === 'none', JSON.stringify(bestStar));
   check(
     'в строке раздела звёздочка с подписью «Лучший в категории»',
     bestBadges.length === 3 && bestBadges.every((t) => t === 'Лучший в категории'),
@@ -457,11 +476,13 @@ try {
       items: g?.querySelectorAll('.docitem').length || 0,
       allBest: [...(g?.querySelectorAll('.docitem') || [])].every((i) => !!i.querySelector('.best-badge')),
       pin: !!g?.querySelector('.docgroup__pin'),
+      bg: g ? getComputedStyle(g).backgroundColor : '',
+      border: g ? getComputedStyle(g).borderTopStyle : '',
     };
   });
   check(
     'в разделе лучшие закреплены первым блоком сверху',
-    bestGroup.cls && /Лучшие/.test(bestGroup.title) && bestGroup.items === 3 && bestGroup.allBest && bestGroup.pin,
+    bestGroup.cls && /Лучшие/.test(bestGroup.title) && bestGroup.items === 3 && bestGroup.allBest && bestGroup.pin && (bestGroup.bg === 'rgba(0, 0, 0, 0)' || bestGroup.bg === 'transparent') && bestGroup.border === 'none',
     JSON.stringify(bestGroup)
   );
 
@@ -512,6 +533,8 @@ try {
     'у карточки из r/Ru_Piracy есть пометка о дне публикации на Reddit',
     /post-card__origin/.test(listingHtml) && /добавлено в день публикации на Reddit/.test(listingHtml)
   );
+  const listingCard = /<a class="post-card__cover"[\s\S]*?<\/a>/.exec(listingHtml)?.[0] || listingHtml;
+  check('в списке новостей фото выводится целиком, без обрезки', /post-card__media-item/.test(listingHtml) && /<img/.test(listingHtml));
   const articleHtml = renderArticlePage(sampleRow);
   check(
     'на странице материала из r/Ru_Piracy указан день публикации на Reddit',
@@ -540,13 +563,36 @@ try {
     hasSidebar: Boolean(document.querySelector('#sidebar .sidenav__link[href="/changelog/"]')),
   }));
   check(
-    'Changelog открывается и содержит раздел «Январь 2027» с двумя днями',
-    /Changelog/.test(changelogState.title) && changelogState.months.length === 1 &&
+    '«Список изменений» открывается и содержит раздел «Январь 2027» с двумя днями',
+    /Список изменений/.test(changelogState.title) && changelogState.months.length === 1 &&
       changelogState.months[0] === 'Январь 2027' && changelogState.days.length === 2 &&
       changelogState.days[0] === '2 января 2027' && changelogState.days[1] === '1 января 2027' &&
       changelogState.items >= 20 && changelogState.hasSidebar,
     JSON.stringify(changelogState)
   );
+
+  /* ---------- 29c2. статья только новость, статистика, полные фото ---------- */
+  const statsHtml = renderStatsPage();
+  check(
+    'страница статистики собирается со счётчиками, графиком и скриптом',
+    /id="stats-grid"/.test(statsHtml) && /id="stats-chart"/.test(statsHtml) && /id="stats-pages"/.test(statsHtml) && /\.\/js\/stats\.js|\/js\/stats\.js/.test(statsHtml) && /analytics\.js/.test(statsHtml),
+    statsHtml.slice(0, 180)
+  );
+  check(
+    'путь статистики очищается от query и хвостов',
+    cleanAnalyticsPath('/catalog/torrents/?utm=1#x') === '/catalog/torrents/' && cleanAnalyticsPath('/') === '/' && cleanAnalyticsPath('/api/stats') === '/',
+    cleanAnalyticsPath('/catalog/torrents/?utm=1#x')
+  );
+  const pagesCss = fs.readFileSync(path.join(ROOT, 'css', 'pages.css'), 'utf8');
+  check(
+    'фото в списке новостей не обрезаются (contain и без жёсткого aspect-ratio)',
+    /\.post-card__media-item img\s*\{[^}]*object-fit:\s*contain/.test(pagesCss) && !/\.post-card__media-item\s*\{[^}]*aspect-ratio/.test(pagesCss),
+    (/\.post-card__media-item\s*\{[^}]*\}/.exec(pagesCss) || [''])[0].slice(0, 200)
+  );
+  const movedGuides = ['bezopasnost-pri-skachivanii', 'gde-iskat-knigi', 'kak-otlichit-zerkalo-ot-poddelki', 'kak-ustroeny-torrenty', 'skachivanie-s-mangalib-libs'];
+  const seedSql = fs.readFileSync(path.join(ROOT, 'seed.sql'), 'utf8');
+  const guidesMoved = movedGuides.every((slug) => new RegExp(`'${slug}'[^\\n]*guide|guide[^\\n]*'${slug}'`).test(seedSql));
+  check('разборы и гайды вынесены из новостей в гайды', guidesMoved && /type = excluded\.type/.test(seedSql), '');
 
   /* ---------- 29d. раздел «С чего начать» ---------- */
   const startHtml = renderStartPage();

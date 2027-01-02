@@ -26,12 +26,11 @@ export function noteText(r) {
 }
 
 
-/** Золотая звезда-медаль у лучшего ресурса категории. */
+/** Простая жёлтая пятиконечная звезда у лучшего ресурса категории. */
 function bestBadge(r) {
   if (!r || !r.best) return '';
-  const label = t('Лучший');
   const title = t('Лучший в категории');
-  return `<span class="best-badge" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}"><span class="best-badge__icon" aria-hidden="true">${icon('star', 11)}</span><span class="best-badge__label">${escapeHtml(label)}</span></span>`;
+  return `<span class="best-badge" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">${icon('star', 14)}</span>`;
 }
 
 /** Строка ресурса в общем списке. */

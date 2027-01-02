@@ -11116,7 +11116,7 @@ export const RESOURCES = [
     "name": "rutor.info",
     "desc": "Русский индекс открытых торрентов, поиск без регистрации",
     "url": "https://rutor.info/",
-    "tags": ["индексы", "русский"],
+    "tags": ["индексы"],
     "os": ["any"],
     "ru": "blocked",
     "best": true
@@ -11126,7 +11126,7 @@ export const RESOURCES = [
     "name": "RuTracker",
     "desc": "Русский трекер с огромной базой: кино, сериалы, музыка, игры, софт",
     "url": "https://rutracker.org/",
-    "tags": ["трекеры", "русский"],
+    "tags": ["трекеры"],
     "os": ["any"],
     "ru": "mirror",
     "best": true,

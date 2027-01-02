@@ -270,6 +270,7 @@ export async function collectStrings(root, files, extra = []) {
 export const UI_FILES = [
   'index.html',
   'js/app.js',
+  'js/stats.js',
   'js/render.js',
   'js/labels.js',
   'js/comments.js',
@@ -281,6 +282,7 @@ export const UI_FILES = [
   'js/router.js',
   'js/store.js',
   'functions/_lib/layout.js',
+  'functions/_lib/stats.js',
   'functions/_lib/pages.js',
   'functions/_lib/http.js',
   'functions/api/articles.js',

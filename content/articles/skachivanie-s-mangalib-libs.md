@@ -2,7 +2,7 @@
 title: Скачивание с MangaLIB, HentaiLIB, SlashLIB, RanobeLIB и AnimeLIB
 description: Расширение LibSaver для скачивания тайтлов с MangaLIB, HentaiLIB, SlashLIB, RanobeLIB и AnimeLIB: как устроено и где взять исходники.
 tags: медиа, манга, аниме, расширения, libsaver, r/Ru_Piracy
-type: article
+type: guide
 author: u/dfy-dpg · r/Ru_Piracy
 date: 2026-12-29
 reddit_id: 1ywraph

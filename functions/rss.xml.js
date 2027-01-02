@@ -21,7 +21,7 @@ export async function onRequestGet({ env }) {
       <guid isPermaLink="true">${escHtml(link)}</guid>
       <pubDate>${new Date(r.created_at).toUTCString()}</pubDate>
       <dc:creator>${escHtml(r.author)}</dc:creator>
-      <category>${r.type === 'guide' ? 'Гайд' : 'Статья'}</category>
+      <category>${r.type === 'guide' ? 'Гайд' : 'Новость'}</category>
       <description>${escHtml(r.description || r.title)}</description>
     </item>`;
     })
@@ -30,7 +30,7 @@ export async function onRequestGet({ env }) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>${escHtml(SITE.name)} — статьи и гайды</title>
+    <title>${escHtml(SITE.name)} — новости и гайды</title>
     <link>${SITE.url}/</link>
     <atom:link href="${SITE.url}/rss.xml" rel="self" type="application/rss+xml"/>
     <description>${escHtml(SITE.description)}</description>

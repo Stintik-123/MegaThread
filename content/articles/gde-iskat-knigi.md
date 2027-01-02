@@ -2,7 +2,7 @@
 title: Книги
 description: Где искать книги и научную литературу, когда Флибуста не обновляется, а поиск по файлам закрыт: опыт сообщества и советы из комментариев.
 tags: медиа, книги, наука, поиск, r/Ru_Piracy
-type: article
+type: guide
 author: u/omychpoluyebok · r/Ru_Piracy
 date: 2026-11-30
 reddit_id: 1y9f9n2

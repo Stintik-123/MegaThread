@@ -12,12 +12,15 @@ export async function onRequestGet({ request, env, params }) {
   }
   try {
     const row = await env.DB.prepare(
-      "SELECT * FROM articles WHERE slug = ? AND type = 'guide' AND status = 'published'"
+      "SELECT * FROM articles WHERE slug = ? AND status = 'published'"
     )
       .bind(slug)
       .first();
     if (!row) {
       return new Response(notFoundPage(), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
+    }
+    if (row.type !== 'guide') {
+      return Response.redirect(url.origin + '/blog/' + slug + '/' + (url.search || ''), 301);
     }
     return new Response(renderArticlePage(row), {
       headers: {

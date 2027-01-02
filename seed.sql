@@ -158,7 +158,7 @@ INSERT INTO articles (slug, type, title, description, body_md, author, tags, sta
 ---
 
 *материал перенесён из сообщества [r/ru_piracy](https://www.reddit.com/r/ru_piracy/comments/1ywqi0w/%d0%bf%d1%80%d0%be%d1%88%d0%b8%d1%82%d1%8c_ps5_%d1%82%d0%b5%d0%bf%d0%b5%d1%80%d1%8c_%d1%81%d0%bc%d0%be%d0%b6%d0%b5%d1%82_%d0%b4%d0%b0%d0%b6%d0%b5_%d1%80%d0%b5%d0%b1%d1%91%d0%bd%d0%be%d0%ba_%d0%b2%d1%8b%d1%88%d0%b5%d0%bb/) и добавлен в день публикации на reddit: [оригинальный пост](https://www.reddit.com/r/ru_piracy/comments/1ywqi0w/%d0%bf%d1%80%d0%be%d1%88%d0%b8%d1%82%d1%8c_ps5_%d1%82%d0%b5%d0%bf%d0%b5%d1%80%d1%8c_%d1%81%d0%bc%d0%be%d0%b6%d0%b5%d1%82_%d0%b4%d0%b0%d0%b6%d0%b5_%d1%80%d0%b5%d0%b1%d1%91%d0%bd%d0%be%d0%ba_%d0%b2%d1%8b%d1%88%d0%b5%d0%bb/). автор — u/stintik_official.*') ON CONFLICT(slug) DO UPDATE SET type = excluded.type, title = excluded.title, description = excluded.description, body_md = excluded.body_md, author = excluded.author, tags = excluded.tags, status = 'published', created_at = excluded.created_at, updated_at = excluded.updated_at, search_text = excluded.search_text;
-INSERT INTO articles (slug, type, title, description, body_md, author, tags, status, created_at, updated_at, ip_hash, search_text) VALUES ('skachivanie-s-mangalib-libs', 'article', 'Скачивание с MangaLIB, HentaiLIB, SlashLIB, RanobeLIB и AnimeLIB', 'Расширение LibSaver для скачивания тайтлов с MangaLIB, HentaiLIB, SlashLIB, RanobeLIB и AnimeLIB: как устроено и где взять исходники.', '![Скачивание с MangaLIB, HentaiLIB, SlashLIB, RanobeLIB и AnimeLIB](https://external-preview.redd.it/kYOp4-OyzFcpGq3z67APN5GrRApcQrPqzHfOO5IoFh4.png?auto=webp&s=67409858b0e3663bcd22723037bfd77cf9b9903b)
+INSERT INTO articles (slug, type, title, description, body_md, author, tags, status, created_at, updated_at, ip_hash, search_text) VALUES ('skachivanie-s-mangalib-libs', 'guide', 'Скачивание с MangaLIB, HentaiLIB, SlashLIB, RanobeLIB и AnimeLIB', 'Расширение LibSaver для скачивания тайтлов с MangaLIB, HentaiLIB, SlashLIB, RanobeLIB и AnimeLIB: как устроено и где взять исходники.', '![Скачивание с MangaLIB, HentaiLIB, SlashLIB, RanobeLIB и AnimeLIB](https://external-preview.redd.it/kYOp4-OyzFcpGq3z67APN5GrRApcQrPqzHfOO5IoFh4.png?auto=webp&s=67409858b0e3663bcd22723037bfd77cf9b9903b)
 
 Hi everyone!
 
@@ -760,7 +760,7 @@ INSERT INTO articles (slug, type, title, description, body_md, author, tags, sta
 ---
 
 *материал перенесён из сообщества [r/ru_piracy](https://www.reddit.com/r/ru_piracy/comments/1yb9io0/%d0%ba%d0%b0%d0%ba_%d1%8f_%d0%b2%d0%b8%d0%b6%d1%83_%d0%b2%d1%81%d0%b5_%d1%8d%d1%82%d0%b8_%d0%bf%d0%b0%d1%82%d1%87%d0%b8_%d0%b8_pc_%d1%81%d0%b1%d0%be%d1%80%d0%ba%d0%b8_gta_vi/) и добавлен в день публикации на reddit: [оригинальный пост](https://www.reddit.com/r/ru_piracy/comments/1yb9io0/%d0%ba%d0%b0%d0%ba_%d1%8f_%d0%b2%d0%b8%d0%b6%d1%83_%d0%b2%d1%81%d0%b5_%d1%8d%d1%82%d0%b8_%d0%bf%d0%b0%d1%82%d1%87%d0%b8_%d0%b8_pc_%d1%81%d0%b1%d0%be%d1%80%d0%ba%d0%b8_gta_vi/). автор — u/greevtsov.*') ON CONFLICT(slug) DO UPDATE SET type = excluded.type, title = excluded.title, description = excluded.description, body_md = excluded.body_md, author = excluded.author, tags = excluded.tags, status = 'published', created_at = excluded.created_at, updated_at = excluded.updated_at, search_text = excluded.search_text;
-INSERT INTO articles (slug, type, title, description, body_md, author, tags, status, created_at, updated_at, ip_hash, search_text) VALUES ('gde-iskat-knigi', 'article', 'Книги', 'Где искать книги и научную литературу, когда Флибуста не обновляется, а поиск по файлам закрыт: опыт сообщества и советы из комментариев.', 'Сложный вопрос: где сейчас искать книги?
+INSERT INTO articles (slug, type, title, description, body_md, author, tags, status, created_at, updated_at, ip_hash, search_text) VALUES ('gde-iskat-knigi', 'guide', 'Книги', 'Где искать книги и научную литературу, когда Флибуста не обновляется, а поиск по файлам закрыт: опыт сообщества и советы из комментариев.', 'Сложный вопрос: где сейчас искать книги?
 
 Флибуста не обновляется, поиск по файлам ВК прикрыт, поиск в телеге только для премиумных слоняр, а поисковики выдают только чертов литрес и ему подобные сайты.
 
@@ -1337,7 +1337,7 @@ INSERT INTO articles (slug, type, title, description, body_md, author, tags, sta
 
 - [как устроены торренты](/blog/kak-ustroeny-torrenty/)
 - [безопасность при скачивании](/blog/bezopasnost-pri-skachivanii/)') ON CONFLICT(slug) DO UPDATE SET type = excluded.type, title = excluded.title, description = excluded.description, body_md = excluded.body_md, author = excluded.author, tags = excluded.tags, status = 'published', created_at = excluded.created_at, updated_at = excluded.updated_at, search_text = excluded.search_text;
-INSERT INTO articles (slug, type, title, description, body_md, author, tags, status, created_at, updated_at, ip_hash, search_text) VALUES ('kak-ustroeny-torrenty', 'article', 'Как устроены торренты: магнет-ссылки, DHT и рейтинг', 'Коротко о том, что происходит после клика по magnet-ссылке и почему раздача живёт, пока её кто-то раздаёт.', '## Что такое раздача
+INSERT INTO articles (slug, type, title, description, body_md, author, tags, status, created_at, updated_at, ip_hash, search_text) VALUES ('kak-ustroeny-torrenty', 'guide', 'Как устроены торренты: магнет-ссылки, DHT и рейтинг', 'Коротко о том, что происходит после клика по magnet-ссылке и почему раздача живёт, пока её кто-то раздаёт.', '## Что такое раздача
 
 Торрент — это не файл, а **описание**: список кусков данных и их контрольные суммы. Сами данные лежат на компьютерах людей, которые скачали раздачу и остались её раздавать (сиды). Поэтому файл нельзя «положить на трекер» — он живёт ровно столько, сколько его кто-то раздаёт.
 
@@ -1382,7 +1382,7 @@ INSERT INTO articles (slug, type, title, description, body_md, author, tags, sta
 ## что дальше
 
 выберите клиент из раздела [торренты](/catalog/torrents/) и пошагово пройдите [гайд по скачиванию](/guides/kak-skachat-razdachu/).') ON CONFLICT(slug) DO UPDATE SET type = excluded.type, title = excluded.title, description = excluded.description, body_md = excluded.body_md, author = excluded.author, tags = excluded.tags, status = 'published', created_at = excluded.created_at, updated_at = excluded.updated_at, search_text = excluded.search_text;
-INSERT INTO articles (slug, type, title, description, body_md, author, tags, status, created_at, updated_at, ip_hash, search_text) VALUES ('kak-otlichit-zerkalo-ot-poddelki', 'article', 'Как отличить настоящее зеркало от фишинговой подделки', 'Три проверки перед переходом на зеркало: домен, сертификат и поведение страницы. Сохраняет аккаунты и деньги.', '## Зачем проверять зеркало
+INSERT INTO articles (slug, type, title, description, body_md, author, tags, status, created_at, updated_at, ip_hash, search_text) VALUES ('kak-otlichit-zerkalo-ot-poddelki', 'guide', 'Как отличить настоящее зеркало от фишинговой подделки', 'Три проверки перед переходом на зеркало: домен, сертификат и поведение страницы. Сохраняет аккаунты и деньги.', '## Зачем проверять зеркало
 
 Когда основной домен блокируют, появляются десятки «зеркал». Часть из них — настоящие копии, часть — подделки, которые собирают пароли, деньги или подсовывают установщик с мусором. Подделка обычно отличается мелочами, которые легко проверить.
 
@@ -1486,7 +1486,7 @@ INSERT INTO articles (slug, type, title, description, body_md, author, tags, sta
 - `/` или `ctrl k` — перейти к полю поиска.
 - `esc` — закрыть окно или меню.
 - панель «?» в шапке — все подсказки.') ON CONFLICT(slug) DO UPDATE SET type = excluded.type, title = excluded.title, description = excluded.description, body_md = excluded.body_md, author = excluded.author, tags = excluded.tags, status = 'published', created_at = excluded.created_at, updated_at = excluded.updated_at, search_text = excluded.search_text;
-INSERT INTO articles (slug, type, title, description, body_md, author, tags, status, created_at, updated_at, ip_hash, search_text) VALUES ('bezopasnost-pri-skachivanii', 'article', 'Безопасность при скачивании: что проверить до запуска файла', 'Расширения, хеш-суммы, песочница и антивирус — простой чек-лист, который снижает риск подцепить вирус из раздачи.', '## Риск не в торрентах, а в файлах
+INSERT INTO articles (slug, type, title, description, body_md, author, tags, status, created_at, updated_at, ip_hash, search_text) VALUES ('bezopasnost-pri-skachivanii', 'guide', 'Безопасность при скачивании: что проверить до запуска файла', 'Расширения, хеш-суммы, песочница и антивирус — простой чек-лист, который снижает риск подцепить вирус из раздачи.', '## Риск не в торрентах, а в файлах
 
 Торрент-клиент сам по себе безопаснее «бесплатных файлообменников с кнопкой Скачать», но внутри раздачи может быть что угодно. Несколько привычек снижают риск почти до нуля.
 

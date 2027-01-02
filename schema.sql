@@ -51,3 +51,14 @@ CREATE TABLE IF NOT EXISTS media (
 );
 
 CREATE INDEX IF NOT EXISTS idx_media_ip_created ON media (ip_hash, created_at);
+
+-- Анонимная статистика посещений Atlas.
+CREATE TABLE IF NOT EXISTS analytics_views (
+  day TEXT NOT NULL,
+  visitor_hash TEXT NOT NULL,
+  path TEXT NOT NULL,
+  views INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (day, visitor_hash, path)
+);
+
+CREATE INDEX IF NOT EXISTS idx_analytics_day ON analytics_views (day);

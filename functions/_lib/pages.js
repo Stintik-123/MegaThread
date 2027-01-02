@@ -8,12 +8,12 @@ export const TYPE_META = {
   article: {
     type: 'article',
     base: '/blog/',
-    label: 'Статья',
-    listTitle: 'Статьи',
+    label: 'Новость',
+    listTitle: 'Новости',
     listLead:
-      'Разборы трекеров, раздач, зеркал и файлообменников. Статью может написать любой — без регистрации.',
-    writeLabel: 'Написать статью',
-    writeCta: 'Предложить свою статью',
+      'Новости пиратства, трекеров, раздач и зеркал. Гайды и разборы переехали в отдельный раздел «Гайды».',
+    writeLabel: 'Написать новость',
+    writeCta: 'Предложить свою новость',
   },
   guide: {
     type: 'guide',
@@ -293,7 +293,7 @@ export function renderWritePage(initialType = 'article') {
   const t = TYPE_META[initialType] ? initialType : 'article';
   const body = `<header class="page-head page-head--compact">
     <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> <span aria-hidden="true">/</span> <span>Написать</span></nav>
-    <h1 class="page-head__title">Написать статью или гайд</h1>
+    <h1 class="page-head__title">Написать новость или гайд</h1>
     <p class="page-head__lead">Публикация открытая: регистрация и админ-ключ не нужны. Материал сразу появится в блоге и попадёт в поисковики. Пишите по-русски, оформляйте заголовки и списки — редактор понимает Markdown.</p>
   </header>
 
@@ -306,7 +306,7 @@ export function renderWritePage(initialType = 'article') {
       <label class="field field--grow">
         <span class="field__label">Раздел</span>
         <select class="input" name="type" id="article-type">
-          <option value="article"${t === 'article' ? ' selected' : ''}>Статья в блог (/blog/)</option>
+          <option value="article"${t === 'article' ? ' selected' : ''}>Новость в блог (/blog/)</option>
           <option value="guide"${t === 'guide' ? ' selected' : ''}>Гайд (/guides/)</option>
         </select>
       </label>
@@ -359,8 +359,8 @@ export function renderWritePage(initialType = 'article') {
   </form>`;
 
   return pageShell({
-    title: 'Написать статью или гайд — Atlas',
-    description: 'Напишите статью или гайд для Atlas без регистрации: публикация открытая, материалы индексируются поисковиками.',
+    title: 'Написать новость или гайд — Atlas',
+    description: 'Напишите новость или гайд для Atlas без регистрации: публикация открытая, материалы индексируются поисковиками.',
     canonicalPath: '/write/',
     active: '/write/',
     body,

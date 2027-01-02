@@ -75,6 +75,16 @@ export function allTags(list = RESOURCES) {
     .map(([id, n]) => ({ id, n }));
 }
 
+/**
+ * Метки, по которым действительно полезно фильтровать:
+ * минимум 5 ресурсов и не почти вся выдача (иначе фильтр ничего не меняет).
+ */
+export function usefulTags(list = RESOURCES) {
+  const tags = allTags(list);
+  const minCount = 5;
+  return tags.filter(({ n }) => n >= minCount && n < list.length * 0.85);
+}
+
 /** Все платформы каталога в фиксированном порядке. */
 export function allOs(list = RESOURCES) {
   const counts = new Map();

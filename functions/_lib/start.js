@@ -170,7 +170,7 @@ export function renderStartPage() {
     <div class="start-links">
       <a class="btn btn--primary" href="/catalog/torrents/">Торренты в каталоге</a>
       <a class="btn btn--quiet" href="/guides/kak-skachat-razdachu/">Гайд: как скачать раздачу</a>
-      <a class="btn btn--quiet" href="/blog/kak-ustroeny-torrenty/">Как устроены торренты</a>
+      <a class="btn btn--quiet" href="/guides/kak-ustroeny-torrenty/">Как устроены торренты</a>
     </div>
   </section>
 
@@ -252,8 +252,8 @@ ${categoryCards()}
       <li>Делайте резервные копии важных документов и сохраняйте точки восстановления перед установкой сомнительных программ.</li>
     </ul>
     <div class="start-links">
-      <a class="btn btn--primary" href="/blog/bezopasnost-pri-skachivanii/">Безопасность при скачивании</a>
-      <a class="btn btn--quiet" href="/blog/kak-otlichit-zerkalo-ot-poddelki/">Как отличить зеркало от подделки</a>
+      <a class="btn btn--primary" href="/guides/bezopasnost-pri-skachivanii/">Безопасность при скачивании</a>
+      <a class="btn btn--quiet" href="/guides/kak-otlichit-zerkalo-ot-poddelki/">Как отличить зеркало от подделки</a>
     </div>
   </section>
 

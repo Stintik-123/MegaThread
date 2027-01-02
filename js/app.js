@@ -227,7 +227,7 @@ function titleFor(name) {
     case 'tags': return 'Метки — Atlas';
     case 'about': return 'О проекте — Atlas';
     case 'rules': return 'Правила — Atlas';
-    case 'changelog': return 'Changelog — Atlas';
+    case 'changelog': return 'Список изменений — Atlas';
     case 'search': return 'Поиск — Atlas';
     case 'category': return 'Категория — Atlas';
     default: return 'Atlas — пиратский сборник трекеров, раздач и зеркал';
@@ -237,7 +237,7 @@ function titleFor(name) {
 /* ============================ главный вид ============================ */
 
 function renderHeroMeta() {
-  const tagCount = catalog.allTags().length;
+  const tagCount = catalog.usefulTags().length;
   if (el.heroMeta) {
     el.heroMeta.textContent = t(`${RESOURCES.length} ссылок · ${CATEGORIES.length} разделов · ${tagCount} меток`);
   }
@@ -311,14 +311,12 @@ function renderAll(force = false) {
   el.moreBtn.hidden = list.length <= state.allShown;
   el.moreBtn.textContent = 'показать ещё ' + Math.min(PAGE_SIZE, list.length - state.allShown);
 
-  renderFilterBar(el.allTags, el.allOs, state.filters, list, 'all');
+  renderFilterBar(el.allTags, el.allOs, state.filters, RESOURCES, 'all');
 }
 
 function renderFilterBar(tagsEl, osEl, filters, base, barKey) {
   const tCounts = catalog.tagCounts(base, filters.tags);
-  const oCounts = catalog.osCounts(base, filters.os);
-
-  const tags = catalog.allTags(base);
+  const tags = catalog.usefulTags(base);
   const expanded = state.tagsExpanded[barKey];
   const visible = expanded ? tags : tags.slice(0, TAGS_PREVIEW);
 
@@ -332,10 +330,15 @@ function renderFilterBar(tagsEl, osEl, filters, base, barKey) {
         }</button>`
       : '');
 
-  const os = catalog.allOs(base);
-  osEl.innerHTML = os
-    .map((o) => render.renderOsChip(o.id, render.osLabel(o.id), oCounts.get(o.id) || 0, filters.os.includes(o.id)))
-    .join('');
+  // Платформенный фильтр убран: у большинства ресурсов платформа «любая»,
+  // поэтому он либо ничего не отсекал, либо вводил в заблуждение.
+  osEl.innerHTML = '';
+  osEl.hidden = true;
+
+  const bar = tagsEl.closest('.toolbar');
+  const sort = bar?.querySelector('#sort-select');
+  if (tagsEl) tagsEl.hidden = tags.length === 0;
+  if (bar && !sort && tags.length === 0) bar.hidden = true;
 }
 
 function plural(n, one, few, many) {
@@ -371,7 +374,7 @@ function renderCategory(catId) {
     ? render.renderDocGroups(groups)
     : render.renderEmpty('В этой категории пусто', 'Фильтры отсекли все ресурсы.');
 
-  renderFilterBar(el.catTags, el.catOs, state.catFilters, list, 'cat');
+  renderFilterBar(el.catTags, el.catOs, state.catFilters, catalog.filterResources({ cat: catId }), 'cat');
 }
 
 /* ============================ избранное ============================ */
@@ -466,7 +469,7 @@ function renderCollections() {
 /* ============================ облако меток ============================ */
 
 function renderTags() {
-  const tags = catalog.allTags();
+  const tags = catalog.usefulTags();
   el.tagsCount.textContent = String(tags.length);
   el.tagcloud.innerHTML = render.renderTagCloud(tags);
 }

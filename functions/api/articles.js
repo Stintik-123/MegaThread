@@ -114,7 +114,12 @@ export async function onRequestPost({ request, env }) {
   const author = cleanText(data.author, 40).replace(/\s+/g, ' ') || 'Аноним';
   const body = cleanText(data.body, 60000);
   const description = makeDescription(data.description, body);
-  const tags = normalizeTags(data.tags);
+  let tags = normalizeTags(data.tags);
+  if (type === 'article') {
+    const list = tags ? tags.split(', ') : [];
+    if (!list.some((t) => t.toLowerCase() === 'новости')) list.unshift('новости');
+    tags = list.slice(0, 8).join(', ');
+  }
 
   if (title.length < 4) return fail(400, 'Заголовок слишком короткий — минимум 4 символа.');
   if (title.length > 140) return fail(400, 'Заголовок длиннее 140 символов.');

@@ -23,6 +23,17 @@ const TYPES = {
 export function createServer() {
   return http.createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost');
+    // Локальная заглушка API статистики: на Cloudflare его обслуживают Functions.
+    if (req.method === 'POST' && url.pathname === '/api/visit') {
+      res.writeHead(204, { 'Cache-Control': 'no-store' }).end();
+      return;
+    }
+    if (req.method === 'GET' && url.pathname === '/api/stats') {
+      const today = new Date().toISOString().slice(0, 10);
+      const payload = { ok: true, day: today, totals: { today: { visitors: 0, views: 0 }, week: { visitors: 0, views: 0 }, month: { visitors: 0, views: 0 }, all: { visitors: 0, views: 0 } }, daily: [], pages: [] };
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify(payload));
+      return;
+    }
     let rel = decodeURIComponent(url.pathname);
     if (rel.endsWith('/')) rel += 'index.html';
 

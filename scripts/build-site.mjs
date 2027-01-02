@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, notFoundPage } from '../functions/_lib/layout.js';
 import { renderWritePage } from '../functions/_lib/pages.js';
 import { renderStartPage } from '../functions/_lib/start.js';
+import { renderStatsPage } from '../functions/_lib/stats.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -32,6 +33,8 @@ async function main() {
   await writeFile(path.join(dist, 'write', 'index.html'), renderWritePage(), 'utf8');
   await mkdir(path.join(dist, 'start'), { recursive: true });
   await writeFile(path.join(dist, 'start', 'index.html'), renderStartPage(), 'utf8');
+  await mkdir(path.join(dist, 'stats'), { recursive: true });
+  await writeFile(path.join(dist, 'stats', 'index.html'), renderStatsPage(), 'utf8');
 
   // 3. 404
   await writeFile(path.join(dist, '404.html'), notFoundPage(), 'utf8');
@@ -55,6 +58,7 @@ async function main() {
   redirects.push('/guestbook/ / 301');
   redirects.push('/write /write/ 301');
   redirects.push('/start /start/ 301');
+  redirects.push('/stats /stats/ 301');
   redirects.push('/rss /rss.xml 301');
   redirects.push('/sitemap /sitemap.xml 301');
   redirects.push('/index.html / 301');
@@ -110,7 +114,7 @@ Sitemap: ${SITE.url}/sitemap.xml
   await writeFile(path.join(dist, 'robots.txt'), robots, 'utf8');
 
   // 8. Контроль: все ли обязательные файлы на месте
-  const required = ['index.html', '404.html', 'write/index.html', 'start/index.html', '_redirects', '_headers', '_routes.json', 'robots.txt', 'js/comments.js', 'js/write.js', 'js/i18n.js', 'js/langs.js', 'js/catalog-text.js', 'css/pages.css', 'js/start.js', 'i18n/en.json', 'favicon.ico'];
+  const required = ['index.html', '404.html', 'write/index.html', 'start/index.html', 'stats/index.html', '_redirects', '_headers', '_routes.json', 'robots.txt', 'js/comments.js', 'js/write.js', 'js/i18n.js', 'js/langs.js', 'js/catalog-text.js', 'css/pages.css', 'js/start.js', 'i18n/en.json', 'favicon.ico'];
   for (const f of required) {
     const s = await stat(path.join(dist, f)).catch(() => null);
     if (!s) throw new Error(`build-site: не найден ${f}`);

@@ -12,12 +12,16 @@ export async function onRequestGet({ request, env, params }) {
   }
   try {
     const row = await env.DB.prepare(
-      "SELECT * FROM articles WHERE slug = ? AND type = 'article' AND status = 'published'"
+      "SELECT * FROM articles WHERE slug = ? AND status = 'published'"
     )
       .bind(slug)
       .first();
     if (!row) {
       return new Response(notFoundPage(), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
+    }
+    // Старые разборы и гайды переехали из /blog/ в /guides/ — сохраняем ссылки.
+    if (row.type === 'guide') {
+      return Response.redirect(url.origin + '/guides/' + slug + '/' + (url.search || ''), 301);
     }
     return new Response(renderArticlePage(row), {
       headers: {
